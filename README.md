@@ -33,6 +33,8 @@ These are short mathematical studies with worked examples and open ends. Each st
 
 The [notebook](NOTEBOOK.md) connects the six problems and sets out the larger inverse problem. The [reading list](READING.md) points to the mathematical, acoustic and musical antecedents.
 
+**Further investigation** · [Can the hammer hide a different tuning?](studies/02a-three-strings.md) Three strings and one moving bridge give four frequencies. Two different instruments share all four. Find the smallest hammer imbalance that can also hide the difference in their amplitudes.
+
 ## Listen and reproduce
 
 Extract the ZIP and open **`listen.html`** in a browser. It works offline. Choose a sound to play. Each study also links directly to the WAV files.

@@ -48,6 +48,10 @@ Hence $g=r(2w-1)$. Given both frequencies and this coefficient, the unordered pa
 
 There is a catch on A. The symmetric return alone hides the high mode completely. The premise that both frequencies are known must come from somewhere else.
 
+## Three strings
+
+[Can the hammer hide a different tuning?](02a-three-strings.md) Add a moving bridge, keep the four resonances fixed and vary how evenly the hammer meets the strings. Two different tunings can give identical motion, even when every string receives a positive impulse.
+
 ## Questions to take away
 
 - How tightly must the hammer direction and sensor weights be known to distinguish A from B? Give a worst-case bound on $|u-v|$ when $w$ is uncertain near 1.

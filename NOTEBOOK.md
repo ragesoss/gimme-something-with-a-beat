@@ -50,6 +50,10 @@ Start with a synthetic instrument and known performance. Give a reader the exact
 
 A useful return to recorded music would begin with a specific predicted correction and a way to catch false corrections. Keep the target performance separate when learning what the other tracks say. Verify continuity rather than assuming it from an album cover. Test the same reader with the information withheld and supplied. Check disputed notes independently. A closer waveform fit alone cannot decide which keys were struck.
 
+## A shared unknown can help
+
+In [the three-string calculation](studies/02a-three-strings.md#two-bands-one-hammer), either of two hammer profiles can fit one frequency band. The same is true of a second band. Requiring both bands to agree on one unknown fraction of the impulse selects a single tuning in each. The calculation gives a sharp tolerance for disagreement in that fraction. A physical question comes first now. Which, if any, aspects of excitation really do persist across partial orders or repeated notes?
+
 ## A page to add
 
 Give the listener a question. Write down two possible instruments or performances. Say what the listener observes and what is withheld. Prove where the answers coincide or separate. Change one assumption. Include the example that defeated your first idea.
