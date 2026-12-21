@@ -169,6 +169,8 @@ Check $p_0=\beta v-Gu$, $G>0$, real roots and positive physical stiffnesses. The
 
 ## What would make this useful on a recording?
 
+[The next study](02b-room.md) takes up the first question with three strikes and an uncalibrated sensor.
+
 1. With the same unknown sensor response across several strikes, which ratios between **strikes** remove the sensor while retaining hammer information? Give a pair of recordings on which the ratios still fail.
 2. Allow each measured cosine coefficient a bounded error. Find the new worst-case threshold with a lower bound on signal strength. Compare sample spacings at the same deadline.
 3. If one hammer touches three strings at slightly different times, the coefficients acquire phase shifts. Can several partials bound the timing offsets and the tuning together?

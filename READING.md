@@ -14,6 +14,7 @@ These are starting points and antecedents. The elementary examples here make no 
 - [Rife and Boorstyn, *Single tone parameter estimation from discrete-time observations*](https://doi.org/10.1109/TIT.1974.1055282). A statistical counterpart to the deterministic calculation in [Study 3](studies/03-duration.md).
 - [MIT 6.046J, lecture 15](https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/0013aa51920e6d02da1e3630bdc678b3_MIT6_046JS15_writtenlec15.pdf). Look for difference constraints, the graph behind [Study 4](studies/04-drift.md).
 - [Huan, Jagalur and Marzouk, *Optimal experimental design: Formulations and computations*](https://arxiv.org/abs/2407.16212). How to value a measurement when you can choose what to observe.
+- [Li, Lee and Bresler, *Optimal Sample Complexity for Blind Gain and Phase Calibration*](https://arxiv.org/abs/1512.07293). In [the room study](studies/02b-room.md) the unobserved bridge amplitudes live in a known hyperplane and the room scales its coordinates. The note gives a direct proof for that special case.
 
 ## Why these little puzzles?
 

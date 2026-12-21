@@ -9,6 +9,7 @@ from pathlib import Path
 from examples import PAIRS, coherent_mean, modes, offsets, partials
 from phrase import RATE, phrase
 from bridge import comparison
+from room import listening_lines, SECONDS as ROOM_SECONDS
 
 ROOT = Path(__file__).resolve().parent
 
@@ -84,6 +85,7 @@ def clips():
     low = [modes(*pair)[2] for pair in PAIRS]
     yield "02-return", sequence(*(mix(2, [(439, w, 0), (441, 1-w, 0)]) for w in low))
     yield "02-three-strings", sequence(*(mix(5, line) for line in comparison()))
+    yield "02-room", sequence(*(mix(ROOM_SECONDS, line) for line in listening_lines()))
     yield "03-residual", sequence(residual(2*RATE), residual(RATE//5)*10)
     a, b, c = (440*2**(i/1200) for i in (1, 0, -1))
     yield "04-path", sequence(notes(4, a, b), notes(4, b, c), notes(4, a, c))

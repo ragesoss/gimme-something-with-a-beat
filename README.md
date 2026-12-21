@@ -35,6 +35,8 @@ The [notebook](NOTEBOOK.md) connects the six problems and sets out the larger in
 
 **Further investigation** · [Can the hammer hide a different tuning?](studies/02a-three-strings.md) Three strings and one moving bridge give four frequencies. Two different instruments share all four. Find the smallest hammer imbalance that can also hide the difference in their amplitudes.
 
+[Can three strikes tell us what the room did?](studies/02b-room.md) A zero in the bridge motion lets us undo an unknown frequency response. Try the five-strike recording, then start one measurement late and see how a timing error can imitate a changed room.
+
 ## Listen and reproduce
 
 Extract the ZIP and open **`listen.html`** in a browser. It works offline. Choose a sound to play. Each study also links directly to the WAV files.

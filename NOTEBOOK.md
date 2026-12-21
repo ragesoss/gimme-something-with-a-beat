@@ -54,6 +54,10 @@ A useful return to recorded music would begin with a specific predicted correcti
 
 In [the three-string calculation](studies/02a-three-strings.md#two-bands-one-hammer), either of two hammer profiles can fit one frequency band. The same is true of a second band. Requiring both bands to agree on one unknown fraction of the impulse selects a single tuning in each. The calculation gives a sharp tolerance for disagreement in that fraction. A physical question comes first now. Which, if any, aspects of excitation really do persist across partial orders or repeated notes?
 
+## The moment before a note
+
+[Three strikes in an unknown room](studies/02b-room.md) use a single shared constraint. In the model the bridge starts stationary on every isolated note, so the signed amplitudes of its modes sum to zero. A passage under the pedal challenges this premise. At a fresh strike the bridge can already be moving. Continuity gives the same constraint on the *change* in its motion. The synthetic example remembers four complex amplitudes and a clock from the previous sound. How much room is left for timing error before that memory invents a strike?
+
 ## A page to add
 
 Give the listener a question. Write down two possible instruments or performances. Say what the listener observes and what is withheld. Prove where the answers coincide or separate. Change one assumption. Include the example that defeated your first idea.
