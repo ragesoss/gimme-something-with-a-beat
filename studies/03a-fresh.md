@@ -236,6 +236,8 @@ The distinction matters for interpretation. Neither of the first two *complete* 
 
 **Next experiment.** Instead of granting these intervals, derive them from finite observations on other tracks, with room for drift. Compare a listener who keeps the four intervals with one who keeps the joint constraints between them. What if the [room](02b-room.md) rotates each mode differently?
 
+[Forty samples and a disputed note](05a-transfer.md) takes up this experiment. The strike with a changed microphone path supplies a missing equation. [Two possible frequencies that cannot go together](05b-joint.md) compares the exact projections with the joint fit.
+
 The WAV files are synthetic, with 8 ms fades at the ends of each clip. These tests assume a known clock and no other changes to the ringing sound. An unmodelled instrument, a damper or a moving microphone could also trigger rejection. No recorded piano was used.
 
 *Research note developed with OpenAI Codex. Independent checks and counterexamples are welcome.*

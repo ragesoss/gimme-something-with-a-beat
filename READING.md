@@ -18,6 +18,11 @@ These are starting points and antecedents. The elementary examples here make no 
 - [Huan, Jagalur and Marzouk, *Optimal experimental design: Formulations and computations*](https://arxiv.org/abs/2407.16212). How to value a measurement when you can choose what to observe.
 - [Li, Lee and Bresler, *Optimal Sample Complexity for Blind Gain and Phase Calibration*](https://arxiv.org/abs/1512.07293). In [the room study](studies/02b-room.md) the unobserved bridge amplitudes live in a known hyperplane and the room scales its coordinates. The note gives a direct proof for that special case.
 
+## From a few samples to a common spectrum
+
+- [Plonka, Stampfer and Keller, *Reconstruction of Stationary and Non-stationary Signals by the Generalized Prony Method*, section 3](https://num.math.uni-goettingen.de/plonka/pdfs/general-Prony-revised-sw.pdf#page=11). For [the calibration](studies/05a-transfer.md), look for cosine sums, Chebyshev polynomials and a polynomial whose roots reveal the frequencies.
+- [Higham, *Eigenvalue Inequalities for Hermitian Matrices*](https://nhigham.com/2021/03/09/eigenvalue-inequalities-for-hermitian-matrices/). Weyl monotonicity explains why one changed spring can impose a total allowance on the movement of several resonances.
+
 ## Why these little puzzles?
 
 Protonk's research repositories suggested a way to write about these problems. Let the reader try a decision before revealing what the observations have hidden.

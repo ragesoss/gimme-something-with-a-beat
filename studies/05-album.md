@@ -52,6 +52,10 @@ Then $h$ survives exactly when $\rho\ge r_h$. For necessity, any common explanat
 
 There is a subtle trap. Reversing the outer minimum and maximum lets each track choose a different target piano. With both duets and the wrong answer C, each duet separately admits that answer. In the discrete metric (distance one for unequal tunings), the reversed expression is zero while $r_C=1$.
 
+## A continuous example with sound
+
+In [Forty samples and a disputed note](05a-transfer.md) the other tracks give four intervals of possible resonant frequencies. [Two possible frequencies that cannot go together](05b-joint.md) uses the same observations to recover a joint constraint. A reader with only the separate ranges can put together a piano that could never have made the calibration recordings.
+
 ## Questions
 
 - In the two-sign problem, which summaries suffice for **every** possible future solo anchor and disputed note? Try connected components with relative signs. What changes with a third pitch?

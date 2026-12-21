@@ -70,6 +70,36 @@ def with_grid(samples, beat):
     return buf
 
 
+def target_examples():
+    """A fresh tone on the original instrument, then two old-only rivals.
+
+    All three give (-12,-12,12,12) after rounding. Only the generator uses
+    the exact model frequencies. Each clip uses the two modes below 440 Hz.
+    """
+    from fresh import FREQUENCIES, T, witness, optimal_four
+    from transfer import HZ, SEPARATE, SHARED
+
+    for pair in (None, SEPARATE, SHARED):
+        outer, inner = (FREQUENCIES[:2] if pair is None
+                        else (440-pair[1]/HZ, 440-pair[0]/HZ))
+        s, p = (math.sin(math.tau*(440-f)*T) for f in (outer, inner))
+        eps = 0 if pair is None else 0.00005
+        terms, _ = witness(s, noise=eps, inner=p)
+        capacity = optimal_four(s, noise=eps, inner=p)[1]
+        scale = 1 if pair is None else 0.0024/capacity
+        jump = 0.0024-capacity if pair is None else 0
+        # For the two flat modes, change the sign of the outer sine so
+        # the sampled responses correspond to the coordinates +s and -p.
+        part = []
+        for n in range(-RATE, RATE):
+            x = math.tau*n/RATE
+            old = -terms[0][1]*math.sin(outer*x)+terms[1][1]*math.sin(inner*x)
+            new = (jump/2 if n >= 0 else -jump/2)*math.cos(440*x)
+            gain = 0.5-0.5*math.cos(math.pi*min(1, (n+RATE)/192, (RATE-1-n)/192))
+            part.append(round(10_000*(scale*old+new)*gain))
+        yield part
+
+
 def clips():
     stroke = pulse()
     yield "jam-question", question()
@@ -99,6 +129,7 @@ def clips():
     yield "04-path", sequence(notes(4, a, b), notes(4, b, c), notes(4, a, c))
     yield "05-target", sequence(notes(1, 879), notes(1, 881))
     yield "05-duets", sequence(notes(1, 879, 881), notes(1, 879, 881))
+    yield "05-transfer", sequence(*target_examples())
     yield "06-probes", sequence(notes(1, 111), notes(1, 879), notes(1, 879, 881))
 
 
@@ -186,11 +217,73 @@ def timing_figure():
     yield '</g></svg>'
 
 
+def drift_figure():
+    """Motion of the two flat modes, in millihertz, from the recovered bands."""
+    from transfer import SEPARATE, SHARED, calibrate, takes, pair_interval
+
+    outer, inner = calibrate(takes()).brackets()[:2]
+    # At each fixed outer shift, the capacity increases with inner shift
+    # here (p < s/2). The pale strip allows for calibration uncertainty.
+    def crossing(x, index):
+        def enough(y):
+            p = -inner[1]+y, -inner[0]+y
+            s = -outer[1]+x, -outer[0]+x
+            return pair_interval(p, s)[index] >= 24
+        lo, hi = -1, 801
+        while hi-lo > 1:
+            mid = (hi+lo)//2
+            if enough(mid):
+                hi = mid
+            else:
+                lo = mid
+        return min(800, hi)
+
+    yield '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="540" viewBox="0 0 1000 540">'
+    yield '<title>Two ways to allow 50 millihertz of motion</title>'
+    yield '<rect width="1000" height="540" rx="12" fill="#faf6ed"/>'
+    yield '<g font-family="DejaVu Sans,sans-serif" font-size="18" fill="#142d32">'
+    yield '<text x="32" y="42" font-size="25" font-weight="bold">How far did the two flat modes move?</text>'
+    yield '<text x="32" y="73">Both move down in pitch. Each axis measures the change in millihertz.</text>'
+    yield '<rect x="110" y="109" width="368" height="368" fill="#eef1ef"/>'
+    for j, colour in ((1, "#efcfb8"), (0, "#b8ded6")):
+        edge = " ".join(f"{110+0.46*x:.1f},{477-0.46*crossing(x,j):.1f}"
+                        for x in range(800, -1, -5))
+        yield f'<polygon points="110,109 478,109 {edge}" fill="{colour}"/>'
+    for i in range(0, 81, 10):
+        x, y = 110+i*4.6, 477-i*4.6
+        yield f'<path d="M{x} 109V477 M110 {y}H478" stroke="#849692" opacity=".4"/>'
+        yield f'<text x="{x}" y="500" text-anchor="middle">{i}</text>'
+        yield f'<text x="94" y="{y+6}" text-anchor="end">{i}</text>'
+    yield '<text x="294" y="526" text-anchor="middle">Outer mode</text>'
+    yield '<text transform="translate(42 293) rotate(-90)" text-anchor="middle">Inner mode</text>'
+    yield '<path d="M110 477V247H340V477Z" fill="none" stroke="#7c3a23" stroke-width="3" stroke-dasharray="8 5"/>'
+    yield '<path d="M110 477V247L340 477Z" stroke="#142d32" stroke-width="3.5" fill="#fbc16b" fill-opacity=".65"/>'
+    for label, (p, s) in enumerate((SEPARATE, SHARED), 2):
+        x = round(110+0.46*(s+sum(outer)/2))
+        y = round(477-0.46*(p+sum(inner)/2))
+        yield f'<circle cx="{x}" cy="{y}" r="13" fill="#142d32"/>'
+        yield f'<text x="{x}" y="{y+6}" fill="white" font-weight="bold" text-anchor="middle">{label}</text>'
+    for y, colour, label in [(133, "#b8ded6", "Ringing alone can fit"),
+                             (172, "#efcfb8", "Boundary with uncertain tuning"),
+                             (211, "#eef1ef", "This pair falls short")]:
+        yield f'<rect x="532" y="{y-17}" width="29" height="20" fill="{colour}" stroke="#96a7a0"/>'
+        yield f'<text x="577" y="{y}">{label}</text>'
+    yield '<path d="M532 244H962" stroke="#c9c5bc"/>'
+    yield '<text x="532" y="284" font-size="20" font-weight="bold">Triangle · 50 mHz to share</text>'
+    yield '<text x="532" y="315">Neither rival fits in the triangle.</text>'
+    yield '<text x="532" y="365" font-size="20" font-weight="bold" fill="#7c3a23">Dashed box · 50 mHz each</text>'
+    yield '<text x="532" y="396">Clip 2 fits in the box.</text>'
+    yield '<text x="532" y="447">Clip 3 needs less total motion,</text>'
+    yield '<text x="532" y="474">but more than 50 mHz on one mode.</text>'
+    yield '</g></svg>'
+
+
 def main():
     for name, signal in clips():
         with wave.open(str(ROOT/"audio"/(name + ".wav")), "wb") as f:
             f.setparams((1, 2, RATE, 0, "NONE", "PCM"))
             f.writeframes(struct.pack(f"<{len(signal)}h", *signal))
+    (ROOT/"figures"/"drift.svg").write_text("\n".join(drift_figure()) + "\n", encoding="utf-8")
     (ROOT/"figures"/"timing.svg").write_text("\n".join(timing_figure()) + "\n", encoding="utf-8")
     (ROOT/"figures"/"beats.svg").write_text("\n".join(beats_figure()) + "\n", encoding="utf-8")
     (ROOT/"figures"/"strings.svg").write_text("\n".join(figure()) + "\n", encoding="utf-8")

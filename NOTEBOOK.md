@@ -62,6 +62,10 @@ In [the three-string calculation](studies/02a-three-strings.md#two-bands-one-ham
 
 In the [four-reading test](studies/03a-fresh.md), knowing an interval of possible frequencies gives a sharp limit on how much of a new tone can hide in an old one. A recording that narrows the interval can improve the decision without identifying any individual string. On a coupled instrument, narrowing each of four intervals separately can leave the full span almost unchanged. Compare three listeners who inherit the same album as a single enclosing interval, four small intervals or a joint set of possible instruments. How much can they each guarantee about the next strike?
 
+## When can we stop at pairs?
+
+[Forty samples](studies/05a-transfer.md) give an example in which we can derive the tuning constraints from other music. The answer to the disputed note depends on which **pairs** of frequencies can coexist. Even exact individual ranges can allow an impossible explanation. [The joint calculation](studies/05b-joint.md) gives a small representation using four polynomial coefficients and eight inequalities. The critical assumption is freedom to choose the phases and levels of the old modes under one total amplitude limit. How does the required information change when the player has only one hammer and its motion must explain several frequency bands?
+
 ## A page to add
 
 Give the listener a question. Write down two possible instruments or performances. Say what the listener observes and what is withheld. Prove where the answers coincide or separate. Change one assumption. Include the example that defeated your first idea.
