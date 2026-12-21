@@ -70,6 +70,10 @@ In the [four-reading test](studies/03a-fresh.md), knowing an interval of possibl
 
 [Which string owns the unison?](studies/03b-overlap.md) separates two questions about an overlapping band. Which string has more power among the two modelled voices? Does one account for more power than everything left after subtracting it from the measured sound? Close to a tie, even a small measurement error can give different answers. The unison example shows how the association of each string with its decay rate could be as important to keep as the pitches themselves.
 
+## Which instant do we want to hear?
+
+[When did the damper touch?](studies/03c-contact.md) gives two histories whose first touches are over 52 ms apart. Both fit the target and the same three calibration readings. If the extra damping rate rises linearly, every sample after the rise remembers its midpoint. [Choosing one more reading](studies/03c-contact.md#where-would-you-take-one-more-reading) during the rise can help when we know the phases. Where should we measure when the phases are uncertain? Could a second track help if we trust the final rate but each player presses differently?
+
 ## A page to add
 
 Give the listener a question. Write down two possible instruments or performances. Say what the listener observes and what is withheld. Prove where the answers coincide or separate. Change one assumption. Include the example that defeated your first idea.

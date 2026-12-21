@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="490" viewBox="0 0 1000 490">
+<title>A softer damper can start earlier. Three measurements constrain its strength.</title>
+<rect width="1000" height="490" rx="14" fill="#faf6ed"/>
+<g font-family="DejaVu Sans,sans-serif" font-size="17" fill="#142d32">
+<text x="38" y="39" font-size="25" font-weight="bold">When could the damper have touched A?</text>
+<text x="38" y="70">Each line gives times that fit clip 2. The gold strip adds the evidence from clip 4.</text>
+<rect x="170" y="206.03" width="770" height="59.99" fill="#f8d394"/>
+<path d="M170 93V413" stroke="#b3b9af" stroke-dasharray="4 4"/>
+<text x="170" y="439" text-anchor="middle">930</text>
+<path d="M280 93V413" stroke="#b3b9af" stroke-dasharray="4 4"/>
+<text x="280" y="439" text-anchor="middle">940</text>
+<path d="M390 93V413" stroke="#b3b9af" stroke-dasharray="4 4"/>
+<text x="390" y="439" text-anchor="middle">950</text>
+<path d="M500 93V413" stroke="#b3b9af" stroke-dasharray="4 4"/>
+<text x="500" y="439" text-anchor="middle">960</text>
+<path d="M610 93V413" stroke="#b3b9af" stroke-dasharray="4 4"/>
+<text x="610" y="439" text-anchor="middle">970</text>
+<path d="M720 93V413" stroke="#b3b9af" stroke-dasharray="4 4"/>
+<text x="720" y="439" text-anchor="middle">980</text>
+<path d="M830 93V413" stroke="#b3b9af" stroke-dasharray="4 4"/>
+<text x="830" y="439" text-anchor="middle">990</text>
+<path d="M940 93V413" stroke="#b3b9af" stroke-dasharray="4 4"/>
+<text x="940" y="439" text-anchor="middle">1000</text>
+<text x="142" y="408" text-anchor="end">0.50</text>
+<path d="M674.9 402 H930.1" stroke="#00756e" stroke-width="6"/>
+<path d="M662.8 392 H926.8" stroke="#00756e" stroke-width="6"/>
+<path d="M650.7 382 H923.5" stroke="#00756e" stroke-width="6"/>
+<path d="M637.5 372 H921.3" stroke="#00756e" stroke-width="6"/>
+<path d="M624.3 362 H916.9" stroke="#00756e" stroke-width="6"/>
+<text x="142" y="358" text-anchor="end">0.55</text>
+<path d="M610.0 352 H913.6" stroke="#00756e" stroke-width="6"/>
+<path d="M595.7 342 H910.3" stroke="#00756e" stroke-width="6"/>
+<path d="M580.3 332 H905.9" stroke="#00756e" stroke-width="6"/>
+<path d="M562.7 322 H901.5" stroke="#00756e" stroke-width="6"/>
+<path d="M546.2 312 H896.0" stroke="#00756e" stroke-width="6"/>
+<text x="142" y="308" text-anchor="end">0.60</text>
+<path d="M531.9 302 H891.6" stroke="#00756e" stroke-width="6"/>
+<path d="M517.6 292 H886.1" stroke="#00756e" stroke-width="6"/>
+<path d="M504.4 282 H879.5" stroke="#00756e" stroke-width="6"/>
+<path d="M490.1 272 H874.0" stroke="#00756e" stroke-width="6"/>
+<path d="M475.8 262 H866.3" stroke="#883a1e" stroke-width="6"/>
+<text x="142" y="258" text-anchor="end">0.65</text>
+<path d="M462.6 252 H859.7" stroke="#883a1e" stroke-width="6"/>
+<path d="M448.3 242 H852.0" stroke="#883a1e" stroke-width="6"/>
+<path d="M432.9 232 H843.2" stroke="#883a1e" stroke-width="6"/>
+<path d="M417.5 222 H834.4" stroke="#883a1e" stroke-width="6"/>
+<path d="M402.1 212 H824.5" stroke="#883a1e" stroke-width="6"/>
+<text x="142" y="208" text-anchor="end">0.70</text>
+<path d="M385.6 202 H813.5" stroke="#00756e" stroke-width="6"/>
+<path d="M368.0 192 H802.5" stroke="#00756e" stroke-width="6"/>
+<path d="M349.3 182 H790.4" stroke="#00756e" stroke-width="6"/>
+<path d="M329.5 172 H776.1" stroke="#00756e" stroke-width="6"/>
+<path d="M311.9 162 H761.8" stroke="#00756e" stroke-width="6"/>
+<text x="142" y="158" text-anchor="end">0.75</text>
+<path d="M294.3 152 H745.3" stroke="#00756e" stroke-width="6"/>
+<path d="M277.8 142 H727.7" stroke="#00756e" stroke-width="6"/>
+<path d="M262.4 132 H709.0" stroke="#00756e" stroke-width="6"/>
+<path d="M247.0 122 H687.0" stroke="#00756e" stroke-width="6"/>
+<path d="M232.7 112 H663.9" stroke="#00756e" stroke-width="6"/>
+<text x="142" y="108" text-anchor="end">0.80</text>
+<path d="M218.4 102 H637.5" stroke="#00756e" stroke-width="6"/>
+<text x="35" y="108">Gentle</text><text x="35" y="408">Firm</text>
+<text x="77" y="263" font-size="23" font-style="italic" text-anchor="middle">q</text>
+<text x="555" y="474" text-anchor="middle">Contact time from the start of the note (ms)</text>
+</g></svg>

@@ -205,7 +205,7 @@ For the separate-voice comparison write $z=x+p+\eta$ with $x$ the true A bins an
 
 For a crowded harmonic, save the allowed voices, their association with strings, the error allowance and the range of the decision. A run of undecided frames is a gap in evidence. Treating the first one as the permanent end of a track can lose the only later evidence that a string stopped.
 
-A useful next experiment would keep the other string ringing and put an unknown change of damping inside the block. Which stop times can reproduce every sample? Does a second partial with the same stop time remove the ambiguity of the first one? This study assumes uninterrupted decays and supplied modes. It estimates neither a stop time nor the number of strings.
+The [next experiment](03c-contact.md) keeps the other string ringing and puts an unknown change of damping inside the block. Which stop times can reproduce every sample? Does a second partial with the same stop time remove the ambiguity of the first one? This study assumes uninterrupted decays and supplied modes. It estimates neither a stop time nor the number of strings.
 
 The numerical examples use floating point. The [tests](../tests/test_dominance.py) construct both endpoint waveforms and remeasure their Fourier bins independently. Machine roundoff is not enclosed. A separate synthetic double-stop experiment on the dobro motivated the question. This example uses a new two-tone signal and a real time-domain fit.
 

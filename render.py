@@ -115,6 +115,28 @@ def overlap():
     return sequence(*parts)
 
 
+def contact():
+    """One unison, two overlapping partials, a control and a calibration."""
+    from contact import MODES, RATE, STRIDE, NOMINAL
+    parts = []
+    length = 3*RATE//2
+    for amplitudes, stop in [((10000, 3500), 0.975),
+                             ((8000, 2800, 6000, 2100), 0.975),
+                             ((8000, 2800, 6000, 2100), None),
+                             ((10000, 3500), 0.150)]:
+        part = []
+        for i in range(length):
+            t = i/RATE
+            extra = float(NOMINAL)**(max(0, t-stop)*RATE/STRIDE) if stop is not None else 1
+            value = sum(a*float(r)**(i/STRIDE)*math.cos(math.tau*h*440*t+phase)
+                        * (extra if string == "A" else 1)
+                        for a, (h, string, r), phase in zip(amplitudes, MODES, (0, 0.3, 1.3, -0.2)))
+            fade = 0.5-0.5*math.cos(math.pi*min(1, i/192, (length-1-i)/192))
+            part.append(round(fade*value))
+        parts.append(part)
+    return sequence(*parts)
+
+
 def clips():
     stroke = pulse()
     yield "jam-question", question()
@@ -141,6 +163,7 @@ def clips():
             part[-1-i] = round(part[-1-i]*gain)
     yield "03-fresh", sequence(*parts)
     yield "03-overlap", overlap()
+    yield "03-contact", contact()
     a, b, c = (440*2**(i/1200) for i in (1, 0, -1))
     yield "04-path", sequence(notes(4, a, b), notes(4, b, c), notes(4, a, c))
     yield "05-target", sequence(notes(1, 879), notes(1, 881))
@@ -327,11 +350,47 @@ def overlap_figure():
     yield '</g></svg>'
 
 
+def contact_figure():
+    """Feasible times at each selected strength, with a second clip's constraint."""
+    from fractions import Fraction as Q
+    from contact import calibration_counts, calibration, inner
+
+    def y(q):
+        return 102+float((Q(4, 5)-q)*1000)
+
+    low, high = calibration(calibration_counts())[0]
+    yield '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="490" viewBox="0 0 1000 490">'
+    yield '<title>A softer damper can start earlier. Three measurements constrain its strength.</title>'
+    yield '<rect width="1000" height="490" rx="14" fill="#faf6ed"/>'
+    yield '<g font-family="DejaVu Sans,sans-serif" font-size="17" fill="#142d32">'
+    yield '<text x="38" y="39" font-size="25" font-weight="bold">When could the damper have touched A?</text>'
+    yield '<text x="38" y="70">Each line gives times that fit clip 2. The gold strip adds the evidence from clip 4.</text>'
+    yield f'<rect x="170" y="{y(high):.2f}" width="770" height="{y(low)-y(high):.2f}" fill="#f8d394"/>'
+    for i in range(8):
+        x = 170+i*110
+        yield f'<path d="M{x} 93V413" stroke="#b3b9af" stroke-dasharray="4 4"/>'
+        yield f'<text x="{x}" y="439" text-anchor="middle">{930+10*i}</text>'
+    for k in range(50, 81):
+        q = Q(k, 100)
+        pos = y(q)
+        if k % 5 == 0:
+            yield f'<text x="142" y="{pos+6:.0f}" text-anchor="end">{float(q):.2f}</text>'
+        colour = "#883a1e" if low <= q <= high else "#00756e"
+        for left, right in inner(2, "A", q):
+            yield (f'<path d="M{170+1.1*(left-9300):.1f} {pos:.0f} H{170+1.1*(right-9300):.1f}" '
+                   f'stroke="{colour}" stroke-width="6"/>')
+    yield '<text x="35" y="108">Gentle</text><text x="35" y="408">Firm</text>'
+    yield '<text x="77" y="263" font-size="23" font-style="italic" text-anchor="middle">q</text>'
+    yield '<text x="555" y="474" text-anchor="middle">Contact time from the start of the note (ms)</text>'
+    yield '</g></svg>'
+
+
 def main():
     for name, signal in clips():
         with wave.open(str(ROOT/"audio"/(name + ".wav")), "wb") as f:
             f.setparams((1, 2, RATE, 0, "NONE", "PCM"))
             f.writeframes(struct.pack(f"<{len(signal)}h", *signal))
+    (ROOT/"figures"/"contact.svg").write_text("\n".join(contact_figure()) + "\n", encoding="utf-8")
     (ROOT/"figures"/"overlap.svg").write_text("\n".join(overlap_figure()) + "\n", encoding="utf-8")
     (ROOT/"figures"/"drift.svg").write_text("\n".join(drift_figure()) + "\n", encoding="utf-8")
     (ROOT/"figures"/"timing.svg").write_text("\n".join(timing_figure()) + "\n", encoding="utf-8")

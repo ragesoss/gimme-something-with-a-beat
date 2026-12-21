@@ -26,12 +26,13 @@ summary{cursor:pointer;color:var(--rust);font-weight:600;margin-top:1rem}
 img{display:block;width:100%;margin:1.2rem 0}
 input[type=range]{width:100%;accent-color:#00746e}
 output{font-variant-numeric:tabular-nums;font-weight:bold}
+select{font:inherit;color:var(--ink);background:white;border:1px solid #899995;padding:.35em;max-width:100%}
 footer{font-size:.9rem;color:var(--muted)}
 @media(max-width:640px){.row{grid-template-columns:1fr}audio{max-width:460px}}
 </style>
 </head>
 <body>
-<header><div><b>Listen / 21 examples</b>
+<header><div><b>Listen / 22 examples</b>
 <h1>Gimme Something with a <em>Beat</em></h1>
 <p>Try the questions by ear. Each recording starts only when you press play. Opening another pauses the previous one.</p></div></header>
 <main>
@@ -85,7 +86,25 @@ footer{font-size:.9rem;color:var(--muted)}
 <p>At 550 ms try changing the allowed error. Both fits measure the same three frequency bins. The longer one uses more of the surrounding sound to estimate each voice.</p>
 <div class="row"><label for="allowance">Allowed RMS error in counts</label><input id="allowance" type="range" min="1" max="110" value="25"></div>
 <output for="allowance" id="unison"></output>
-<p>If each voice also gets a free slope in its complex amplitude, both answers fit at every setting on this slider.</p></details></section>
+<p>If each voice also gets a free slope in its complex amplitude, both answers fit at every setting on this slider.</p></details>
+<h2>Did a damper touch the string?</h2>
+<p>Four unisons, each a second and a half. In the first three, listen for a change near one second. The fourth gives you an example of early damping.</p>
+<div class="row"><label for="t22">Three puzzles and a clue</label><audio id="t22" controls preload="metadata" src="audio/03-contact.wav"></audio></div>
+<details><summary>Which clues let you time the stop?</summary>
+<p>A damper touched string A after 975 ms in both of the first two clips. String B kept ringing. Both strings rang in clip 3. From 49 readings of the first clip even continued ringing fits. The extra partial in clip 2 lets us identify A.</p>
+<img src="figures/contact.svg" alt="Feasible contact times run earlier under gentle damping. The fourth clip narrows the strength range.">
+<p>Can you place the contact in clip 2 within 25 ms of every possible answer? Assume the damping starts instantly. The strength is the fraction of amplitude left after one step, relative to free decay. Change how much you trust the fourth clip.</p>
+<div class="row"><label for="law">Damping strength</label><select id="law">
+<option value="9344,9991">Unknown</option>
+<option value="9502,9936">Same as clip 4</option>
+<option value="9470,9948">May differ by 0.02</option>
+<option value="9452,9953">May differ by 0.03</option>
+<option value="9544,9915">Known exactly</option>
+</select></div>
+<div class="row"><label for="guess">Your contact time (ms)</label><input id="guess" type="range" min="9300" max="10000" value="9750" step="1"></div>
+<output for="law guess" id="timing"></output>
+<p>If the damper takes 1 to 20 ms to press down, two first touches over 52 ms apart fit even with the same strength across performances.</p>
+</details></section>
 <section><b>04 &nbsp; / &nbsp; Drift</b><h2>Join the two intervals</h2><p>Listen for the first dip in each pair. The third pair brings together the two outer pitches.</p>
 <div class="row"><label for="t13">One cent, one cent, two cents</label><audio id="t13" controls preload="metadata" src="audio/04-path.wav"></audio></div></section>
 <section><b>05 &nbsp; / &nbsp; The album</b><h2>Which key played the high line?</h2><p>Three keys A, B and C each have one fixed pitch in this band, high or low. A plays first. B or C plays second. You also have two duets.</p>
@@ -113,6 +132,24 @@ function showUnison() {
 }
 allowance.addEventListener('input', showUnison);
 showUnison();
+// contact.py proves the inner intervals in the menu and excludes every
+// time more than 0.1 ms beyond them. Keep the rounding gap visible.
+const law = document.getElementById('law');
+const guess = document.getElementById('guess');
+function showContact() {
+  const [lo, hi] = law.value.split(',').map(Number);
+  const t = Number(guess.value);
+  const risk = Math.max(hi-t, t-lo);
+  const result = risk > 250 ? 'Too far from at least one possible time.' :
+    risk+1 <= 250 ? 'Within 25 ms of every possible time.' : 'Unresolved at this precision.';
+  const ms = value => (value/10).toFixed(1);
+  guess.setAttribute('aria-valuetext', ms(t)+' milliseconds');
+  document.getElementById('timing').value =
+    ms(t)+' ms · Worst error between '+ms(risk)+' and '+ms(risk+1)+' ms. '+result;
+}
+law.addEventListener('change', showContact);
+guess.addEventListener('input', showContact);
+showContact();
 document.addEventListener('play', event => {
   for (const player of document.querySelectorAll('audio')) {
     if (player !== event.target) player.pause();

@@ -109,7 +109,7 @@ class PublicationTests(unittest.TestCase):
         root = render.ROOT
         files = set((root/"audio").glob("*.wav"))
         page = (root/"listen.html").read_text(encoding="utf-8")
-        self.assertEqual(len(files), 21)
+        self.assertEqual(len(files), 22)
         self.assertNotIn("autoplay", page)
         self.assertEqual(files, {root/f for f in re.findall(r'src="(audio/[^"]+)"', page)})
         for name, expected in render.clips():
@@ -126,7 +126,7 @@ class PublicationTests(unittest.TestCase):
     def test_figures(self):
         for stem, source in (("strings", render.figure), ("beats", render.beats_figure),
                              ("timing", render.timing_figure), ("drift", render.drift_figure),
-                             ("overlap", render.overlap_figure)):
+                             ("overlap", render.overlap_figure), ("contact", render.contact_figure)):
             svg = (render.ROOT/"figures"/(stem+".svg")).read_text(encoding="utf-8")
             ElementTree.fromstring(svg)
             self.assertEqual(svg, "\n".join(source()) + "\n")
