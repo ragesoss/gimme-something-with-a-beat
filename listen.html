@@ -120,6 +120,22 @@ footer{font-size:.9rem;color:var(--muted)}
 <div class="row"><label for="guess">Your contact time (ms)</label><input id="guess" type="range" min="9300" max="10000" value="9750" step="1"></div>
 <output for="law guess" id="timing"></output>
 <p>If the damper takes 1 to 20 ms to press down, two first touches over 52 ms apart fit even with the same strength across performances.</p>
+</details>
+<details id="phase"><summary>Which two samples tell a sudden stop from a gradual one?</summary>
+<p>Keep the same second clip. Compare a sudden change at 975 ms with a 20 ms press centred there. Both have the same final damping strength. You have to infer the phases and levels from the original 49 readings.</p>
+<a href="figures/phase.svg"><img src="figures/phase.svg" alt="The two narrow ovals overlap on each axis alone. Subtracting frame 23177 from frame 23395 separates the two predictions, even with ten counts of error per reading."></a>
+<p>Keep frame 23395. Try subtracting a second reading about four cycles earlier. What happens if you move just one frame? Then try a weighted combination of five readings.</p>
+<div class="row"><label for="measure">How to combine the readings</label><select id="measure">
+<option value="solo">Frame 23395 alone</option>
+<option value="before">Subtract frame 23176</option>
+<option value="pair" selected>Subtract frame 23177</option>
+<option value="after">Subtract frame 23178</option>
+<option value="five">Weight five frames</option>
+</select></div>
+<div class="row"><label for="noise">Error per new reading (counts)</label><input id="noise" type="range" min="0" max="20" value="10" step="0.1"></div>
+<p id="span"></p>
+<output for="measure noise" id="contrast"></output>
+<p>Each score is divided by the sum of the absolute weights so the same error allowance applies. Overlap leaves that score undecided for some observations. Another combination might still work.</p>
 </details></section>
 <section><b>04 &nbsp; / &nbsp; Drift</b><h2>Join the two intervals</h2><p>Listen for the first dip in each pair. The third pair brings together the two outer pitches.</p>
 <div class="row"><label for="t13">One cent, one cent, two cents</label><audio id="t13" controls preload="metadata" src="audio/04-path.wav"></audio></div></section>
@@ -179,6 +195,35 @@ function showContact() {
 law.addEventListener('change', showContact);
 guess.addEventListener('input', showContact);
 showContact();
+function revealPhase() {
+  if (location.hash === '#phase') document.getElementById('phase').open = true;
+}
+window.addEventListener('hashchange', revealPhase);
+revealPhase();
+// Intervals from phase.py, in counts per unit absolute weight.
+const predictions = {
+  solo: [2286.04356,2406.10748,2238.82030,2360.88291],
+  before: [119.11731,128.44698,96.02509,105.52750],
+  pair: [-44.29795,-42.17590,-67.59873,-64.85164],
+  after: [-176.62081,-163.02759,-199.75564,-185.84459],
+  five: [13.18581,13.62753,-10.13844,-9.11689]
+};
+const measure = document.getElementById('measure');
+const noise = document.getElementById('noise');
+function showContrast() {
+  const [a,b,c,d] = predictions[measure.value];
+  const e = Number(noise.value);
+  const interval = (lo,hi) => (lo-e).toFixed(2)+' to '+(hi+e).toFixed(2);
+  const gap = a-d-2*e;
+  noise.setAttribute('aria-valuetext', e.toFixed(1)+' counts');
+  document.getElementById('span').textContent =
+    'Step '+interval(a,b)+' · Rise '+interval(c,d);
+  document.getElementById('contrast').value = '±'+e.toFixed(1)+' counts · '+
+    (gap>0 ? 'Separated by '+gap.toFixed(2)+' counts.' : 'The two ranges overlap.');
+}
+measure.addEventListener('change', showContrast);
+noise.addEventListener('input', showContrast);
+showContrast();
 document.addEventListener('play', event => {
   for (const player of document.querySelectorAll('audio')) {
     if (player !== event.target) player.pause();

@@ -455,12 +455,77 @@ def contact_figure():
     yield '</g></svg>'
 
 
+def phase_figure():
+    """Boundary of each pair of predictions, projected from its fitted ball."""
+    from phase import PARTNER, TARGET, PAIR, fit, row
+    from contact import readings
+    from dominance import combine, dot, norm
+
+    def x(a):
+        return 105+2.52*(a-2350)
+
+    def y(b):
+        return 510-1.93*(b-2220)
+
+    yield '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="605" viewBox="0 0 1000 605">'
+    yield '<title>Two possible readings taken together distinguish a step from a rise</title>'
+    yield '<rect width="1000" height="605" rx="14" fill="#faf6ed"/>'
+    yield '<g font-family="DejaVu Sans,sans-serif" fill="#142d32" font-size="17">'
+    yield '<text x="38" y="45" font-weight="bold" font-size="26">Which pairs of readings can occur together?</text>'
+    yield '<text x="38" y="80">Each point in an oval represents a possible fit to the same 49 readings. Units are sample counts.</text>'
+    yield '<text x="105" y="123" font-weight="bold">Later reading · frame 23395</text>'
+    for value in (2360, 2400, 2440, 2480):
+        yield f'<path d="M{x(value):.1f} 141V521" stroke="#d2d4c9"/>'
+        yield f'<text x="{x(value):.1f}" y="546" text-anchor="middle">{value}</text>'
+    for value in (2220, 2260, 2300, 2340, 2380):
+        yield f'<path d="M95 {y(value):.1f}H504" stroke="#d2d4c9"/>'
+        yield f'<text x="85" y="{y(value):.1f}" text-anchor="end">{value}</text>'
+    yield '<text x="105" y="578" font-weight="bold">Earlier reading · frame 23177</text>'
+    yield '<path d="M540 109V564" stroke="#c6c2b7"/>'
+    yield '<text x="575" y="144" font-weight="bold" font-size="23">Later minus earlier</text>'
+    yield '<text x="575" y="178">Before error on the new readings</text>'
+    yield '<text x="575" y="348">With up to 10 counts of error on each</text>'
+    yield '<text x="575" y="517">The intervals still miss each other.</text>'
+    yield '<text x="575" y="548">A difference of −109 separates them.</text>'
+    for rise, label, colour in [(False, "Step", "#00756e"), (True, "Rise", "#a64421")]:
+        h = fit(rise, readings(2))
+        # Cholesky factor of the 2 x 2 Gram matrix, without
+        # subtracting nearly equal squares for the small perpendicular axis.
+        a, b = (row(i, rise) for i in (PARTNER, TARGET))
+        m, n = dot(a, h.centre), dot(b, h.centre)
+        u, v = (combine(h.inverse, r) for r in (a, b))
+        length = norm(u)
+        axis = [t/length for t in u]
+        along = dot(axis, v)
+        across = norm([t-along*s for t, s in zip(v, axis)])
+        points = []
+        for k in range(120):
+            p = math.tau*k/120
+            dx = h.radius*length*math.cos(p)
+            dy = h.radius*(along*math.cos(p)+across*math.sin(p))
+            points.append(f"{x(m+dx):.2f},{y(n+dy):.2f}")
+        yield (f'<polygon points="{" ".join(points)}" fill="{colour}" '
+               f'fill-opacity=".6" stroke="{colour}" stroke-width="1.6"/>')
+        tx, ty = (392, 420) if rise else (156, 234)
+        yield f'<text x="{tx}" y="{ty}" fill="{colour}" font-weight="bold" font-size="20">{label}</text>'
+        for top, allowance in ((218, 0), (388, 20)):
+            lo, hi = h.interval(PAIR)
+            lo, hi = lo-allowance, hi+allowance
+            pos = top+55*rise
+            yield (f'<text x="575" y="{pos}" fill="{colour}" font-weight="bold">{label}</text>'
+                   f'<text x="945" y="{pos}" text-anchor="end">{lo:.2f} to {hi:.2f}</text>')
+            yield (f'<path d="M{575+3.7*(lo+160):.2f} {pos+15}H{575+3.7*(hi+160):.2f}" '
+                   f'stroke="{colour}" stroke-width="9"/>')
+    yield '</g></svg>'
+
+
 def main():
     for name, signal in clips():
         with wave.open(str(ROOT/"audio"/(name + ".wav")), "wb") as f:
             f.setparams((1, 2, RATE, 0, "NONE", "PCM"))
             f.writeframes(struct.pack(f"<{len(signal)}h", *signal))
     (ROOT/"figures"/"bridge.svg").write_text("\n".join(bridge_figure()) + "\n", encoding="utf-8")
+    (ROOT/"figures"/"phase.svg").write_text("\n".join(phase_figure()) + "\n", encoding="utf-8")
     (ROOT/"figures"/"contact.svg").write_text("\n".join(contact_figure()) + "\n", encoding="utf-8")
     (ROOT/"figures"/"overlap.svg").write_text("\n".join(overlap_figure()) + "\n", encoding="utf-8")
     (ROOT/"figures"/"drift.svg").write_text("\n".join(drift_figure()) + "\n", encoding="utf-8")

@@ -45,6 +45,8 @@ The [notebook](NOTEBOOK.md) connects the six problems and sets out the larger in
 
 [When did the damper touch?](studies/03c-contact.md) Try timing a change in one string while its partner keeps ringing. Three readings from another performance can put you within 25 ms. What if the damper takes time to press down?
 
+[Which two samples would you keep?](studies/03d-phase.md) An exact reading can leave a damper change ambiguous. Two noisy readings taken four cycles apart can settle it. Try moving one by a single frame.
+
 [Forty samples and a disputed note](studies/05a-transfer.md) Use 36 readings on other music to locate the four resonances. Find how far the tuning can move before a fresh tone becomes optional in the remaining four readings. Then give a second listener [every possible frequency for each resonance](studies/05b-joint.md) and see what disappears when the lists travel separately.
 
 ## Listen and reproduce
