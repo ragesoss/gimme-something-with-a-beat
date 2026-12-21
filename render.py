@@ -137,37 +137,61 @@ def contact():
     return sequence(*parts)
 
 
-def damped_bridge():
-    """Two matched hammer strikes, six string contacts and a free control."""
+def bridge_motion(state, matrix, count):
     from operator import mul
-    from bridge import A, B, LIMIT
-    from damped import CLIPS, FIXED, LABELS, LENGTH, RING, transition
+    from damped import FIXED
 
-    def play(state, model, site, loss, count):
-        step = [tuple(x/FIXED for x in row) for row in transition(model, site, loss, 1)]
-        sound = []
-        for _ in range(count):
-            sound.append(state[-1])
-            state = [sum(map(mul, row, state)) for row in step]
-        return sound, state
+    step = [tuple(x/FIXED for x in row) for row in matrix]
+    sound = []
+    for _ in range(count):
+        sound.append(state[-1])
+        state = [sum(map(mul, row, state)) for row in step]
+    return sound, state
+
+
+def bridge_starts():
+    from bridge import A, B, LIMIT
 
     r = LIMIT
     scale = (2*r+1)/(math.sqrt(3)*(2+r))
-    starts = {}
-    for model, hit in ((A, (r, 1, r)), (B, (scale, r*scale, scale))):
-        state = [0]*4 + [7500*h for h in hit] + [0]
-        starts[model] = play(state, model, 0, 0, RATE)
+    return {A: [0]*4+[7500*r, 7500, 7500*r, 0],
+            B: [0]*4+[7500*scale, 7500*(r*scale), 7500*scale, 0]}
+
+
+def bridge_clip(part):
+    for i in range(192):
+        gain = 0.5-0.5*math.cos(math.pi*i/192)
+        part[i] *= gain
+        part[-1-i] *= gain
+    return list(map(round, part))
+
+
+def damped_bridge():
+    """Two matched hammer strikes, six string contacts and a free control."""
+    from damped import CLIPS, LABELS, LENGTH, RING, transition
+
+    starts = {p: bridge_motion(state, transition(p, 0, 0, 1), RATE)
+              for p, state in bridge_starts().items()}
     parts = []
     for label in CLIPS:
         model, site = LABELS[label]
         free, state = starts[model]
-        tail, _ = play(state, model, site, 0 if label == RING else 8, LENGTH-RATE)
-        part = free + tail
-        for i in range(192):
-            gain = 0.5-0.5*math.cos(math.pi*i/192)
-            part[i] *= gain
-            part[-1-i] *= gain
-        parts.append(list(map(round, part)))
+        matrix = transition(model, site, 0 if label == RING else 8, 1)
+        tail, _ = bridge_motion(state, matrix, LENGTH-RATE)
+        parts.append(bridge_clip(free + tail))
+    return sequence(*parts)
+
+
+def fading_bridge():
+    """Repeat clip 5 of the damper experiment with two natural loss profiles."""
+    from bridge import B
+    from fading import LENGTH, PROFILES, STRING, step
+
+    parts = []
+    for loss in PROFILES:
+        free, state = bridge_motion(bridge_starts()[B], step(loss, STRING, 0, 1), RATE)
+        tail, _ = bridge_motion(state, step(loss, STRING, 8, 1), LENGTH-RATE)
+        parts.append(bridge_clip(free + tail))
     return sequence(*parts)
 
 
@@ -189,6 +213,7 @@ def clips():
     yield "02-three-strings", sequence(*(mix(5, line) for line in comparison()))
     yield "02-room", sequence(*(mix(ROOM_SECONDS, line) for line in listening_lines()))
     yield "02-damper", damped_bridge()
+    yield "02-fading", fading_bridge()
     yield "03-residual", sequence(residual(2*RATE), residual(RATE//5)*10)
     parts = list(listen_parts())
     for part in parts:

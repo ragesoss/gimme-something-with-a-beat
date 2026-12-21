@@ -109,7 +109,7 @@ class PublicationTests(unittest.TestCase):
         root = render.ROOT
         files = set((root/"audio").glob("*.wav"))
         page = (root/"listen.html").read_text(encoding="utf-8")
-        self.assertEqual(len(files), 23)
+        self.assertEqual(len(files), 24)
         self.assertNotIn("autoplay", page)
         self.assertEqual(files, {root/f for f in re.findall(r'src="(audio/[^"]+)"', page)})
         for name, expected in render.clips():

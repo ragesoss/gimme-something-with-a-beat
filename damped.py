@@ -107,14 +107,19 @@ def transition(model, site, gamma, frames):
     """Scaled exp(generator * frames / RATE). Backward steps only when free."""
     if not -2*HOP <= frames <= HOP or (frames < 0 and gamma):
         raise ValueError("outside the time and damping bounds")
-    dt = Q(frames, RATE*4096)
+    return exponential(generator(model, site, gamma), frames)
+
+
+def exponential(matrix, frames, squarings=12):
+    """Fixed point exponential. Callers bound step size and propagation error."""
+    dt = Q(frames, RATE*2**squarings)
     h = tuple(tuple(round(x*dt*FIXED) for x in row)
-              for row in generator(model, site, gamma))
+              for row in matrix)
     result = IDENTITY
     for k in range(20, 0, -1):
         term = multiply(h, result, k)
         result = tuple(tuple(a+b for a, b in zip(i, t)) for i, t in zip(IDENTITY, term))
-    for _ in range(12):
+    for _ in range(squarings):
         result = multiply(result, result)
     return result
 
@@ -143,19 +148,11 @@ def upper(x):
     return lower(x)+Q(1, SCALE)
 
 
-class Interval:
-    """Centre matrix, variation bound and exact least squares for this box."""
+class Observation:
+    """Least squares at (a+b)/(2*SCALE), with an operator error bound."""
 
-    def __init__(self, label, lo, hi, before=0):
-        lo, hi = Q(lo), Q(hi)
-        if lo > hi or not (4 <= lo <= hi <= 12 or lo == hi == 0):
-            raise ValueError("choose free motion or a subinterval of [4,12]")
-        a, b = rows(label, lo, before), rows(label, hi, before)
-        # Centre = (a+b)/(2*SCALE). Interpolation remainder uses
-        # 1.01 sqrt(N) < 4 and the bound on the second derivative.
-        diff2 = sum((i-j)**2 for r, s in zip(a, b) for i, j in zip(r, s))
-        curve = (hi-lo)**2/(8*lo**2) if hi > lo else 0
-        self.radius = upper(diff2)/(2*SCALE) + 4*curve + ROUNDING
+    def __init__(self, a, b, radius):
+        self.radius = radius
         centre = [tuple(i+j for i, j in zip(r, s)) for r, s in zip(a, b)]
         self.columns = tuple(zip(*centre))
         self.inv = inverse([[dot(x, y) for y in self.columns] for x in self.columns])
@@ -177,6 +174,21 @@ class Interval:
         loss = self.radius*size
         floor = lower(residual2)*(1-self.radius*self.gain)-loss
         return max(0, floor), upper(residual2)+loss
+
+
+class Interval(Observation):
+    """Centre matrix, variation bound and exact least squares for this box."""
+
+    def __init__(self, label, lo, hi, before=0):
+        lo, hi = Q(lo), Q(hi)
+        if lo > hi or not (4 <= lo <= hi <= 12 or lo == hi == 0):
+            raise ValueError("choose free motion or a subinterval of [4,12]")
+        a, b = rows(label, lo, before), rows(label, hi, before)
+        # Centre = (a+b)/(2*SCALE). Interpolation remainder uses
+        # 1.01 sqrt(N) < 4 and the bound on the second derivative.
+        diff2 = sum((i-j)**2 for r, s in zip(a, b) for i, j in zip(r, s))
+        curve = (hi-lo)**2/(8*lo**2) if hi > lo else 0
+        super().__init__(a, b, upper(diff2)/(2*SCALE) + 4*curve + ROUNDING)
 
 
 def classify(label, records, before=0, rms=RMS):

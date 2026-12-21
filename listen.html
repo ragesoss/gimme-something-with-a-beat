@@ -32,7 +32,7 @@ footer{font-size:.9rem;color:var(--muted)}
 </style>
 </head>
 <body>
-<header><div><b>Listen / 23 examples</b>
+<header><div><b>Listen / 24 examples</b>
 <h1>Gimme Something with a <em>Beat</em></h1>
 <p>Try the questions by ear. Each recording starts only when you press play. Opening another pauses the previous one.</p></div></header>
 <main>
@@ -84,6 +84,19 @@ footer{font-size:.9rem;color:var(--muted)}
 </select></div>
 <output id="bridgeAnswer" for="lookback"></output>
 <p>The graph uses the same damping strength in both fits. The answer allows strengths from 4 to 12 per second and up to 25 counts of root mean square error.</p>
+</details>
+<h2>Can you time a change in a fading note?</h2>
+<p>Clip 5 again, twice. This time all four parts lose energy from the start. The drummer puts the touch somewhere between 900 and 1100 ms. Can you narrow it down?</p>
+<div class="row"><label for="t24">Equal losses, then unequal</label><audio id="t24" controls preload="metadata" src="audio/02-fading.wav"></audio></div>
+<details id="fading"><summary>Try placing the touch on the beat</summary>
+<p>The generator touched B’s middle string at 1000 ms both times. Thirteen readings identify that string in both clips. How far could your guess be from another time that fits those same readings?</p>
+<div class="row"><label for="strength">Extra damping</label><select id="strength">
+<option value="range">4 to 12 per second</option>
+<option value="known">Exactly 8 per second</option>
+</select></div>
+<div class="row"><label for="when">Your estimate (ms)</label><input type="range" id="when" min="900" max="1100" value="1000"></div>
+<output id="timingRisk" for="strength when"></output>
+<p id="timeEvidence"></p>
 </details></section>
 <section><b>03 &nbsp; / &nbsp; Duration</b><h2>Ten short notes</h2><p>Listen to the error left by a tone a quarter hertz too high. In the second half the rival gets to reset its phase and level every 200 ms.</p>
 <div class="row"><label for="t12">One fit, then ten</label><audio id="t12" controls preload="metadata" src="audio/03-residual.wav"></audio></div>
@@ -167,6 +180,24 @@ function showBridge() {
 }
 lookback.addEventListener('change', showBridge);
 showBridge();
+// The endpoints come from the witnesses and exclusions in fading.py.
+const strength = document.getElementById('strength');
+const when = document.getElementById('when');
+function showRisk() {
+  const fixed = strength.value === 'known';
+  const t = Number(when.value);
+  const lower = Math.max(t-900, (fixed ? 1058 : 1100)-t);
+  const upper = Math.max(t-900, (fixed ? 1060 : 1100)-t);
+  const risk = lower === upper ? lower : lower+' to '+upper;
+  when.setAttribute('aria-valuetext', t+' milliseconds');
+  document.getElementById('timingRisk').value = t+' ms · Worst error '+risk+' ms.';
+  document.getElementById('timeEvidence').textContent = fixed
+    ? '900 and 1058 ms both fit. Times from 1060 ms onwards are ruled out. Try 980 ms.'
+    : 'Both ends of the drummer’s window fit. Try fixing the strength while keeping the same readings.';
+}
+strength.addEventListener('change', showRisk);
+when.addEventListener('input', showRisk);
+showRisk();
 // Integer settings on either side of the 550 ms tie radii in dominance.py.
 const allowance = document.getElementById('allowance');
 function showUnison() {

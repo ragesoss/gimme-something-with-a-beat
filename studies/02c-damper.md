@@ -185,6 +185,8 @@ Square twelve times. At each stage the true norm is below 1.01 by the energy bou
 
 The calculation gives the listener an isolated note, the contact time, a direct velocity signal and a choice of just two undamped systems. Real contact can take time, other strings can already be losing energy and a microphone can mix several motions. The [gradual press](03c-contact.md#what-if-the-damper-takes-time-to-press-down) gives a reason to question a sharp switch. How much of the earlier motion would still distinguish a change at one string from a change at the bridge if we only knew a window for contact?
 
+In [the next experiment](02d-fading.md), each coordinate has a natural loss and the drummer gives only a window for contact. We try identifying the string and timing its change separately.
+
 For related inverse problems see [Yang, Wei and Pivovarchik on a star of strings damped at an endpoint](https://doi.org/10.3934/ipi.2020063) and [Boyko and Pivovarchik on a damped chain](https://www.opuscula.agh.edu.pl/om-vol35iss2art1). The calculation here uses one mass per string and one bridge mass.
 
 *Research note developed with OpenAI Codex. Independent checks and counterexamples are welcome.*

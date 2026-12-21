@@ -80,6 +80,8 @@ In the [four-reading test](studies/03a-fresh.md), knowing an interval of possibl
 
 In [the damped bridge](studies/02c-damper.md) an entire tail can belong to two instruments. They disagree about the motion leading into it. One well-placed earlier reading separates them in clip 5. There are also preparations for which both past and future agree. If a listener can save only a few moments before contact, how should they choose them when they have only a rough beat and the sound is already fading?
 
+[Which string, and when?](studies/02d-fading.md) shows how much can still be learned when the change time is unknown. With unequal natural losses a before spectrum and an after spectrum can recover a tuning even if the recording of the change itself is lost. What kinds of movement between tracks would make their difference unreliable?
+
 ## A page to add
 
 Give the listener a question. Write down two possible instruments or performances. Say what the listener observes and what is withheld. Prove where the answers coincide or separate. Change one assumption. Include the example that defeated your first idea.
