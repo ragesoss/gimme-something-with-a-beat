@@ -213,6 +213,10 @@ Run `python3 contact.py` from the project root. The [program](../contact.py) rea
 
 The clock $\tau=t_{j+1}-\log(v)/(48\log(q))$ increases with $v$ and decreases with $q$. Corners and the diagonal therefore bound the times in each rectangle. For a rational tick $T$ in the gap write $48(t_{j+1}-T)=a/b$. Compare $v^b$ with $q^a$ exactly. Floating point logarithms only suggest a starting tick. The thin strips between inner and outer bounds are left undecided.
 
+## When damping A also changes B
+
+In [the coupled experiment](02c-damper.md) the strings share a moving bridge. Damping one string changes every mode. There we supply the contact time and ask which string was touched, and on which instrument.
+
 ## Where the model might break
 
 * A small pitch error spoils exact sign reversal. How many nearby samples would let us bound the leftover contribution of B without a prior bound on its level?

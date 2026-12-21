@@ -32,7 +32,7 @@ footer{font-size:.9rem;color:var(--muted)}
 </style>
 </head>
 <body>
-<header><div><b>Listen / 22 examples</b>
+<header><div><b>Listen / 23 examples</b>
 <h1>Gimme Something with a <em>Beat</em></h1>
 <p>Try the questions by ear. Each recording starts only when you press play. Opening another pauses the previous one.</p></div></header>
 <main>
@@ -68,7 +68,23 @@ footer{font-size:.9rem;color:var(--muted)}
 <h2>Can you trust the room?</h2>
 <p>Five strikes of the same key. Something changes in the last two. Listen for the pattern of swells. Was it the hammer or the recording path?</p>
 <div class="row"><label for="t18">Three strikes, then two checks</label><audio id="t18" controls preload="metadata" src="audio/02-room.wav"></audio></div>
-<details><summary>What happened on the last strike?</summary><p>The last two kicks were identical. The path reversed the sign of the highest mode on the fifth strike. The four frequencies and all four magnitudes stayed the same. The phase relationships changed.</p></details></section>
+<details><summary>What happened on the last strike?</summary><p>The last two kicks were identical. The path reversed the sign of the highest mode on the fifth strike. The four frequencies and all four magnitudes stayed the same. The phase relationships changed.</p></details>
+<h2>Which string was damped?</h2>
+<p>Seven notes begin with exactly the same sound. One second in, a damper can touch one string. Listen for the change in the swells. Which note rings freely?</p>
+<div class="row"><label for="t23">Seven notes · 2½ seconds each</label><audio id="t23" controls preload="metadata" src="audio/02-damper.wav"></audio></div>
+<details><summary>Can we identify the instrument too?</summary>
+<p>Clips 1 to 3 damp the low, middle and high strings of A in turn. Clips 4 to 6 do the same on B. Clip 7 rings freely. With those choices, twelve readings from contact onwards settle all seven puzzles.</p>
+<p>Now let the bridge itself be damped. In clip 5, the bridge of A can imitate the middle string of B for the entire remaining sound. Give the listener one earlier sample.</p>
+<img src="figures/bridge.svg" alt="The two predicted signals are near zero 5700 frames before contact. One frame later B has swung upwards and A is still near zero.">
+<div class="row"><label for="lookback">Extra reading in clip 5</label><select id="lookback">
+<option value="0">None</option>
+<option value="5700">5700 frames before</option>
+<option value="5699">5699 frames before</option>
+<option value="2850">2850 frames before</option>
+</select></div>
+<output id="bridgeAnswer" for="lookback"></output>
+<p>The graph uses the same damping strength in both fits. The answer allows strengths from 4 to 12 per second and up to 25 counts of root mean square error.</p>
+</details></section>
 <section><b>03 &nbsp; / &nbsp; Duration</b><h2>Ten short notes</h2><p>Listen to the error left by a tone a quarter hertz too high. In the second half the rival gets to reset its phase and level every 200 ms.</p>
 <div class="row"><label for="t12">One fit, then ten</label><audio id="t12" controls preload="metadata" src="audio/03-residual.wav"></audio></div>
 <h2>Did the pianist play it again?</h2>
@@ -122,6 +138,19 @@ footer{font-size:.9rem;color:var(--muted)}
 </main>
 <footer>All sounds are synthetic. Read the studies in the <a href="https://github.com/ragesoss/gimme-something-with-a-beat">project repository</a>. Original writing, figures and audio are available under <a href="LICENSE-CC-BY-4.0.txt">CC BY 4.0</a>. Code is available under <a href="LICENSE">GPLv3</a>.</footer>
 <script>
+// Clip 5. The full strength interval is checked in damped.py.
+const lookback = document.getElementById('lookback');
+function showBridge() {
+  const answer = {
+    0: 'Both explanations fit.',
+    5700: '−33 counts · Both explanations fit.',
+    5699: '617 counts · Only the middle string of B fits.',
+    2850: '8135 counts · Only the middle string of B fits.'
+  };
+  document.getElementById('bridgeAnswer').value = answer[lookback.value];
+}
+lookback.addEventListener('change', showBridge);
+showBridge();
 // Integer settings on either side of the 550 ms tie radii in dominance.py.
 const allowance = document.getElementById('allowance');
 function showUnison() {

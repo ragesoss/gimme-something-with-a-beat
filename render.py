@@ -137,6 +137,40 @@ def contact():
     return sequence(*parts)
 
 
+def damped_bridge():
+    """Two matched hammer strikes, six string contacts and a free control."""
+    from operator import mul
+    from bridge import A, B, LIMIT
+    from damped import CLIPS, FIXED, LABELS, LENGTH, RING, transition
+
+    def play(state, model, site, loss, count):
+        step = [tuple(x/FIXED for x in row) for row in transition(model, site, loss, 1)]
+        sound = []
+        for _ in range(count):
+            sound.append(state[-1])
+            state = [sum(map(mul, row, state)) for row in step]
+        return sound, state
+
+    r = LIMIT
+    scale = (2*r+1)/(math.sqrt(3)*(2+r))
+    starts = {}
+    for model, hit in ((A, (r, 1, r)), (B, (scale, r*scale, scale))):
+        state = [0]*4 + [7500*h for h in hit] + [0]
+        starts[model] = play(state, model, 0, 0, RATE)
+    parts = []
+    for label in CLIPS:
+        model, site = LABELS[label]
+        free, state = starts[model]
+        tail, _ = play(state, model, site, 0 if label == RING else 8, LENGTH-RATE)
+        part = free + tail
+        for i in range(192):
+            gain = 0.5-0.5*math.cos(math.pi*i/192)
+            part[i] *= gain
+            part[-1-i] *= gain
+        parts.append(list(map(round, part)))
+    return sequence(*parts)
+
+
 def clips():
     stroke = pulse()
     yield "jam-question", question()
@@ -154,6 +188,7 @@ def clips():
     yield "02-return", sequence(*(mix(2, [(439, w, 0), (441, 1-w, 0)]) for w in low))
     yield "02-three-strings", sequence(*(mix(5, line) for line in comparison()))
     yield "02-room", sequence(*(mix(ROOM_SECONDS, line) for line in listening_lines()))
+    yield "02-damper", damped_bridge()
     yield "03-residual", sequence(residual(2*RATE), residual(RATE//5)*10)
     parts = list(listen_parts())
     for part in parts:
@@ -350,6 +385,41 @@ def overlap_figure():
     yield '</g></svg>'
 
 
+def bridge_figure():
+    """Two fitted tails predict different bridge velocities before contact."""
+    from damped import Interval, HOP, SCALE, readings, rows
+
+    yield '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="396" viewBox="0 0 900 396">'
+    yield '<title>Clip 5. Two fits to the same tail predict different motion one frame later.</title>'
+    yield '<rect width="900" height="396" rx="14" fill="#faf6ed"/>'
+    yield '<g font-family="DejaVu Sans,sans-serif" font-size="18" fill="#142d32">'
+    yield '<text x="34" y="40" font-size="26" font-weight="bold">One frame changes the answer</text>'
+    yield '<text x="34" y="72">Predictions before contact from two fits to the same 12 later samples</text>'
+    for value in (0, 500, 1000, 1500, 2000):
+        y = 284-value/12
+        yield f'<path d="M112 {y}H606" stroke="#c5c5ba"/>'
+        yield f'<text x="96" y="{y+6}" text-anchor="end">{value}</text>'
+    for i in range(4):
+        x = 134+i*152
+        yield f'<text x="{x}" y="334" text-anchor="middle">{5700-i}</text>'
+    yield '<text x="360" y="371" text-anchor="middle">Frames before contact at 24 kHz</text>'
+    yield '<text transform="translate(25 200) rotate(-90)" text-anchor="middle">Counts</text>'
+    for label, name, colour, y in (("A bridge", "Bridge of A", "#9c4428", 292),
+                                   ("B middle", "Middle string of B", "#00756e", 130)):
+        state, _ = Interval(label, 8, 8).fit(readings(5))
+        points = []
+        for i in range(4):
+            row = rows(label, 8, 2*HOP-i)[0]
+            pred = sum(a*b for a, b in zip(row, state))/SCALE
+            points.append((134+i*152, 284-float(pred)/12))
+        path = ' '.join(f'{a},{b:.2f}' for a, b in points)
+        yield f'<polyline points="{path}" fill="none" stroke="{colour}" stroke-width="3"/>'
+        for a, b in points:
+            yield f'<circle cx="{a}" cy="{b:.2f}" r="5" fill="{colour}"/>'
+        yield f'<text x="624" y="{y}" fill="{colour}" font-weight="bold">{name}</text>'
+    yield '</g></svg>'
+
+
 def contact_figure():
     """Feasible times at each selected strength, with a second clip's constraint."""
     from fractions import Fraction as Q
@@ -390,6 +460,7 @@ def main():
         with wave.open(str(ROOT/"audio"/(name + ".wav")), "wb") as f:
             f.setparams((1, 2, RATE, 0, "NONE", "PCM"))
             f.writeframes(struct.pack(f"<{len(signal)}h", *signal))
+    (ROOT/"figures"/"bridge.svg").write_text("\n".join(bridge_figure()) + "\n", encoding="utf-8")
     (ROOT/"figures"/"contact.svg").write_text("\n".join(contact_figure()) + "\n", encoding="utf-8")
     (ROOT/"figures"/"overlap.svg").write_text("\n".join(overlap_figure()) + "\n", encoding="utf-8")
     (ROOT/"figures"/"drift.svg").write_text("\n".join(drift_figure()) + "\n", encoding="utf-8")
