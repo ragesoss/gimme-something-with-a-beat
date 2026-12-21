@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Make the listening examples and figure. No inputs, network or playback."""
+"""Make the listening examples and figures. No inputs, network or playback."""
 
 import math
 import struct
@@ -8,6 +8,7 @@ from pathlib import Path
 
 from examples import PAIRS, coherent_mean, modes, offsets, partials
 from phrase import RATE, phrase
+from fresh import CENTRES, LAG, listen_parts, worst_kick
 from bridge import comparison
 from room import listening_lines, SECONDS as ROOM_SECONDS
 
@@ -87,6 +88,13 @@ def clips():
     yield "02-three-strings", sequence(*(mix(5, line) for line in comparison()))
     yield "02-room", sequence(*(mix(ROOM_SECONDS, line) for line in listening_lines()))
     yield "03-residual", sequence(residual(2*RATE), residual(RATE//5)*10)
+    parts = list(listen_parts())
+    for part in parts:
+        for i in range(192):
+            gain = 0.5-0.5*math.cos(math.pi*i/192)
+            part[i] = round(part[i]*gain)
+            part[-1-i] = round(part[-1-i]*gain)
+    yield "03-fresh", sequence(*parts)
     a, b, c = (440*2**(i/1200) for i in (1, 0, -1))
     yield "04-path", sequence(notes(4, a, b), notes(4, b, c), notes(4, a, c))
     yield "05-target", sequence(notes(1, 879), notes(1, 881))
@@ -147,11 +155,43 @@ def beats_figure():
     yield '</g></svg>'
 
 
+def timing_figure():
+    """Two phase choices for the repeated note with a one-ms timing error."""
+    yield '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="456" viewBox="0 0 1000 456">'
+    yield '<title>Two sets of samples cover each other’s blind spots</title>'
+    yield '<rect width="1000" height="456" rx="14" fill="#faf6ed"/>'
+    yield '<g font-family="DejaVu Sans,sans-serif" font-size="18" fill="#142d32">'
+    yield '<text x="40" y="42" font-size="24" font-weight="bold">Weakest response to a unit kick</text>'
+    yield '<rect x="110" y="265" width="840" height="105" fill="#e7e4d9"/>'
+    for i in range(5):
+        y = 370-70*i
+        yield f'<path d="M110 {y}h840" stroke="#c9c5bc"/>'
+        label = f"{0.005*i:.3f}" if i else "0"
+        yield f'<text x="94" y="{y+6}" text-anchor="end">{label}</text>'
+    for i, label in enumerate(("−1 ms", "−0.5", "On time", "+0.5", "+1 ms")):
+        x = 110+i*210
+        yield f'<path d="M{x} 90V370" stroke="#bdbab1" stroke-dasharray="4 5"/>'
+        yield f'<text x="{x}" y="399" text-anchor="middle">{label}</text>'
+    yield '<text x="530" y="436" text-anchor="middle">Strike relative to the suggested beat</text>'
+    yield '<path d="M110 265h840" stroke="#526060" stroke-width="2" stroke-dasharray="3 5"/>'
+    yield '<text x="94" y="271" text-anchor="end" font-size="16">0.0075</text>'
+    for j, (c, colour) in enumerate(zip(CENTRES, ("#00756e", "#b14220"))):
+        x = 548+210*j
+        dash = ' stroke-dasharray="11 5"' if j else ''
+        yield f'<path d="M{x} 34h46" stroke="{colour}" stroke-width="5"{dash}/>'
+        yield f'<text x="{x+57}" y="41" fill="{colour}">+{c} frames</text>'
+        points = " ".join(f"{110+i*840/384:.2f},{370-14000*worst_kick(c+LAG-i/8):.2f}"
+                          for i in range(385))
+        yield f'<polyline points="{points}" fill="none" stroke="{colour}" stroke-width="4"{dash}/>'
+    yield '</g></svg>'
+
+
 def main():
     for name, signal in clips():
         with wave.open(str(ROOT/"audio"/(name + ".wav")), "wb") as f:
             f.setparams((1, 2, RATE, 0, "NONE", "PCM"))
             f.writeframes(struct.pack(f"<{len(signal)}h", *signal))
+    (ROOT/"figures"/"timing.svg").write_text("\n".join(timing_figure()) + "\n", encoding="utf-8")
     (ROOT/"figures"/"beats.svg").write_text("\n".join(beats_figure()) + "\n", encoding="utf-8")
     (ROOT/"figures"/"strings.svg").write_text("\n".join(figure()) + "\n", encoding="utf-8")
 

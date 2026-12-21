@@ -178,7 +178,7 @@ This grants the true frequencies, a common clock and isolated stretches long eno
 ## What to try next
 
 - **Can two strikes suffice?** Give the path a bound on its relative change across 2 Hz. Find the smallest variation admitting a second explanation of the first two strikes. The explicit path above gives one competitor.
-- **How short can the blocks be?** Allow the old frequency to be uncertain. Compare a longer block that better separates modes with the increased phase error of a longer extrapolation. How faint a new kick can we still distinguish from no kick?
+- **How short can the blocks be?** Allow the old frequency to be uncertain. Compare a longer block that better separates modes with the increased phase error of a longer extrapolation. How faint a new kick can we still distinguish from no kick? [Four readings around the beat](03a-fresh.md) start with a simpler question about the continuation of a whole band.
 - **Which three attacks should an album keep?** On a long list, choose rows that keep the tuning interval small under noise. Compare with the loudest three and with three drawn from different chords. Loudness alone cannot guarantee independent kicks.
 
 The numerical example and [tests](../tests/test_room.py) are synthetic. They demonstrate a sufficient condition, a failure family and a timing check. Whether human playing supplies three sufficiently independent kicks on a piano remains open.

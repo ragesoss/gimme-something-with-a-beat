@@ -37,6 +37,8 @@ The [notebook](NOTEBOOK.md) connects the six problems and sets out the larger in
 
 [Can three strikes tell us what the room did?](studies/02b-room.md) A zero in the bridge motion lets us undo an unknown frequency response. Try the five-strike recording, then start one measurement late and see how a timing error can imitate a changed room.
 
+[How faint a new note can four readings reveal?](studies/03a-fresh.md) A ringing A can imitate a fresh attack. Find the exact limit when the old frequencies are uncertain. Then let the drummer miss the beat by a millisecond and try the test on the moving bridge.
+
 ## Listen and reproduce
 
 Extract the ZIP and open **`listen.html`** in a browser. It works offline. Choose a sound to play. Each study also links directly to the WAV files.

@@ -58,6 +58,10 @@ In [the three-string calculation](studies/02a-three-strings.md#two-bands-one-ham
 
 [Three strikes in an unknown room](studies/02b-room.md) use a single shared constraint. In the model the bridge starts stationary on every isolated note, so the signed amplitudes of its modes sum to zero. A passage under the pedal challenges this premise. At a fresh strike the bridge can already be moving. Continuity gives the same constraint on the *change* in its motion. The synthetic example remembers four complex amplitudes and a clock from the previous sound. How much room is left for timing error before that memory invents a strike?
 
+## How much tuning information is enough?
+
+In the [four-reading test](studies/03a-fresh.md), knowing an interval of possible frequencies gives a sharp limit on how much of a new tone can hide in an old one. A recording that narrows the interval can improve the decision without identifying any individual string. On a coupled instrument, narrowing each of four intervals separately can leave the full span almost unchanged. Compare three listeners who inherit the same album as a single enclosing interval, four small intervals or a joint set of possible instruments. How much can they each guarantee about the next strike?
+
 ## A page to add
 
 Give the listener a question. Write down two possible instruments or performances. Say what the listener observes and what is withheld. Prove where the answers coincide or separate. Change one assumption. Include the example that defeated your first idea.

@@ -46,6 +46,10 @@ $$
 
 Its quadratic coefficient is $4\pi^2$ times the weighted variance of the sample times. With a free phase and gain per block, the between-block part of that variance disappears. This tells us precisely what connecting the phases would buy near zero mismatch.
 
+## Did the phase actually reset?
+
+A sustained tone with a slightly different frequency can leave a residual that looks like a fresh note. [Four readings around the beat](03a-fresh.md) give a sharp limit in a model with real samples, a whole band of old tones and a new tone starting at its peak. The same calculation shows why a test for a hammer strike needs careful timing.
+
 ## Open experiments
 
 - Give the long note an exponentially falling envelope. Restart the short notes at full strength. Compare at fixed elapsed time and at fixed total energy. Which comparison best suits a pianist economising on practice time?
