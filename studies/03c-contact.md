@@ -69,7 +69,7 @@ The [generator](../render.py) uses $q=2/3$ and rounds to the nearest count. An 8
 
 ## Three readings that cancel the other string
 
-In clip 4 we know that A is already damped and B still rings freely. The 440 Hz pair is all we hear in this performance. Take the counts at 175, 237.5 and 300 ms. They are
+In clip 4 we know that A has reached its final damping rate and B still rings freely. The 440 Hz pair is all we hear in this performance. Take the counts at 175, 237.5 and 300 ms. They are
 
 $$
 y=(5873,-3360,2662).
@@ -114,7 +114,7 @@ Both multipliers fit clip 4. They differ between explanations, and each explanat
 
 To reproduce the second witness use the quadratures $2\cos$ and $2\sin/\sqrt{3}$ in place of cosine and sine. In order A1, B1, A2, B2 use coefficient pairs $(3272,-32)$, $(1275,-663)$, $(724,-4457)$ and $(1007,295)$. At sample 43 the rise is 0.24 steps old and lasts 0.96 steps in total. The exponent there is 0.03. At subsequent samples it is $k-43-0.24$. This gives integer exponents on the base $275/276$, so `ramp_witness` checks the error with rational arithmetic.
 
-No estimate can guarantee 25 ms accuracy for **first touch** in this larger model. A transcriber may want the effective change time, first touch, key release or an audible ending. Those are four different targets.
+The first touches differ by $52+1/6$ ms. Even their midpoint misses each by $26+1/12$ ms. No estimate can guarantee 25 ms accuracy for **first touch** in this larger model. A transcriber may want the effective change time, first touch, key release or an audible ending. Those are four different targets.
 
 ## Where would you take one more reading?
 
@@ -142,6 +142,28 @@ With a separate error allowance of **20 counts** on one real reading, frame 2339
 * From the split the sum is below 1051 and the extra exponent at most $w/8=0.12$. Even $1051(1-q^{0.12})<50$ counts.
 
 The pointwise average of the two waveforms is therefore a possible observation of either, however many readings we take. The [tests](../tests/test_contact.py) check these inequalities by raising rational numbers to integer powers. The frame comparison uses floating point and checks the rounded step against the WAV.
+
+### How short a press can one reading detect?
+
+Keep the known phases, levels, multiplier and midpoint. Now the rise could last **any duration up to 20 ms**. We have to pick one frame before we know that duration. Can we still tell the rise from a step?
+
+At offset $u$, let $M$ be the absolute contribution of A under the step. With error at most $\epsilon$ counts on the reading, the two predictions need to differ by **more than** $2\epsilon$. At equality their average fits both. If $M\le 2\epsilon$, skip this frame. Otherwise the test is
+
+$$
+M(1-q^E)>2\epsilon
+\quad\Longleftrightarrow\quad
+E>e=\frac{\log(1-2\epsilon/M)}{\log q}.
+$$
+
+Write $d=|u|$. For $w\le 2d$ the frame misses the rise. Beyond that, $E=(w-2d)^2/(8w)$ increases with $w$. Solving the quadratic and taking the root at or above $2d$ gives a threshold in steps,
+
+$$
+w>2d+4e+4\sqrt{e(e+d)}.
+$$
+
+Choose the frame with the smallest threshold. **That same frame works for every longer rise** in the allowed range. In the ideal case of a noiseless reading at the midpoint, dividing A's observed contribution by its nonzero step prediction gives $R=q^{w/8}$. Then $w=8\log(R)/\log(q)$ even recovers the duration.
+
+For $\epsilon=20$ counts, the numerical minimum over the 481 frames is about **17.3615 ms** at frame **23395**. The [tests](../tests/test_contact.py) also compare the waveforms directly. At 17.3 ms the largest gap is 39.854 counts, too small at every frame. At 17.4 ms the gap at the chosen frame reaches 40.091 counts. This calculation relies on the known waveform of A. The 49-reading listener has to infer its phases and levels.
 
 ## Checking every time between samples
 

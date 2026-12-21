@@ -8,7 +8,7 @@ v and the subsequent per-step multiplier q.
 
 from fractions import Fraction as Q
 from functools import lru_cache
-from math import comb, cos, factorial, log, sqrt, tau
+from math import comb, cos, factorial, log, log1p, sqrt, tau
 from pathlib import Path
 import struct
 import wave
@@ -402,22 +402,51 @@ def ramp_witness():
     return 50+1000*start/48, base**100, total/COUNT
 
 
-def probe_gaps():
-    """Step minus 20 ms rise at each frame, both centred on 975 ms.
+def probe_frames():
+    """Frame, offset in steps and freely ringing A over the widest press.
 
     This separate design example is given clip 2's levels and phases.
     Only A changes. B cancels before rounding. No fit uses these values.
     """
     centre, half = RATE*975//1000, RATE//100
-    gaps = {}
     for frame in range(centre-half, centre+half+1):
         t = frame/RATE
         a = (8000*0.92**(frame/STRIDE)*cos(tau*440*t)
              + 6000*0.96**(frame/STRIDE)*cos(tau*880*t+1.3))
-        u = Q(frame-centre, STRIDE)
-        loss = ramp_exponent(u+Q(half, STRIDE), Q(2*half, STRIDE))
+        yield frame, Q(frame-centre, STRIDE), a
+
+
+def probe_gaps(width_ms=20):
+    """Step minus linear rise at each frame, both centred on 975 ms."""
+    if not 0 < width_ms <= 20:
+        raise ValueError("choose a press lasting more than 0 and at most 20 ms")
+    width = Q(width_ms)*RATE/(1000*STRIDE)
+    gaps = {}
+    for frame, u, a in probe_frames():
+        loss = ramp_exponent(u+width/2, width)
         gaps[frame] = a*(float(NOMINAL)**max(0, u) - float(NOMINAL)**loss)
     return gaps
+
+
+def probe_limit(error):
+    """Numerical threshold in ms and frame, or None if no rise up to 20 ms
+    can be separated from the step. Equality still permits a shared reading.
+    """
+    if error < 0:
+        raise ValueError("a measurement error bound must be nonnegative")
+    q = float(NOMINAL)
+    candidates = []
+    for frame, u, a in probe_frames():
+        amplitude = abs(a)*q**max(0, u)
+        if amplitude <= 2*error:
+            continue
+        e = log1p(-2*error/amplitude)/log(q)
+        d = float(abs(u))
+        width = 2*d+4*e+4*sqrt(e*(e+d))
+        ms = width*STRIDE*1000/RATE
+        if ms < 20:
+            candidates.append((ms, frame))
+    return min(candidates, default=None)
 
 
 def report(label, result):
@@ -450,6 +479,9 @@ def main():
     best = max(gaps, key=lambda i: abs(gaps[i]))
     print(f"Fixed step versus rise, midpoint gap {abs(gaps[23400]):.3f} counts, "
           f"largest gap {abs(gaps[best]):.3f} at frame {best}")
+    limit, frame = probe_limit(20)
+    print(f"One reading, 20 counts of error: rise duration threshold "
+          f"{limit:.4f} ms at frame {frame}")
 
 
 if __name__ == "__main__":

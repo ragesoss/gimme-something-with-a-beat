@@ -147,7 +147,7 @@ class SoundChecks(unittest.TestCase):
         self.assertLess(mse, 25**2)
         self.assertLess(direct(2, "A", q, float(start), 20), sqrt(mse))
         # A 1 ms ramp from 993 to 994 ms acts like a step at the midpoint.
-        self.assertGreater(993-start, 50)
+        self.assertEqual((993-start)/2, 26+Q(1, 12))
         self.assertTrue(any(a <= 9935 <= b for a, b in c.inner(2, "A", lo)))
         self.assertAlmostEqual(direct(2, "A", lo, 993, 1), direct(2, "A", lo, 993.5))
         self.assertLess(direct(2, "A", lo, 993, 1), 25)
@@ -172,6 +172,24 @@ class SoundChecks(unittest.TestCase):
             b = 2800*0.98**(48*t)*cos(tau*440*t+0.3) + 2100*0.99**(48*t)*cos(tau*880*t-0.2)
             gradual = a*(2/3)**(max(0, u)+extra) + b
             self.assertEqual(round(gradual+gaps[i]), y)
+
+    def test_shortest_detectable_rise(self):
+        limit, frame = c.probe_limit(20)
+        self.assertEqual(frame, 23395)
+        self.assertAlmostEqual(limit, 17.361482, places=6)
+        # Fit neither waveform. Compare their predictions over the entire
+        # grid directly, on both sides of the inverse calculation.
+        for ms, expected in (("17.3", 39.854), ("17.4", 40.091)):
+            gaps = c.probe_gaps(Q(ms))
+            self.assertAlmostEqual(max(map(abs, gaps.values())), expected, places=3)
+            self.assertAlmostEqual(abs(gaps[frame]), expected, places=3)
+        self.assertAlmostEqual(max(map(abs, c.probe_gaps(limit).values())), 40)
+        self.assertIsNone(c.probe_limit(25))
+        self.assertEqual(c.probe_limit(0), (0, 23400))
+        with self.assertRaises(ValueError):
+            c.probe_limit(-1)
+        with self.assertRaises(ValueError):
+            c.probe_gaps(21)
 
     def test_continuous_probe_bound(self):
         # Compare rational powers by raising both sides to a common denominator.
