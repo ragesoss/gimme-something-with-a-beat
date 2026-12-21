@@ -66,6 +66,10 @@ In the [four-reading test](studies/03a-fresh.md), knowing an interval of possibl
 
 [Forty samples](studies/05a-transfer.md) give an example in which we can derive the tuning constraints from other music. The answer to the disputed note depends on which **pairs** of frequencies can coexist. Even exact individual ranges can allow an impossible explanation. [The joint calculation](studies/05b-joint.md) gives a small representation using four polynomial coefficients and eight inequalities. The critical assumption is freedom to choose the phases and levels of the old modes under one total amplitude limit. How does the required information change when the player has only one hammer and its motion must explain several frequency bands?
 
+## What if two notes share a harmonic?
+
+[Which string owns the unison?](studies/03b-overlap.md) separates two questions about an overlapping band. Which string has more power among the two modelled voices? Does one account for more power than everything left after subtracting it from the measured sound? Close to a tie, even a small measurement error can give different answers. The unison example shows how the association of each string with its decay rate could be as important to keep as the pitches themselves.
+
 ## A page to add
 
 Give the listener a question. Write down two possible instruments or performances. Say what the listener observes and what is withheld. Prove where the answers coincide or separate. Change one assumption. Include the example that defeated your first idea.

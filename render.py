@@ -100,6 +100,21 @@ def target_examples():
         yield part
 
 
+def overlap():
+    """One unison, then the two fading voices it contains, at the same gain."""
+    n = 3*RATE//2
+    parts = ([], [], [])
+    for i in range(n):
+        u = i/RATE
+        angle = math.tau*440*u
+        a = 10_000*math.exp(-4*u)*math.cos(angle)
+        b = 3500*math.exp(-u)*math.cos(angle+0.3)
+        gain = 0.5-0.5*math.cos(math.pi*min(1, i/192, (n-1-i)/192))
+        for part, value in zip(parts, (a+b, a, b)):
+            part.append(round(gain*value))
+    return sequence(*parts)
+
+
 def clips():
     stroke = pulse()
     yield "jam-question", question()
@@ -125,6 +140,7 @@ def clips():
             part[i] = round(part[i]*gain)
             part[-1-i] = round(part[-1-i]*gain)
     yield "03-fresh", sequence(*parts)
+    yield "03-overlap", overlap()
     a, b, c = (440*2**(i/1200) for i in (1, 0, -1))
     yield "04-path", sequence(notes(4, a, b), notes(4, b, c), notes(4, a, c))
     yield "05-target", sequence(notes(1, 879), notes(1, 881))
@@ -278,11 +294,45 @@ def drift_figure():
     yield '</g></svg>'
 
 
+def overlap_figure():
+    """Attainable scores with two block lengths and known exponentials."""
+    from dominance import LONG, SHORT, fit, read, verdict
+
+    yield '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="424" viewBox="0 0 1000 424">'
+    yield '<title>Which string dominates? Longer fits narrow the possible margins.</title>'
+    yield '<rect width="1000" height="424" rx="14" fill="#faf6ed"/>'
+    yield '<g font-family="DejaVu Sans,sans-serif" font-size="17" fill="#142d32">'
+    colours = {"A": "#a13b18", "B": "#00746e", "open": "#646679"}
+    for left, n in ((106, SHORT), (574, LONG)):
+        label = f"{n:,} samples · {1000*n/RATE:.1f} ms"
+        yield f'<text x="{left}" y="39" font-size="23" font-weight="bold">{label}</text>'
+        for y, name in ((76, "+0.6"), (136, "+0.3"), (196, "0"), (256, "−0.3")):
+            colour = "#142d32" if y == 196 else "#c9c5bc"
+            yield f'<path d="M{left-18} {y} h396" stroke="{colour}"/>'
+            yield f'<text x="{left-28}" y="{y+6}" text-anchor="end">{name}</text>'
+        for i, ms in enumerate(range(200, 601, 50)):
+            r = fit(read(ms, n))
+            status = verdict(r.margin, r.width)
+            colour = colours[status]
+            x, y, h = left+i*45, 196-200*r.margin, 200*r.width
+            yield (f'<path d="M{x} {y-h:.2f} V{y+h:.2f} M{x-6} {y-h:.2f} h12 '
+                   f'M{x-6} {y+h:.2f} h12" stroke="{colour}" stroke-width="3.5"/>')
+            yield f'<circle cx="{x}" cy="{y:.2f}" r="5" fill="{colour}"/>'
+            mark = "?" if status == "open" else status
+            yield f'<text x="{x}" y="307" text-anchor="middle" fill="{colour}" font-weight="bold">{mark}</text>'
+            if i % 2 == 0:
+                yield f'<text x="{x}" y="336" text-anchor="middle">{ms}</text>'
+    yield '<text x="520" y="371" text-anchor="middle">Time from onset (ms)</text>'
+    yield '<text x="520" y="405" text-anchor="middle">A below zero · B above zero · A range crossing zero permits both answers.</text>'
+    yield '</g></svg>'
+
+
 def main():
     for name, signal in clips():
         with wave.open(str(ROOT/"audio"/(name + ".wav")), "wb") as f:
             f.setparams((1, 2, RATE, 0, "NONE", "PCM"))
             f.writeframes(struct.pack(f"<{len(signal)}h", *signal))
+    (ROOT/"figures"/"overlap.svg").write_text("\n".join(overlap_figure()) + "\n", encoding="utf-8")
     (ROOT/"figures"/"drift.svg").write_text("\n".join(drift_figure()) + "\n", encoding="utf-8")
     (ROOT/"figures"/"timing.svg").write_text("\n".join(timing_figure()) + "\n", encoding="utf-8")
     (ROOT/"figures"/"beats.svg").write_text("\n".join(beats_figure()) + "\n", encoding="utf-8")

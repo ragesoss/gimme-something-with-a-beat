@@ -39,6 +39,8 @@ The [notebook](NOTEBOOK.md) connects the six problems and sets out the larger in
 
 [How faint a new note can four readings reveal?](studies/03a-fresh.md) A ringing A can imitate a fresh attack. Find the exact limit when the old frequencies are uncertain. Then let the drummer miss the beat by a millisecond and try the test on the moving bridge.
 
+[Which string owns the unison?](studies/03b-overlap.md) Two strings at exactly 440 Hz fade at different rates. Find which measurements force a winner, then give each voice an extra amplitude slope and see how one can hide the other.
+
 [Forty samples and a disputed note](studies/05a-transfer.md) Use 36 readings on other music to locate the four resonances. Find how far the tuning can move before a fresh tone becomes optional in the remaining four readings. Then give a second listener [every possible frequency for each resonance](studies/05b-joint.md) and see what disappears when the lists travel separately.
 
 ## Listen and reproduce

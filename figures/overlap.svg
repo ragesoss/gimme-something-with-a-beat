@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="424" viewBox="0 0 1000 424">
+<title>Which string dominates? Longer fits narrow the possible margins.</title>
+<rect width="1000" height="424" rx="14" fill="#faf6ed"/>
+<g font-family="DejaVu Sans,sans-serif" font-size="17" fill="#142d32">
+<text x="106" y="39" font-size="23" font-weight="bold">2,048 samples · 85.3 ms</text>
+<path d="M88 76 h396" stroke="#c9c5bc"/>
+<text x="78" y="82" text-anchor="end">+0.6</text>
+<path d="M88 136 h396" stroke="#c9c5bc"/>
+<text x="78" y="142" text-anchor="end">+0.3</text>
+<path d="M88 196 h396" stroke="#142d32"/>
+<text x="78" y="202" text-anchor="end">0</text>
+<path d="M88 256 h396" stroke="#c9c5bc"/>
+<text x="78" y="262" text-anchor="end">−0.3</text>
+<path d="M106 214.97 V267.84 M100 214.97 h12 M100 267.84 h12" stroke="#a13b18" stroke-width="3.5"/>
+<circle cx="106" cy="241.41" r="5" fill="#a13b18"/>
+<text x="106" y="307" text-anchor="middle" fill="#a13b18" font-weight="bold">A</text>
+<text x="106" y="336" text-anchor="middle">200</text>
+<path d="M151 196.23 V257.01 M145 196.23 h12 M145 257.01 h12" stroke="#a13b18" stroke-width="3.5"/>
+<circle cx="151" cy="226.62" r="5" fill="#a13b18"/>
+<text x="151" y="307" text-anchor="middle" fill="#a13b18" font-weight="bold">A</text>
+<path d="M196 176.76 V246.24 M190 176.76 h12 M190 246.24 h12" stroke="#646679" stroke-width="3.5"/>
+<circle cx="196" cy="211.50" r="5" fill="#646679"/>
+<text x="196" y="307" text-anchor="middle" fill="#646679" font-weight="bold">?</text>
+<text x="196" y="336" text-anchor="middle">300</text>
+<path d="M241 156.71 V235.67 M235 156.71 h12 M235 235.67 h12" stroke="#646679" stroke-width="3.5"/>
+<circle cx="241" cy="196.19" r="5" fill="#646679"/>
+<text x="241" y="307" text-anchor="middle" fill="#646679" font-weight="bold">?</text>
+<path d="M286 136.28 V225.50 M280 136.28 h12 M280 225.50 h12" stroke="#646679" stroke-width="3.5"/>
+<circle cx="286" cy="180.89" r="5" fill="#646679"/>
+<text x="286" y="307" text-anchor="middle" fill="#646679" font-weight="bold">?</text>
+<text x="286" y="336" text-anchor="middle">400</text>
+<path d="M331 115.62 V215.86 M325 115.62 h12 M325 215.86 h12" stroke="#646679" stroke-width="3.5"/>
+<circle cx="331" cy="165.74" r="5" fill="#646679"/>
+<text x="331" y="307" text-anchor="middle" fill="#646679" font-weight="bold">?</text>
+<path d="M376 94.98 V206.98 M370 94.98 h12 M370 206.98 h12" stroke="#646679" stroke-width="3.5"/>
+<circle cx="376" cy="150.98" r="5" fill="#646679"/>
+<text x="376" y="307" text-anchor="middle" fill="#646679" font-weight="bold">?</text>
+<text x="376" y="336" text-anchor="middle">500</text>
+<path d="M421 74.47 V198.92 M415 74.47 h12 M415 198.92 h12" stroke="#646679" stroke-width="3.5"/>
+<circle cx="421" cy="136.69" r="5" fill="#646679"/>
+<text x="421" y="307" text-anchor="middle" fill="#646679" font-weight="bold">?</text>
+<path d="M466 54.29 V191.86 M460 54.29 h12 M460 191.86 h12" stroke="#00746e" stroke-width="3.5"/>
+<circle cx="466" cy="123.07" r="5" fill="#00746e"/>
+<text x="466" y="307" text-anchor="middle" fill="#00746e" font-weight="bold">B</text>
+<text x="466" y="336" text-anchor="middle">600</text>
+<text x="574" y="39" font-size="23" font-weight="bold">8,192 samples · 341.3 ms</text>
+<path d="M556 76 h396" stroke="#c9c5bc"/>
+<text x="546" y="82" text-anchor="end">+0.6</text>
+<path d="M556 136 h396" stroke="#c9c5bc"/>
+<text x="546" y="142" text-anchor="end">+0.3</text>
+<path d="M556 196 h396" stroke="#142d32"/>
+<text x="546" y="202" text-anchor="end">0</text>
+<path d="M556 256 h396" stroke="#c9c5bc"/>
+<text x="546" y="262" text-anchor="end">−0.3</text>
+<path d="M574 234.29 V248.51 M568 234.29 h12 M568 248.51 h12" stroke="#a13b18" stroke-width="3.5"/>
+<circle cx="574" cy="241.40" r="5" fill="#a13b18"/>
+<text x="574" y="307" text-anchor="middle" fill="#a13b18" font-weight="bold">A</text>
+<text x="574" y="336" text-anchor="middle">200</text>
+<path d="M619 218.46 V234.80 M613 218.46 h12 M613 234.80 h12" stroke="#a13b18" stroke-width="3.5"/>
+<circle cx="619" cy="226.63" r="5" fill="#a13b18"/>
+<text x="619" y="307" text-anchor="middle" fill="#a13b18" font-weight="bold">A</text>
+<path d="M664 202.17 V220.84 M658 202.17 h12 M658 220.84 h12" stroke="#a13b18" stroke-width="3.5"/>
+<circle cx="664" cy="211.50" r="5" fill="#a13b18"/>
+<text x="664" y="307" text-anchor="middle" fill="#a13b18" font-weight="bold">A</text>
+<text x="664" y="336" text-anchor="middle">300</text>
+<path d="M709 185.58 V206.81 M703 185.58 h12 M703 206.81 h12" stroke="#646679" stroke-width="3.5"/>
+<circle cx="709" cy="196.19" r="5" fill="#646679"/>
+<text x="709" y="307" text-anchor="middle" fill="#646679" font-weight="bold">?</text>
+<path d="M754 168.89 V192.88 M748 168.89 h12 M748 192.88 h12" stroke="#00746e" stroke-width="3.5"/>
+<circle cx="754" cy="180.88" r="5" fill="#00746e"/>
+<text x="754" y="307" text-anchor="middle" fill="#00746e" font-weight="bold">B</text>
+<text x="754" y="336" text-anchor="middle">400</text>
+<path d="M799 152.28 V179.23 M793 152.28 h12 M793 179.23 h12" stroke="#00746e" stroke-width="3.5"/>
+<circle cx="799" cy="165.75" r="5" fill="#00746e"/>
+<text x="799" y="307" text-anchor="middle" fill="#00746e" font-weight="bold">B</text>
+<path d="M844 135.92 V166.03 M838 135.92 h12 M838 166.03 h12" stroke="#00746e" stroke-width="3.5"/>
+<circle cx="844" cy="150.97" r="5" fill="#00746e"/>
+<text x="844" y="307" text-anchor="middle" fill="#00746e" font-weight="bold">B</text>
+<text x="844" y="336" text-anchor="middle">500</text>
+<path d="M889 119.98 V153.43 M883 119.98 h12 M883 153.43 h12" stroke="#00746e" stroke-width="3.5"/>
+<circle cx="889" cy="136.70" r="5" fill="#00746e"/>
+<text x="889" y="307" text-anchor="middle" fill="#00746e" font-weight="bold">B</text>
+<path d="M934 104.59 V141.57 M928 104.59 h12 M928 141.57 h12" stroke="#00746e" stroke-width="3.5"/>
+<circle cx="934" cy="123.08" r="5" fill="#00746e"/>
+<text x="934" y="307" text-anchor="middle" fill="#00746e" font-weight="bold">B</text>
+<text x="934" y="336" text-anchor="middle">600</text>
+<text x="520" y="371" text-anchor="middle">Time from onset (ms)</text>
+<text x="520" y="405" text-anchor="middle">A below zero · B above zero · A range crossing zero permits both answers.</text>
+</g></svg>

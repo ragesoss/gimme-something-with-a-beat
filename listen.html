@@ -24,12 +24,14 @@ label{font-weight:580}
 audio{display:block;width:100%;height:42px}
 summary{cursor:pointer;color:var(--rust);font-weight:600;margin-top:1rem}
 img{display:block;width:100%;margin:1.2rem 0}
+input[type=range]{width:100%;accent-color:#00746e}
+output{font-variant-numeric:tabular-nums;font-weight:bold}
 footer{font-size:.9rem;color:var(--muted)}
 @media(max-width:640px){.row{grid-template-columns:1fr}audio{max-width:460px}}
 </style>
 </head>
 <body>
-<header><div><b>Listen / 20 examples</b>
+<header><div><b>Listen / 21 examples</b>
 <h1>Gimme Something with a <em>Beat</em></h1>
 <p>Try the questions by ear. Each recording starts only when you press play. Opening another pauses the previous one.</p></div></header>
 <main>
@@ -73,7 +75,17 @@ footer{font-size:.9rem;color:var(--muted)}
 <div class="row"><label for="t19">Two puzzles · four clips</label><audio id="t19" controls preload="metadata" src="audio/03-fresh.wav"></audio></div>
 <details><summary>Which sounds changed?</summary><p>The second clip adds a faint 440 Hz tone at the midpoint. Four readings alone can miss it. The fourth clip strikes a ringing key again. Around this attack the two closest readings change less than they do in the third clip, where the pianist did nothing.</p>
 <p>Suppose we know the beat only to within a millisecond. Each line shows the weakest response to a new strike across two model instruments and all ways to share a unit kick among three strings. Move all four readings by 14 frames and the blind spots move too. At least one curve stays above the shaded region at every possible strike time.</p>
-<img src="figures/timing.svg" alt="Two tests centred 262 and 276 frames after the beat. One always responds even where the other can miss a strike."></details></section>
+<img src="figures/timing.svg" alt="Two tests centred 262 and 276 frames after the beat. One always responds even where the other can miss a strike."></details>
+<h2>When does the quieter string take over?</h2>
+<p>Two strings sound at exactly 440 Hz. The louder one fades four times as fast. Listen to the mixture, then A and B separately. Where would you hand the pitch over to B?</p>
+<div class="row"><label for="t21">Unison, then each string</label><audio id="t21" controls preload="metadata" src="audio/03-overlap.wav"></audio></div>
+<details><summary>Can the mixture tell us?</summary>
+<p>With the two decay rates assigned to the right strings, the longer fit finds A ahead at 300 ms and B at 400 ms. At 350 ms either answer fits. The bars show every possible margin at an error allowance of 25 counts RMS.</p>
+<img src="figures/overlap.svg" alt="Short fits leave six of nine times unresolved. A longer fit on the same frequency leaves only the time at 350 milliseconds unresolved.">
+<p>At 550 ms try changing the allowed error. Both fits measure the same three frequency bins. The longer one uses more of the surrounding sound to estimate each voice.</p>
+<div class="row"><label for="allowance">Allowed RMS error in counts</label><input id="allowance" type="range" min="1" max="110" value="25"></div>
+<output for="allowance" id="unison"></output>
+<p>If each voice also gets a free slope in its complex amplitude, both answers fit at every setting on this slider.</p></details></section>
 <section><b>04 &nbsp; / &nbsp; Drift</b><h2>Join the two intervals</h2><p>Listen for the first dip in each pair. The third pair brings together the two outer pitches.</p>
 <div class="row"><label for="t13">One cent, one cent, two cents</label><audio id="t13" controls preload="metadata" src="audio/04-path.wav"></audio></div></section>
 <section><b>05 &nbsp; / &nbsp; The album</b><h2>Which key played the high line?</h2><p>Three keys A, B and C each have one fixed pitch in this band, high or low. A plays first. B or C plays second. You also have two duets.</p>
@@ -91,6 +103,16 @@ footer{font-size:.9rem;color:var(--muted)}
 </main>
 <footer>All sounds are synthetic. Read the studies in the <a href="https://github.com/ragesoss/gimme-something-with-a-beat">project repository</a>. Original writing, figures and audio are available under <a href="LICENSE-CC-BY-4.0.txt">CC BY 4.0</a>. Code is available under <a href="LICENSE">GPLv3</a>.</footer>
 <script>
+// Integer settings on either side of the 550 ms tie radii in dominance.py.
+const allowance = document.getElementById('allowance');
+function showUnison() {
+  const n = Number(allowance.value);
+  const decision = limit => n < limit ? 'B leads' : 'either fits';
+  document.getElementById('unison').value =
+    n + ' counts · Short fit, ' + decision(24) + ' · Long fit, ' + decision(89);
+}
+allowance.addEventListener('input', showUnison);
+showUnison();
 document.addEventListener('play', event => {
   for (const player of document.querySelectorAll('audio')) {
     if (player !== event.target) player.pause();
