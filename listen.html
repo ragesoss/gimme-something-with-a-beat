@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gimme Something with a Beat · Listening room</title>
+<style>
+:root{--ink:#142d32;--muted:#436066;--rust:#994526;--paper:#faf6ed}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main,header>div,footer{max-width:960px;margin:auto;padding:2rem clamp(1.2rem,5vw,4rem)}
+header{background:var(--ink);color:var(--paper)}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.06;letter-spacing:-.025em}
+h1{font-size:clamp(2.7rem,6.8vw,4.7rem);max-width:14ch;margin:.35em 0}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);margin:.35em 0}
+b{color:var(--rust);font:bold .82rem/1.5 monospace;text-transform:uppercase;letter-spacing:.12em}
+header b,em{color:#fbc16b}
+header p{color:#daeeea}p{max-width:66ch}
+a{color:inherit;text-underline-offset:.18em}
+section{border-bottom:1px solid #c6c2b7;padding:1.4rem 0 2rem}
+main{padding-block:1rem}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,42%);align-items:center;gap:.6rem;padding:.55rem 0}
+label{font-weight:580}
+audio{display:block;width:100%;height:42px}
+summary{cursor:pointer;color:var(--rust);font-weight:600;margin-top:1rem}
+img{display:block;width:100%;margin:1.2rem 0}
+footer{font-size:.9rem;color:var(--muted)}
+@media(max-width:640px){.row{grid-template-columns:1fr}audio{max-width:460px}}
+</style>
+</head>
+<body>
+<header><div><b>Listen / 16 examples</b>
+<h1>Gimme Something with a <em>Beat</em></h1>
+<p>Try the questions by ear. Each recording starts only when you press play. Opening another pauses the previous one.</p></div></header>
+<main>
+<section><b>Overture &nbsp; / &nbsp; The drummer</b>
+<h2>Who sets the pulse?</h2>
+<p>Tap along before you hear the count. Then follow each new pulse. Where does the third note land?</p>
+<div class="row"><label for="t1">D · F♯ · A · E</label><audio id="t1" controls preload="metadata" src="audio/jam-question.wav"></audio></div>
+<div class="row"><label for="t2">Count in at 90 BPM</label><audio id="t2" controls preload="metadata" src="audio/jam-90.wav"></audio></div>
+<div class="row"><label for="t3">Count in at 120 BPM</label><audio id="t3" controls preload="metadata" src="audio/jam-120.wav"></audio></div>
+<details><summary>Where did the third note land?</summary><p>It started at exactly one second every time. At 90 BPM it was the offbeat after beat two. At 120 BPM it fell on beat three. The first pair of notes fits both straight eighths at 90 and a long-short swing at 120.</p></details>
+<h2>What changed in the jam?</h2><p>Try to hold a pulse as the accompaniment changes. The melody keeps its pitches in order.</p>
+<div class="row"><label for="t4">Broken chords</label><audio id="t4" controls preload="metadata" src="audio/jam-straight.wav"></audio></div>
+<div class="row"><label for="t5">Walking bass</label><audio id="t5" controls preload="metadata" src="audio/jam-swing.wav"></audio></div>
+<details><summary>Check your count</summary><p>Both take four bars at 120 BPM. In the second version the offbeats fall two thirds of the way through the beat. The harmony and accents change too.</p></details>
+<h2>One tone played eight times?</h2><p>Only one of these signals repeats exactly every half-second. Can you tell which?</p>
+<div class="row"><label for="t6">Sound A</label><audio id="t6" controls preload="metadata" src="audio/00-a.wav"></audio></div>
+<div class="row"><label for="t7">Sound B</label><audio id="t7" controls preload="metadata" src="audio/00-b.wav"></audio></div>
+<details><summary>See the hidden sign</summary><img src="figures/beats.svg" alt="A changes sign after half a second. B repeats. Squaring each gives the same curve."><p>B repeats. A contains two steady sinusoids at 439 and 441 Hz. Each half-second in A inverts the last one. Squaring the samples loses the difference.</p></details>
+</section>
+<section><b>01 &nbsp; / &nbsp; Missing fundamental</b><h2>Three strings, nine clues</h2>
+<p>One bright chord of upper partials fits two tunings. Hear both possibilities for what was missing, then compare a further observation.</p>
+<div class="row"><label for="t8">Orders 3, 5 and 7</label><audio id="t8" controls preload="metadata" src="audio/01-upper.wav"></audio></div>
+<div class="row"><label for="t9">First partials · A then B</label><audio id="t9" controls preload="metadata" src="audio/01-first.wav"></audio></div>
+<div class="row"><label for="t10">Second partials · A then B</label><audio id="t10" controls preload="metadata" src="audio/01-second.wav"></audio></div>
+<details><summary>Trace the strings</summary><img src="figures/strings.svg" alt="Identical measured positions at three upper partials arise from two distinct families of lines."><p>The dots agree at every measured order. The open circles at the left differ. Mathematical separation can be much easier than hearing the difference.</p></details>
+</section>
+<section><b>02 &nbsp; / &nbsp; Coupling</b><h2>Two bridges</h2><p>Both have modes at 439 and 441 Hz. The same symmetric release hides one mode on the first instrument.</p>
+<div class="row"><label for="t11">Two returns · A then B</label><audio id="t11" controls preload="metadata" src="audio/02-return.wav"></audio></div></section>
+<section><b>03 &nbsp; / &nbsp; Duration</b><h2>Ten short notes</h2><p>Listen to the error left by a tone a quarter hertz too high. In the second half the rival gets to reset its phase and level every 200 ms.</p>
+<div class="row"><label for="t12">One fit, then ten</label><audio id="t12" controls preload="metadata" src="audio/03-residual.wav"></audio></div></section>
+<section><b>04 &nbsp; / &nbsp; Drift</b><h2>Join the two intervals</h2><p>Listen for the first dip in each pair. The third pair brings together the two outer pitches.</p>
+<div class="row"><label for="t13">One cent, one cent, two cents</label><audio id="t13" controls preload="metadata" src="audio/04-path.wav"></audio></div></section>
+<section><b>05 &nbsp; / &nbsp; The album</b><h2>Which key played the high line?</h2><p>Three keys A, B and C each have one fixed pitch in this band, high or low. A plays first. B or C plays second. You also have two duets.</p>
+<div class="row"><label for="t14">A, then the disputed key</label><audio id="t14" controls preload="metadata" src="audio/05-target.wav"></audio></div>
+<div class="row"><label for="t15">AB, then BC</label><audio id="t15" controls preload="metadata" src="audio/05-duets.wav"></audio></div>
+<details><summary>Which was it?</summary><p>B. The duets sound identical, but we know who played them. A is low. Both duets contain both pitches. That makes B high and C low.</p></details></section>
+<section><b>06 &nbsp; / &nbsp; Experimental design</b><h2>One more note</h2><p>Forget the first duet and the first solo. You know B and C together make both pitches. Which request would identify the source of the high line?</p>
+<div class="row"><label for="t16">Bass, C, then BC</label><audio id="t16" controls preload="metadata" src="audio/06-probes.wav"></audio></div>
+<details><summary>Choose a request</summary><p>Ask for C. One known solo can label both pitches. Discovering the exact pitch of an unrelated bass can tell you more about the instrument while leaving that decision open.</p></details></section>
+</main>
+<footer>All sounds are synthetic. Read the studies in the <a href="https://github.com/ragesoss/gimme-something-with-a-beat">project repository</a>. Original writing, figures and audio are available under <a href="LICENSE-CC-BY-4.0.txt">CC BY 4.0</a>. Code is available under <a href="LICENSE">GPLv3</a>.</footer>
+<script>
+document.addEventListener('play', event => {
+  for (const player of document.querySelectorAll('audio')) {
+    if (player !== event.target) player.pause();
+  }
+}, true);
+</script>
+</body>
+</html>

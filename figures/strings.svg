@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="408" viewBox="0 0 1000 408">
+<title>Two possible tunings. Every dot in orders 3, 5 and 7 agrees.</title>
+<rect width="1000" height="408" rx="12" fill="#faf6ed"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#202c34">
+<text x="58" y="40" font-size="24" font-weight="bold">Tuning A</text>
+<path d="M58 71 V319" stroke="#c9c5bc" stroke-dasharray="4 4"/>
+<text x="58" y="344" font-size="17" text-anchor="middle">1</text>
+<path d="M122 71 V319" stroke="#c9c5bc" stroke-dasharray="4 4"/>
+<text x="122" y="344" font-size="17" text-anchor="middle">3</text>
+<path d="M250 71 V319" stroke="#c9c5bc" stroke-dasharray="4 4"/>
+<text x="250" y="344" font-size="17" text-anchor="middle">5</text>
+<path d="M442 71 V319" stroke="#c9c5bc" stroke-dasharray="4 4"/>
+<text x="442" y="344" font-size="17" text-anchor="middle">7</text>
+<path d="M58 198 h384" stroke="#c9c5bc"/>
+<path d="M58 282.0 L442 198.0" stroke="#00756e" stroke-width="3.5"/>
+<circle cx="58" cy="282.0" r="6" fill="#faf6ed" stroke="#202c34" stroke-width="2"/>
+<text x="46" y="287.0" text-anchor="end" font-size="16">-12</text>
+<circle cx="122" cy="268.0" r="6" fill="#202c34" stroke="#202c34" stroke-width="2"/>
+<circle cx="250" cy="240.0" r="6" fill="#202c34" stroke="#202c34" stroke-width="2"/>
+<circle cx="442" cy="198.0" r="6" fill="#202c34" stroke="#202c34" stroke-width="2"/>
+<path d="M58 219.0 L442 93.0" stroke="#bc4e29" stroke-width="3.5"/>
+<circle cx="58" cy="219.0" r="6" fill="#faf6ed" stroke="#202c34" stroke-width="2"/>
+<text x="46" y="224.0" text-anchor="end" font-size="16">-3</text>
+<circle cx="122" cy="198.0" r="6" fill="#202c34" stroke="#202c34" stroke-width="2"/>
+<circle cx="250" cy="156.0" r="6" fill="#202c34" stroke="#202c34" stroke-width="2"/>
+<circle cx="442" cy="93.0" r="6" fill="#202c34" stroke="#202c34" stroke-width="2"/>
+<path d="M58 93.0 L442 303.0" stroke="#524e92" stroke-width="3.5"/>
+<circle cx="58" cy="93.0" r="6" fill="#faf6ed" stroke="#202c34" stroke-width="2"/>
+<text x="46" y="98.0" text-anchor="end" font-size="16">+15</text>
+<circle cx="122" cy="128.0" r="6" fill="#202c34" stroke="#202c34" stroke-width="2"/>
+<circle cx="250" cy="198.0" r="6" fill="#202c34" stroke="#202c34" stroke-width="2"/>
+<circle cx="442" cy="303.0" r="6" fill="#202c34" stroke="#202c34" stroke-width="2"/>
+<text x="553" y="40" font-size="24" font-weight="bold">Tuning B</text>
+<path d="M553 71 V319" stroke="#c9c5bc" stroke-dasharray="4 4"/>
+<text x="553" y="344" font-size="17" text-anchor="middle">1</text>
+<path d="M617 71 V319" stroke="#c9c5bc" stroke-dasharray="4 4"/>
+<text x="617" y="344" font-size="17" text-anchor="middle">3</text>
+<path d="M745 71 V319" stroke="#c9c5bc" stroke-dasharray="4 4"/>
+<text x="745" y="344" font-size="17" text-anchor="middle">5</text>
+<path d="M937 71 V319" stroke="#c9c5bc" stroke-dasharray="4 4"/>
+<text x="937" y="344" font-size="17" text-anchor="middle">7</text>
+<path d="M553 198 h384" stroke="#c9c5bc"/>
+<path d="M553 114.0 L937 198.0" stroke="#00756e" stroke-width="3.5"/>
+<circle cx="553" cy="114.0" r="6" fill="#faf6ed" stroke="#202c34" stroke-width="2"/>
+<text x="541" y="119.0" text-anchor="end" font-size="16">+12</text>
+<circle cx="617" cy="128.0" r="6" fill="#202c34" stroke="#202c34" stroke-width="2"/>
+<circle cx="745" cy="156.0" r="6" fill="#202c34" stroke="#202c34" stroke-width="2"/>
+<circle cx="937" cy="198.0" r="6" fill="#202c34" stroke="#202c34" stroke-width="2"/>
+<path d="M553 177.0 L937 303.0" stroke="#bc4e29" stroke-width="3.5"/>
+<circle cx="553" cy="177.0" r="6" fill="#faf6ed" stroke="#202c34" stroke-width="2"/>
+<text x="541" y="182.0" text-anchor="end" font-size="16">+3</text>
+<circle cx="617" cy="198.0" r="6" fill="#202c34" stroke="#202c34" stroke-width="2"/>
+<circle cx="745" cy="240.0" r="6" fill="#202c34" stroke="#202c34" stroke-width="2"/>
+<circle cx="937" cy="303.0" r="6" fill="#202c34" stroke="#202c34" stroke-width="2"/>
+<path d="M553 303.0 L937 93.0" stroke="#524e92" stroke-width="3.5"/>
+<circle cx="553" cy="303.0" r="6" fill="#faf6ed" stroke="#202c34" stroke-width="2"/>
+<text x="541" y="308.0" text-anchor="end" font-size="16">-15</text>
+<circle cx="617" cy="268.0" r="6" fill="#202c34" stroke="#202c34" stroke-width="2"/>
+<circle cx="745" cy="198.0" r="6" fill="#202c34" stroke="#202c34" stroke-width="2"/>
+<circle cx="937" cy="93.0" r="6" fill="#202c34" stroke="#202c34" stroke-width="2"/>
+<g font-size="16" text-anchor="middle">
+<text x="500" y="385">Partial order (spaced by its square)   ·   Open circles show the missing first partial.</text>
+</g></g></svg>

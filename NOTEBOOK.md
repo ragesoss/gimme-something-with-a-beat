@@ -1,0 +1,57 @@
+# Notebook · What one recording can tell another
+
+## The problem we would like to solve
+
+There is a piano in the next room. Someone plays an album's worth of music. You can listen to any finite collection of passages. In one chord a high note might be a new strike, a partial of the bass or a string ringing in sympathy. What could the rest of the music teach you that would settle it?
+
+Consider three tasks separately.
+
+1. Recover the tuning of every string, up to permutations we cannot hear.
+2. Determine the notes of one performance, including where the instrument leaves two readings possible.
+3. Choose an intervention. Ask for another note, a different microphone position, a muted partner string or a count-in. Pay for the time and equipment you use.
+
+Success at one task need not imply success at another. [The album example](studies/05-album.md) settles the source of a line with one relation. [The bridge example](studies/02-bridge.md) lets two physically different instruments reproduce entire collections of sounds.
+
+## A common language
+
+For passage $i$ imagine a finite vector of observations
+
+$$
+y_i=F_i(P,S_i,U_i)+e_i.
+$$
+
+- $P$ carries shared structure, perhaps a stiffness law or bridge geometry.
+- $S_i$ carries changing state, perhaps string tension, damping, the room and the sample clock. A microphone can move while the tuning stays put.
+- $U_i$ carries what the musician did. A score might fix the keys but leave the timing and strength free. A drummer might set a beat grid or infer one.
+- $F_i$ specifies what reaches us, including sampling and any processing. A table of exact partial frequencies grants a different observation from a short recording.
+- $e_i$ includes measurement error and whatever discrepancy we admit between model and instrument.
+
+A useful hypothesis specifies all five. Allow arbitrary input forces and a model might explain any output. Allow only perfectly labelled strikes and we might have supplied the answer by hand.
+
+Let $\mathcal C(y)$ contain all joint histories that satisfy the observations and the declared error and continuity bounds. Its image under a question $Q$ gives all surviving answers. A singleton settles the question. An empty set rejects the assumptions or bounds. Keep that outcome separate from ambiguity.
+
+For a tuning estimate in cents, one possible objective is the smallest worst error over $\mathcal C(y)$. For each key sort the pitches from low to high and compare equal ranks. This treats swapping strings on a key as invisible. With fixed counts and unrestricted sorted estimates, the minimax maximum absolute error is half the largest coordinate range. Every estimate must cover both ends of that range. Taking every coordinate midpoint attains the bound, since both the minima and the maxima are ordered by rank. Use infima and suprema for bounded open sets.
+
+**Caution.** The midpoint vector need not come from a single compatible piano. For two coordinates that can only be $(-1,1)$ or $(1,-1)$ on two different keys, the midpoint $(0,0)$ has worst error 1. Requiring a possible piano as the estimate raises the error to 2. Saving only that midpoint also loses the relationship that the next track might exploit.
+
+## Three entries to extend
+
+### How much of the past must a listener keep?
+
+Two histories give the same summary. Call them interchangeable for a question if every allowed future observation leaves the same set of answers, including failure to fit. Find the coarsest summary with that property in the two-sign album. Then put a budget on its length. Does a summary that estimates each string optimally today preserve what is needed after tomorrow's passage?
+
+### Is the ambiguity in the sound or in our summary?
+
+Keep a pair of histories through successive reductions. Compare the pressure samples, signed frequency coefficients, powers, detected peaks and finally the selected notes. Find the first step that makes the histories identical. The [two beats](studies/00-beat.md#the-other-beat) collide on squaring. [Two bridges](studies/02-bridge.md) can already collide at the sensor. Additional arithmetic after the collision cannot undo it.
+
+### Can a better piano improve a transcription?
+
+Start with a synthetic instrument and known performance. Give a reader the exact tuning, then the exact coupling and finally the true strike times, one change at a time. Measure which wrong notes disappear and which correct notes are lost. Then replace each supplied quantity with what independent passages can establish. Compare joint constraints against per-key estimates. Include a retuned string, an unchanged instrument with a different room and a completely unrelated instrument.
+
+A useful return to recorded music would begin with a specific predicted correction and a way to catch false corrections. Keep the target performance separate when learning what the other tracks say. Verify continuity rather than assuming it from an album cover. Test the same reader with the information withheld and supplied. Check disputed notes independently. A closer waveform fit alone cannot decide which keys were struck.
+
+## A page to add
+
+Give the listener a question. Write down two possible instruments or performances. Say what the listener observes and what is withheld. Prove where the answers coincide or separate. Change one assumption. Include the example that defeated your first idea.
+
+[Studies](README.md) · [Sources and related work](READING.md) · [Contributing](CONTRIBUTING.md)

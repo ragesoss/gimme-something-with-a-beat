@@ -1,0 +1,57 @@
+# Gimme Something with a Beat
+
+**What can we learn about a piano from a roomful of people playing music?**
+
+A pianist plays [four notes](audio/jam-question.wav). The drummer listens. Was that a straight eighth note at 90 beats per minute, or a swung eighth at 120? Now swap roles. The drummer counts the band in. Give the same notes [one pulse](audio/jam-90.wav), then [the other](audio/jam-120.wav). The third note changes its place in the bar without moving a single sample.
+
+Even a piano left to ring can keep time. Two steady tones at 439 and 441 Hz swell together twice a second. A beat tracker could mark 120 BPM on a single sustained sound.
+
+[**Try the opening puzzles**](studies/00-beat.md) · [**Download the listening examples and studies**](https://github.com/ragesoss/gimme-something-with-a-beat/archive/refs/heads/main.zip) · [**Join the investigation**](CONTRIBUTING.md)
+
+## Can you recover the piano’s tuning from the album?
+
+Imagine an entire album made on one piano. The player strikes different keys in every piece. Sometimes we know the notes, often we don't. Could we recover the tuning of each string, including the three strings struck by a single hammer? Would that help us hear a disputed note in another piece?
+
+Start with three strings. You get nine exact frequencies, three in each of three upper partials. The two tunings below give **exactly the same nine readings**. In one, the middle first partial is sharp of 440 Hz. In the other, it's flat.
+
+![Two sets of three straight lines give the same readings at orders 3, 5 and 7 and different readings at order 1.](figures/strings.svg)
+
+[Why one more number suffices](studies/01-strings.md#one-number-from-a-fourth-order) · [Hear the surviving tones](audio/01-upper.wav)
+
+## Six investigations
+
+These are short mathematical studies with worked examples and open ends. Each states what the listener gets to know. All sounds are synthetic. The results hold in the stated models. How much carries over to recorded pianos is an open question.
+
+| Start with a musical question | Try the maths |
+|---|---|
+| [1. Three strings and a missing fundamental](studies/01-strings.md) · Can we put unlabelled partials back together? | Recover unordered frequencies by polynomial interpolation. |
+| [2. What the bridge conceals](studies/02-bridge.md) · Could two different tunings sound the same for an entire album? | Find two coupled systems with equal resonances and a measurement that separates them. |
+| [3. Ten short notes](studies/03-duration.md) · What does a fresh attack cost us? | Calculate the exact error of the best rival tone when phase can reset. |
+| [4. The same piano twice](studies/04-drift.md) · How far can the tuning drift before a disputed note becomes possible again? | Derive a sharp bound from a graph of pitch differences. |
+| [5. An album of experiments](studies/05-album.md) · Can two identical clips settle a note that neither settles alone? | Keep a relationship that disappears from every individual pitch estimate. |
+| [6. One more note](studies/06-design.md) · What would you ask the pianist to play? | Choose a measurement for a particular question and find its noise limit. |
+
+The [notebook](NOTEBOOK.md) connects the six problems and sets out the larger inverse problem. The [reading list](READING.md) points to the mathematical, acoustic and musical antecedents.
+
+## Listen and reproduce
+
+Extract the ZIP and open **`listen.html`** in a browser. It works offline. Choose a sound to play. Each study also links directly to the WAV files.
+
+With Python 3.10 or newer, from the project directory, run
+
+```sh
+python3 examples.py
+python3 -m unittest discover -s tests -v
+```
+
+The first command prints the six calculations. The second checks the examples, including the sounds. Neither plays audio. To regenerate the WAV files and SVG figures in place, run `python3 render.py`. Everything uses the Python standard library.
+
+## Come play
+
+A counterexample, a more realistic boundary condition or four well-chosen notes would all be welcome. [Pick a starter problem](CONTRIBUTING.md#three-places-to-start) or [open a discussion in an issue](https://github.com/ragesoss/gimme-something-with-a-beat/issues).
+
+The title borrows [Donald’s request](https://www.imdb.com/title/tt0052751/quotes/) at the [Pythagoreans’ jam session](https://d23.com/doing-the-math-donald-in-mathmagic-land/) in *Donald in Mathmagic Land* (1959). The musical examples were made for this project.
+
+**Provenance.** [@ragesoss](https://github.com/ragesoss) proposed the project and its musical questions. OpenAI Codex developed the initial exposition, mathematical examples, code, figures and synthetic music. The arguments are open for review.
+
+**Licences.** [GPL v3.0](LICENSE) for code and [CC BY 4.0](LICENSE-CC-BY-4.0.txt) for original text, figures and audio. See [how to credit and contribute](CONTRIBUTING.md#licences-and-credit).

@@ -1,0 +1,27 @@
+# Reading paths
+
+These are starting points and antecedents. The elementary examples here make no claim of priority.
+
+## Hearing a piano
+
+- [Weinreich, *The coupled motion of piano strings*, section on mistuning](https://www.speech.kth.se/music/5_lectures/weinreic/mistuned.html). Why a resonance of a coupled pair need not belong to either string by itself. Compare the lossless model in [Study 2](studies/02-bridge.md).
+- [Ortiz-Berenguer and colleagues, *Improved method for extraction of partial’s parameters in polyphonic transcription of piano higher octaves*](https://dafx.de/paper-archive/2005/P_088.pdf). See section 2.2 for the problem of pairing unison peaks. [Study 1](studies/01-strings.md) asks what exact unpaired peaks would imply.
+- [Rigaud, David and Daudet, *A parametric model and estimation techniques for the inharmonicity and tuning of the piano*](https://www.institut-langevin.espci.fr/biblio/2020/3/5/916/files/2013_a_parametric_model_and_estimation_techniques_for_the_inharmonicity_and_tuning_of_the_piano.pdf). A route from monophonic or polyphonic recordings to parameters across the keyboard. Which departures of individual strings from a smooth curve would survive?
+
+## Recovering a quantity from partial data
+
+- [Fraiman, Moreno and Ransford, *A quantitative Heppes Theorem and multivariate Bernoulli distributions*](https://arxiv.org/abs/2201.07628). Finitely supported distributions viewed through projections. For [Study 1](studies/01-strings.md), think of each slope and intercept as one point.
+- [Rife and Boorstyn, *Single tone parameter estimation from discrete-time observations*](https://doi.org/10.1109/TIT.1974.1055282). A statistical counterpart to the deterministic calculation in [Study 3](studies/03-duration.md).
+- [MIT 6.046J, lecture 15](https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/0013aa51920e6d02da1e3630bdc678b3_MIT6_046JS15_writtenlec15.pdf). Look for difference constraints, the graph behind [Study 4](studies/04-drift.md).
+- [Huan, Jagalur and Marzouk, *Optimal experimental design: Formulations and computations*](https://arxiv.org/abs/2407.16212). How to value a measurement when you can choose what to observe.
+
+## Why these little puzzles?
+
+Protonk's research repositories suggested a way to write about these problems. Let the reader try a decision before revealing what the observations have hidden.
+
+- [Landfall, *Which Number Should Dido Send?*](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/optimal-recovery/WHICH-NUMBER-SHOULD-DIDO-SEND.md). Compare a minimax estimate today with what its recipient will need to keep listening.
+- [Landfall, *What a Return Remembers*](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/return-remembers/WHAT-A-RETURN-REMEMBERS.md). What can the receiver already infer? Consider which key the listener can identify in [Study 5](studies/05-album.md).
+- [Toromi, *Two signed Fourier observables*, sections 5–7](https://github.com/Protonk/toromi/blob/d057c9b6ae80e2086d0f9bee5a69ebe109687915/paper/signed-fourier-observable.rst#L286-L433). Two states can have the same mode energies yet give different answers to a signed question. Our opening sign comparison is an elementary musical analogue.
+- [Swirl, notebook](https://github.com/Protonk/swirl/blob/a5f42ec8282a712bf87f683ad3251073f988b2f8/NOTEBOOK.md). Read A and C with an ear for lost labels and for two measurements that share an error.
+
+[Back to the studies](README.md)
