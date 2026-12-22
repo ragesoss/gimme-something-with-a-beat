@@ -84,17 +84,27 @@ def anchor():
 
 
 @lru_cache(maxsize=1)
+def early_fit():
+    """The first 36 measurements precede every press under consideration."""
+    frames = tuple(i for i in OLD if i/PER_MS <= MIN_MS-HALF)
+    return fit([free(i) for i in frames], readings(2)[:len(frames)])
+
+
+@lru_cache(maxsize=8192)
+def free_bounds(i):
+    """Enclose the signed contribution of A before any extra damping."""
+    c, _, inv = early_fit()
+    a, b, _, _, e, f, _, _ = free(i)
+    v = (a, b, 0, 0, e, f, 0, 0)
+    mid = dot(v, c)
+    radius = BUDGET*norm(combine(inv, v))
+    return mid-radius, mid+radius
+
+
+@lru_cache(maxsize=1)
 def limits():
     """Maximum magnitude of A alone before adding any extra damping."""
-    y = readings(2)
-    frames = tuple(i for i in OLD if i/PER_MS <= MIN_MS-HALF)
-    c, _, inv = fit([free(i) for i in frames], y[:len(frames)])
-    caps = {}
-    for i in (*OLD, *FRAMES):
-        a, b, _, _, e, f, _, _ = free(i)
-        v = (a, b, 0, 0, e, f, 0, 0)
-        caps[i] = abs(dot(v, c))+BUDGET*norm(combine(inv, v))
-    return caps
+    return {i: max(map(abs, free_bounds(i))) for i in (*OLD, *FRAMES)}
 
 
 def movement(i, rise, lo, hi):

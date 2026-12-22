@@ -13,7 +13,7 @@ from contact import NOMINAL, STRIDE, readings
 from dominance import combine, dot, norm
 from duration_fits import EXCLUDE, FITS, RIVALS, RULES, WHOLE
 from joint_press import (BUDGET, FRAMES, LENGTH, MAX_MS, MIN_MS, OLD, PER_MS,
-                         RATE, coordinates, fit, free, limits)
+                         RATE, coordinates, fit, free, free_bounds)
 from transfer import samples
 
 FULL = 20
@@ -47,33 +47,27 @@ def report(clip, frames=FRAMES):
 @lru_cache(maxsize=1)
 def check_signs():
     """On every chosen frame the freely ringing signal from A is positive."""
-    early = [i for i in OLD if i/PER_MS <= MIN_MS-FULL/2]
-    c, _, inv = fit([free(i) for i in early], readings(2)[:len(early)])
-    lower = []
-    for i in FRAMES:
-        a, b, _, _, e, f, _, _ = free(i)
-        v = (a, b, 0, 0, e, f, 0, 0)
-        lower.append(dot(v, c)-BUDGET*norm(combine(inv, v)))
-    if min(lower) <= 0:
-        raise ValueError("the one-sided gain bounds need positive A")
-    return min(lower)
+    lower = min(free_bounds(i)[0] for i in FRAMES)
+    if lower <= 0:
+        raise ValueError("expected positive A")
+    return lower
 
 
-def box(a, b, lo, hi, y):
+def box(a, b, lo, hi, y, frames=FRAMES):
     """A lower bound for any score in one rectangle, or no old-data fit.
 
     For fixed coefficients the gain is nondecreasing with midpoint and
     nonincreasing with width. The opposite corners bound all its changes.
     """
-    check_signs()
-    caps = limits()
     mid, width = (a+b)/2, (lo+hi)/2
 
     def entry(i):
         q = gain(i, mid, width)
-        down = (q-gain(i, a, hi))*caps[i]
-        up = (gain(i, b, lo)-q)*caps[i]
-        return damped(i, q), down, up
+        down = q-gain(i, a, hi)
+        up = gain(i, b, lo)-q
+        low, high = free_bounds(i)
+        # Negative A reverses the direction of the gain change.
+        return damped(i, q), max(down*high, -up*low), max(up*high, -down*low)
 
     rows, down, up = zip(*(entry(i) for i in OLD))
     budget = BUDGET+norm(list(map(max, down, up)))
@@ -82,7 +76,7 @@ def box(a, b, lo, hi, y):
         return None
     radius = sqrt(budget**2-residual**2)
     basis = coordinates(inv)
-    z, decrease, increase = zip(*(entry(i) for i in FRAMES))
+    z, decrease, increase = zip(*(entry(i) for i in frames))
     m = tuple(dot(v, c) for v in z)
     vectors = tuple(combine(basis, v) for v in z)
 
@@ -106,14 +100,14 @@ def score(weights, values):
     return sum(w*values[i] for i, w in weights)
 
 
-def verify(lo, hi, rules, *, require_all=False):
+def verify(lo, hi, rules, *, require_all=False, frames=FRAMES):
     """On every old-data fit in the band, prove some or all scores > cuts."""
     if not 0 <= lo <= hi <= FULL or not rules:
         raise ValueError("choose a duration band and scores")
     y = readings(2)
 
     def visit(a, b, l, h, pending, depth):
-        lower = box(a, b, l, h, y)
+        lower = box(a, b, l, h, y, frames)
         if lower is None:
             return 1
         remaining = []

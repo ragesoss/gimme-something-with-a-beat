@@ -180,6 +180,8 @@ These are numerical enclosures in floating point without directed rounding. The 
 
 On the middle note a more precise reading helped. Yet even perfect readings miss a short rise between samples. Could a few readings placed **after estimating the midpoint** narrow that gap while keeping the same total of 26?
 
+[Choose the tenth reading after the first nine](03i-adaptive.md) and see what a gap of one frame can hide.
+
 *Research note developed with OpenAI Codex, including the synthetic examples, analysis and numerical checks. No recorded instrument was tested.*
 
 [When and how did the damper come down?](03g-joint-press.md) · [Notebook](../NOTEBOOK.md) · [Index](../README.md)

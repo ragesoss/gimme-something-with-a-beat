@@ -82,6 +82,8 @@ In the [four-reading test](studies/03a-fresh.md), knowing an interval of possibl
 
 [How long did the damper take?](studies/03h-duration.md) puts the best worst error between 8.48 and 8.50 ms at seven counts per extra reading. Even with perfect readings a short rise can hide between samples. Could we use some readings to locate the midpoint and save the rest for a closer look?
 
+[Choosing the tenth reading](studies/03i-adaptive.md) after the first nine matches the precision of the entire note with exact answers. Even at one sixteenth of a count it beats every fixed set of 26. At seven counts, can any fixed schedule match the 8 ms guarantee of the adaptive rule?
+
 ## Can the end of a note identify its source?
 
 In [the damped bridge](studies/02c-damper.md) an entire tail can belong to two instruments. They disagree about the motion leading into it. One well-placed earlier reading separates them in clip 5. There are also preparations for which both past and future agree. If a listener can save only a few moments before contact, how should they choose them when they have only a rough beat and the sound is already fading?
