@@ -62,8 +62,13 @@ def excludes(row, counts, clean):
 
 
 def below(row, cut, counts, indices, clean, rms):
-    """Compare the score gap with the sum of two error radii by squaring twice."""
+    """Split weights for readings repeated from the first report."""
     w, b = split(row, indices)
+    return short_of(w, b, cut, counts, clean, rms)
+
+
+def short_of(w, b, cut, counts, clean, rms):
+    """Compare the score gap with the sum of two error radii by squaring twice."""
     gap = cut*c.UNIT-dot(w, counts)-dot(b, clean)
     x = len(counts)*25**2*dot(w, w)
     # Even a score using fewer readings pays for the entire budget.

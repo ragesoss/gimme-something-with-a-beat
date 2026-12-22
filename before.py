@@ -101,16 +101,28 @@ def scores(index):
 
 
 @lru_cache(maxsize=64)
-def response(index, spread, gamma, weights):
+def response(index, spread, gamma, weights, extra=()):
     """Linear readouts of the final motion, two possible presses and early terms."""
     hop = flow(index, spread, gamma, HOP)
     tail = [IDENTITY[-1]]
     for _ in LATE[1:]:
         tail.append(multiply((tail[-1],), hop)[0])
+    # Extra probes follow all fourteen original score positions. Measure
+    # their delays from the first tail frame, splitting long transitions.
+    for frame in extra:
+        if not FRAMES[0] <= frame < 60000:
+            raise ValueError("extra frames must lie in the tail of the note")
+        delay = frame-FRAMES[0]
+        row = IDENTITY[-1]
+        while delay:
+            step = min(26400, delay)
+            row = multiply((row,), flow(index, spread, gamma, step))[0]
+            delay -= step
+        tail.append(row)
     # Keep each row's integer weight factor throughout the check.
-    weighted = tuple(tuple(dot(w[:12], col) for col in zip(*tail)) for w in weights)
+    weighted = tuple(tuple(dot(w[:12]+w[14:], col) for col in zip(*tail)) for w in weights)
     early = [flow(index, spread, 0, f)[-1][4:7] for f in PAIR]
-    constants = tuple(tuple(dot(w[-2:], col) for col in zip(*early)) for w in weights)
+    constants = tuple(tuple(dot(w[12:14], col) for col in zip(*early)) for w in weights)
     label, loss = MODES[index]
     sudden = multiply(flow(index, spread, gamma, HALF), flow(index, spread, 0, HALF))
     gradual = ramp(loss, label, gamma, forward=True, spread=spread)
@@ -122,11 +134,13 @@ def series(index, spread, gamma, origin):
     return weighted_series(index, spread, gamma, origin, BLOCK, STEP, scores(index))
 
 
-def weighted_series(index, spread, gamma, origin, block, step, weights):
+def weighted_series(index, spread, gamma, origin, block, step, weights, *, extra=()):
     """Coefficients in law, score, kick order at each midpoint in a frame grid."""
     if step <= 0 or block % step or not 900*24 <= origin <= origin+block <= 1100*24:
         raise ValueError("check midpoint grid")
-    weighted, constants, changes = response(index, spread, gamma, weights)
+    if any(len(w) != len(FRAMES)+len(extra) for w in weights):
+        raise ValueError("give one weight per observation")
+    weighted, constants, changes = response(index, spread, gamma, weights, extra)
     # Work from the latest midpoint back, so every propagation is forward.
     delay = FRAMES[0]-origin-block-HALF
     end = multiply(weighted, flow(index, spread, gamma, delay))

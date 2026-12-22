@@ -38,9 +38,9 @@ select{font:inherit;color:var(--ink);background:white;border:1px solid #899995;p
 #auditGrid li{background:#e8e9de;text-align:center;font:bold 1rem/2.2 monospace;color:#435961;border-radius:3px}
 #auditGrid .late{background:#006a65;color:white}
 #auditGrid .early{background:var(--rust);color:white}
-#variation button,#sparse button{font:inherit;padding:.4rem .7rem;border:1px solid var(--ink);background:var(--ink);color:white;cursor:pointer}
+#variation button,#sparse button,#late button{font:inherit;padding:.4rem .7rem;border:1px solid var(--ink);background:var(--ink);color:white;cursor:pointer}
 #variation button+button{background:none;color:var(--ink)}
-#variation button:disabled{opacity:.5;cursor:default}
+#variation button:disabled,#late button:disabled{opacity:.5;cursor:default}
 #drawResult{display:block;margin:.8rem 0}
 #missRisk{color:var(--rust)}
 #sparse table{font-variant-numeric:tabular-nums;width:100%;max-width:550px;margin:1rem auto;border-collapse:collapse;text-align:right}
@@ -74,6 +74,16 @@ select{font:inherit;color:var(--ink);background:white;border:1px solid #899995;p
 #precision .caption{text-align:center;font-size:.9rem;margin:.4rem 0}
 #precisionReply{display:block;color:var(--sea);margin-top:1rem}
 #precisionFrames{font-variant-numeric:tabular-nums;margin:.35rem 0 1rem}
+#late{max-width:40rem;font-variant-numeric:tabular-nums}
+#late svg{display:block;width:100%;margin-top:.75rem}
+#lateFrame{display:block;margin:.25rem 0 .6rem}
+#lateControls{display:flex;gap:.35rem;align-items:center;justify-content:space-between}
+#lateControls label{text-align:center;line-height:1.3}
+#lateControls button{min-width:2.8rem;min-height:2.8rem}
+#lateReadings{color:var(--muted);margin-bottom:.35rem}
+#lateResult{color:var(--rust)}
+#lateResult.certain{color:#006a65}
+#lateFit{margin-top:.35rem}
 footer{font-size:.9rem;color:var(--muted)}
 @media(max-width:640px){.row{grid-template-columns:1fr}audio{max-width:460px}}
 </style>
@@ -285,6 +295,26 @@ footer{font-size:.9rem;color:var(--muted)}
 <p id="precisionFrames"></p>
 <p>The second report shares one root mean square (RMS) error budget. Adding readings increases the total error it permits. Try damping strength at five counts on our synthetic album. Switch from rounded answers to any allowed answers and see what changes.</p>
 <a href="studies/02j-precision.md">How we checked every subset</a>
+</details>
+<h2>Three frames in the tail</h2>
+<p>Keep the fourteen ordinary counts. Now ask for two exact bridge velocities anywhere in <a href="#t28">note 2</a>. Can you tell how hard the damper pressed?</p>
+<details id="late"><summary>Move the second reading one frame at a time</summary>
+<p>Fix the first reading at frame 31667. These bars show the bridge velocity in the last two milliseconds before the fade. Only the three green bars settle the damping range. Try moving two frames left.</p>
+<svg viewBox="0 0 576 196" role="img" aria-label="Bridge velocity at frames 59760 through 59807. Frames 59784, 59785 and 59786 work. A ring marks the selected reading.">
+<path d="M0 98H576" stroke="#899995"/>
+<g id="lateWave"></g>
+<circle id="lateMark" r="8" stroke="#142d32" stroke-width="3" fill="white"/>
+</svg>
+<input id="lateFrame" type="range" min="59760" max="59807" value="59785" step="1">
+<div id="lateControls">
+<button id="latePrev" type="button" aria-label="One frame earlier">←</button>
+<label for="lateFrame">Frame <span id="lateIndex"></span><br><span id="lateTime"></span></label>
+<button id="lateNext" type="button" aria-label="One frame later">→</button>
+</div>
+<p id="lateReadings"></p>
+<output id="lateResult" for="lateFrame"></output>
+<p id="lateFit"></p>
+<a href="studies/02k-late-pair.md">Why a shift of 42 microseconds can change the answer</a>
 </details></section>
 <section><b>03 &nbsp; / &nbsp; Duration</b><h2>Ten short notes</h2><p>Listen to the error left by a tone a quarter hertz too high. In the second half the rival gets to reset its phase and level every 200 ms.</p>
 <div class="row"><label for="t12">One fit, then ten</label><audio id="t12" controls preload="metadata" src="audio/03-residual.wav"></audio></div>
@@ -498,6 +528,7 @@ footer{font-size:.9rem;color:var(--muted)}
 </main>
 <footer>All sounds are synthetic. Read the studies in the <a href="https://github.com/ragesoss/gimme-something-with-a-beat">project repository</a>. Original writing, figures and audio are available under <a href="LICENSE-CC-BY-4.0.txt">CC BY 4.0</a>. Code is available under <a href="LICENSE">GPLv3</a>.</footer>
 <script src="sparse_fits.js"></script>
+<script src="late_strikes.js"></script>
 <script src="fixed_rivals.js"></script>
 <script src="minimum_rivals.js"></script>
 <script src="choose_scores.js"></script>
@@ -569,7 +600,7 @@ function showPair() {
 }
 for (const control of [probePair,probeClip,probeEvent]) control.addEventListener('change',showPair);
 showPair();
-// One frame on piano A with unequal losses, used in Studies 2f and 2i.
+// One frame on piano A with unequal losses, used in Studies 2f, 2i and 2k.
 function bridgeStep(x, d, gamma) {
   const scale = Math.PI/24000;
   let v = x;
@@ -662,7 +693,7 @@ law.addEventListener('change', showContact);
 guess.addEventListener('input', showContact);
 showContact();
 function revealStudy() {
-  if (['#fading', '#phase', '#detuning', '#joint', '#calibration', '#duration', '#variation', '#adaptive', '#fixed', '#minimum', '#choose', '#sparse', '#precision'].includes(location.hash)) {
+  if (['#fading', '#phase', '#detuning', '#joint', '#calibration', '#duration', '#variation', '#adaptive', '#fixed', '#minimum', '#choose', '#sparse', '#precision', '#late'].includes(location.hash)) {
     document.getElementById(location.hash.slice(1)).open = true;
   }
 }
@@ -1074,6 +1105,66 @@ document.getElementById('sparse').addEventListener('toggle',function startSparse
     show(document.getElementById('sparseTable').rows.length === 2);
   });
   show(false);
+});
+// Study 2k. The three positive results come from the continuous bounds in
+// late_pair.py. At the other 45 frames reconstruct a matching strike.
+document.getElementById('late').addEventListener('toggle',function startLate() {
+  if (!this.open) return;
+  this.removeEventListener('toggle',startLate);
+  const el = id => document.getElementById('late'+id);
+  const slider = el('Frame'), first = 31667;
+  const note = sparseMotion([1100,0,1000000,1000000,1006500],4);
+  const x = f => 6+12*(f-slider.min), y = f => 98-note(f)/26;
+  const works = f => f>=59784 && f<=59786;
+  for (let f=Number(slider.min); f<=slider.max; f++) {
+    const bar = document.createElementNS('http://www.w3.org/2000/svg','path');
+    bar.setAttribute('d','M'+x(f)+' 98V'+y(f));
+    bar.setAttribute('stroke',works(f) ? '#006a65' : '#b87853');
+    bar.setAttribute('stroke-width',9);
+    el('Wave').append(bar);
+  }
+  const rivals = lateStrikes.map(([ms,d,left,right]) => {
+    const motion = hit => sparseMotion([ms,d/1000,...hit.map(h => 100*h)],4.135);
+    const slope = motion([1,0,0])(first);
+    function correct(raw) {
+      const hit = raw.map(h => h/1e6);
+      hit[0] += (note(first)-motion(hit)(first))/slope;
+      return {hit, read:motion(hit)};
+    }
+    return {ms, d, left:correct(left), right:correct(right)};
+  });
+  function rival(f) {
+    for (const {ms,d,left,right} of rivals) {
+      const a = left.read(f), b = right.read(f), t = (note(f)-a)/(b-a);
+      if (t>0 && t<1) {
+        const hit = left.hit.map((h,i) => (h+t*(right.hit[i]-h)).toFixed(4));
+        return 'A press at '+ms+' ms with strength 4.135 matches both velocities exactly. '+
+          'Change the half-spread by '+d/1e6+' and strike at approximately '+hit.join(', ')+'.';
+      }
+    }
+    throw new Error('Missing strike for frame '+f);
+  }
+  function show() {
+    const f = Number(slider.value), time = (f/24).toFixed(3)+' ms';
+    el('Prev').disabled = f===Number(slider.min);
+    el('Next').disabled = f===Number(slider.max);
+    el('Index').textContent = f;
+    el('Time').textContent = time;
+    slider.setAttribute('aria-valuetext',f+' at '+time);
+    el('Mark').setAttribute('cx',x(f));
+    el('Mark').setAttribute('cy',y(f));
+    el('Readings').textContent = 'Note 2 · '+note(first).toFixed(3)+' and '+note(f).toFixed(3)+' counts (display rounded)';
+    el('Result').classList.toggle('certain',works(f));
+    el('Result').value = works(f) ? 'Strength below 4.135 per second.' : 'Two strengths fit the very same readings.';
+    el('Fit').textContent = works(f) ?
+      'The pair finds the right damping range on all forty examples.'+
+      (f===59785 ? ' It also puts every late midpoint after 1030 ms and every early one before 960 ms.' : '') :
+      'Note 2 has strength 4 at 1100 ms. '+rival(f);
+  }
+  el('Prev').addEventListener('click', () => { slider.stepDown(); show(); });
+  el('Next').addEventListener('click', () => { slider.stepUp(); show(); });
+  slider.addEventListener('input',show);
+  show();
 });
 // Study 3i. Width and offset in frames. Both examples have nonzero A
 // at each marked reading. The gain differs only strictly inside the rise.

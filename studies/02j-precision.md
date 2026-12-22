@@ -152,6 +152,8 @@ For vectors $u,v,w$, require the three determinants of consecutive vectors in cy
 
 The first copy fixes fourteen positions. A recorder with access to the whole waveform could put two probes at any pair of frames. Can it beat the exact-pair obstruction for strength? And how much can a third probe gain by waiting to see the first two answers?
 
+[Three frames in the tail](02k-late-pair.md) answers the first question. Two late readings can recover both strength and timing. Moving the second by one frame can let an exact rival back in.
+
 *Research note developed with OpenAI Codex. All motions and reports are synthetic. The clip is reused from Study 2g.*
 
 [Two readings for the beat, three for the damper](02i-sparse.md) · [Choosing a later reading](03i-adaptive.md) · [Notebook](../NOTEBOOK.md) · [Index](../README.md)
