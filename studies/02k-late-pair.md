@@ -133,6 +133,8 @@ The browser reconstructs the strikes in floating point for display. The proof ch
 
 In the [three-strings duration experiment](03l-choosing.md), using two replies to choose eight more saves sixteen readings over [a fixed schedule](03k-minimum.md) at seven counts of error per reading. Here the two probes already settle the exact question. With noise, how much could we gain by letting the first velocity choose the second frame?
 
+[Read the tail first](02l-look-back.md) shows a gain of at least 0.14 counts RMS over every fixed pair for strength. For duration, the [eight-reading listener](03n-eight.md) now saves eighteen readings.
+
 *Research note developed with OpenAI Codex. All motions and reports are synthetic. The recording is reused from Study 2g.*
 
 [When three readings beat fourteen](02j-precision.md) · [Notebook](../NOTEBOOK.md) · [Index](../README.md)
