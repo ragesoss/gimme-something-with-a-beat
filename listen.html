@@ -38,11 +38,16 @@ select{font:inherit;color:var(--ink);background:white;border:1px solid #899995;p
 #auditGrid li{background:#e8e9de;text-align:center;font:bold 1rem/2.2 monospace;color:#435961;border-radius:3px}
 #auditGrid .late{background:#006a65;color:white}
 #auditGrid .early{background:var(--rust);color:white}
-#variation button{font:inherit;padding:.4rem .7rem;border:1px solid var(--ink);background:var(--ink);color:white;cursor:pointer}
+#variation button,#sparse button{font:inherit;padding:.4rem .7rem;border:1px solid var(--ink);background:var(--ink);color:white;cursor:pointer}
 #variation button+button{background:none;color:var(--ink)}
 #variation button:disabled{opacity:.5;cursor:default}
 #drawResult{display:block;margin:.8rem 0}
 #missRisk{color:var(--rust)}
+#sparse table{font-variant-numeric:tabular-nums;width:100%;max-width:550px;margin:1rem auto;border-collapse:collapse;text-align:right}
+#sparse th,#sparse td{padding:.25rem;border-bottom:1px solid #c6c2b7}
+#sparse th:first-child,#sparse td:first-child{text-align:left}
+#sparse th{font-size:.92rem}
+#sparse output{color:var(--rust)}
 #gapPlot{display:block;width:100%;max-width:560px;margin:1rem auto}
 footer{font-size:.9rem;color:var(--muted)}
 @media(max-width:640px){.row{grid-template-columns:1fr}audio{max-width:460px}}
@@ -212,6 +217,24 @@ footer{font-size:.9rem;color:var(--muted)}
 <button type="button" id="missChecks">Show a miss</button>
 <output id="drawResult" for="outsiders inspected drawChecks missChecks"></output>
 <p>The percentage counts false claims across all random draws, including draws with no decision. On this album every claim the rule makes is wrong. <a href="studies/02h-variation.md">Why twelve checks suffice with two exceptions</a>.</p>
+</details>
+<h2>Two readings for the beat, three for the damper</h2>
+<p>Take note 2 in <a href="#t28">the two pairs</a>. Two cleaner readings place its press after the beat. Can any pair also tell us that its damping strength was below 4.135 per second?</p>
+<details id="sparse"><summary>Try any two frames against 67 rival performances</summary>
+<p>The note has strength 4. Each rival has strength 4.14 and fits the fourteen ordinary readings. Move the sliders to see which rival comes closest to the cleaner counts. You have the full note before playback fades.</p>
+<div class="row"><label for="sparseA">First frame · <span id="sparseTimeA"></span></label>
+<input id="sparseA" type="range" min="0" max="59999" value="10432"></div>
+<div class="row"><label for="sparseB">Second frame · <span id="sparseTimeB"></span></label>
+<input id="sparseB" type="range" min="0" max="59999" value="32550"></div>
+<table aria-label="Cleaner replies and the closest rival among 67 examples">
+<thead><tr><th>Frame</th><th>Reply</th><th>Rival</th><th>Error</th></tr></thead>
+<tbody id="sparseTable"></tbody>
+</table>
+<output id="sparseAnswer" for="sparseA sparseB sparseReset"></output>
+<p id="sparseFit"></p>
+<button type="button" id="sparseReset">Try the chosen three</button>
+<p id="sparseWhy">The cleaner readings allow five counts RMS. Try to make the best rival miss by more than that.</p>
+<a href="studies/02i-sparse.md">Check all 3.6 billion pairs</a>
 </details></section>
 <section><b>03 &nbsp; / &nbsp; Duration</b><h2>Ten short notes</h2><p>Listen to the error left by a tone a quarter hertz too high. In the second half the rival gets to reset its phase and level every 200 ms.</p>
 <div class="row"><label for="t12">One fit, then ten</label><audio id="t12" controls preload="metadata" src="audio/03-residual.wav"></audio></div>
@@ -367,6 +390,7 @@ footer{font-size:.9rem;color:var(--muted)}
 <details><summary>Choose a request</summary><p>Ask for C. One known solo can label both pitches. Discovering the exact pitch of an unrelated bass can tell you more about the instrument while leaving that decision open.</p></details></section>
 </main>
 <footer>All sounds are synthetic. Read the studies in the <a href="https://github.com/ragesoss/gimme-something-with-a-beat">project repository</a>. Original writing, figures and audio are available under <a href="LICENSE-CC-BY-4.0.txt">CC BY 4.0</a>. Code is available under <a href="LICENSE">GPLv3</a>.</footer>
+<script src="sparse_fits.js"></script>
 <script>
 // Clip 5. The full strength interval is checked in damped.py.
 const lookback = document.getElementById('lookback');
@@ -435,25 +459,27 @@ function showPair() {
 }
 for (const control of [probePair,probeClip,probeEvent]) control.addEventListener('change',showPair);
 showPair();
-// Independent floating-point illustration of the two histories in before.py.
-// Integrate only the free motion up to 890 ms, on opening the exercise.
+// One frame on piano A with unequal losses, used in Studies 2f and 2i.
+function bridgeStep(x, d, gamma) {
+  const scale = Math.PI/24000;
+  let v = x;
+  for (let k=12; k>0; k--) {
+    const [a,b,c,e,f,g,h,j] = v;
+    const r = scale/k;
+    v = [x[0]+880*r*f, x[1]+880*r*g, x[2]+880*r*h, x[3]+880*r*j,
+         x[4]+r*(e-(880-d)*a)-0.5*f/(24000*k),
+         x[5]+r*(e-880*b)-(1+gamma)*g/(24000*k),
+         x[6]+r*(e-(880+d)*c)-1.5*h/(24000*k),
+         x[7]+r*(a+b+c-880*e)-0.8*j/(24000*k)];
+  }
+  return v;
+}
 function earlyMotion(d, kick) {
   const out = new Float64Array(21361);
-  const scale = Math.PI/24000;
   let x = [0,0,0,0,...kick,0];
   for (let frame=0; frame<out.length; frame++) {
     out[frame] = x[7];
-    let v = x;
-    for (let k=12; k>0; k--) {
-      const [a,b,c,e,f,g,h,j] = v;
-      const r = scale/k;
-      v = [x[0]+880*r*f, x[1]+880*r*g, x[2]+880*r*h, x[3]+880*r*j,
-           x[4]+r*(e-(880-d)*a)-0.5*f/(24000*k),
-           x[5]+r*(e-880*b)-g/(24000*k),
-           x[6]+r*(e-(880+d)*c)-1.5*h/(24000*k),
-           x[7]+r*(a+b+c-880*e)-0.8*j/(24000*k)];
-    }
-    x = v;
+    x = bridgeStep(x,d,0);
   }
   return out;
 }
@@ -526,7 +552,7 @@ law.addEventListener('change', showContact);
 guess.addEventListener('input', showContact);
 showContact();
 function revealStudy() {
-  if (['#fading', '#phase', '#detuning', '#joint', '#calibration', '#duration', '#variation', '#adaptive'].includes(location.hash)) {
+  if (['#fading', '#phase', '#detuning', '#joint', '#calibration', '#duration', '#variation', '#adaptive', '#sparse'].includes(location.hash)) {
     document.getElementById(location.hash.slice(1)).open = true;
   }
 }
@@ -738,6 +764,76 @@ outsiders.addEventListener('change', () => drawAlbum(false));
 document.getElementById('drawChecks').addEventListener('click', () => drawAlbum(false));
 missChecks.addEventListener('click', () => drawAlbum(true));
 drawAlbum(false);
+// Use powers of the one-frame transition for the interactive illustration.
+// sparse_reads.py separately verifies every pair with fixed-point arithmetic.
+const sparsePowers = new Map();
+function advanceBridge(x, frames, d, gamma) {
+  function apply(columns, state) {
+    const out = Array(8).fill(0);
+    for (let j=0; j<8; j++) {
+      for (let i=0; i<8; i++) out[i] += state[j]*columns[j][i];
+    }
+    return out;
+  }
+  const key = [d,gamma].join(',');
+  if (!sparsePowers.has(key)) {
+    const columns = Array.from({length:8}, (_,j) =>
+      bridgeStep(Array.from({length:8}, (_,i) => Number(i===j)),d,gamma));
+    sparsePowers.set(key,[columns]);
+  }
+  const powers = sparsePowers.get(key);
+  for (let i=0; frames; i++, frames>>=1) {
+    if (!powers[i]) powers.push(powers[i-1].map(col => apply(powers[i-1],col)));
+    if (frames&1) x = apply(powers[i],x);
+  }
+  return x;
+}
+function sparseMotion([ms,offset,...kicks], strength) {
+  const start = [0,0,0,0,...kicks.map(h => h/100),0], d = 3+offset/1000;
+  const touch = 24*ms, state = advanceBridge(start,touch,d,0);
+  return f => (f<touch ? advanceBridge(start,f,d,0) : advanceBridge(state,f-touch,d,strength))[7];
+}
+document.getElementById('sparse').addEventListener('toggle',function startSparse() {
+  if (!this.open) return;
+  this.removeEventListener('toggle',startSparse);
+  const original = sparseMotion([1100,0,1000000,1000000,1006500],4);
+  const rivals = bridgeRivals.map(r => sparseMotion(r,4.14));
+  const sliders = ['A','B'].map(id => document.getElementById('sparse'+id));
+  const button = document.getElementById('sparseReset');
+  function show(triple) {
+    const frames = sliders.map((el,i) => {
+      const f = Number(el.value), label = f+' ('+(f/24).toFixed(3)+' ms)';
+      document.getElementById(i?'sparseTimeB':'sparseTimeA').textContent = label;
+      el.setAttribute('aria-valuetext',label);
+      return f;
+    });
+    if (triple) frames.push(55350);
+    const replies = frames.map(f => Math.round(original(f)));
+    const errors = rivals.map(read => Math.sqrt(frames.reduce((s,f,i) =>
+      s+(read(f)-replies[i])**2,0)/frames.length));
+    const rms = Math.min(...errors), best = errors.indexOf(rms);
+    const body = document.getElementById('sparseTable');
+    body.replaceChildren();
+    frames.forEach((f,i) => {
+      const r = rivals[best](f), row = body.insertRow();
+      for (const val of [f,replies[i],r.toFixed(2),(r-replies[i]).toFixed(2)]) row.insertCell().textContent = val;
+    });
+    document.getElementById('sparseAnswer').value =
+      'Rival '+(best+1)+' · '+rms.toFixed(2)+' counts RMS · '+(rms<=5?'Fits':'Ruled out');
+    document.getElementById('sparseFit').textContent =
+      'This rival presses at '+bridgeRivals[best][0]+' ms. The original presses at 1100 ms.';
+    document.getElementById('sparseWhy').textContent = triple ?
+      'All 67 miss the five-count limit. A separate calculation rules out every strength at or above 4.135. Move either slider to return to two readings.' :
+      'The cleaner readings allow five counts RMS. Try to make the best rival miss by more than that.';
+    button.textContent = triple ? 'Back to two' : 'Try the chosen three';
+  }
+  sliders.forEach(el => el.addEventListener('input', () => show(false)));
+  button.addEventListener('click', () => {
+    sliders.forEach(el => el.value = el.defaultValue);
+    show(document.getElementById('sparseTable').rows.length === 2);
+  });
+  show(false);
+});
 // Study 3i. Width and offset in frames. Both examples have nonzero A
 // at each marked reading. The gain differs only strictly inside the rise.
 const gapExample = document.getElementById('gapExample');

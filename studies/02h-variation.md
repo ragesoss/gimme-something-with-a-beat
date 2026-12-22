@@ -177,6 +177,8 @@ Divide by $\binom{N}{n}$ for the bound in `false_claim`. On the twenty-note exam
 
 The cleaner copy is a real cost. We gave it all fourteen frames at higher accuracy. Could we keep most of the ordinary report and ask for just **one or two** more accurate readings on each inspected note? The two possible explanations at slot 11 make different predictions at almost every frame. The harder question is whether a third performance can split the difference.
 
+In [Two readings for the beat, three for the damper](02i-sparse.md) the answer depends on whether we want to classify the midpoint or the strength. Try two frames anywhere in the note against 67 rival performances.
+
 *Research note developed with OpenAI Codex. The motions, recorder reports and albums are synthetic. The random sampling calculation is a count of possible subsets.*
 
 [One press and another](02g-calibration.md) · [Changes in tuning](04-drift.md) · [Notebook](../NOTEBOOK.md) · [Index](../README.md)

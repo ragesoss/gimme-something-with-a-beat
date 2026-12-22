@@ -100,6 +100,8 @@ In [the damped bridge](studies/02c-damper.md) an entire tail can belong to two i
 
 [How steady was the damper?](studies/02h-variation.md) measures the difference between two presses and shows how to check a group of disputed notes at random. A particular unchecked press can still surprise us. If only some recordings have a cleaner copy, what would make them representative of the passages we most want to understand?
 
+[Two readings for the beat, three for the damper](studies/02i-sparse.md) cuts the cost of inspecting an album. Any pair of frames can still leave the damping range in doubt, even when we can choose the second after reading the first. Is it worth buying a little more precision on those two readings to save the third?
+
 ## A page to add
 
 Give the listener a question. Write down two possible instruments or performances. Say what the listener observes and what is withheld. Prove where the answers coincide or separate. Change one assumption. Include the example that defeated your first idea.

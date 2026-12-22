@@ -112,13 +112,13 @@ def locate(counts, prior=(4, 12), drift=0, rms=25):
     return 900, 1100
 
 
-def controls(index, weights, start, stop, a, b, step):
+def controls(index, weights, start, stop, a, b, step, offsets=OFFSETS):
     """Bernstein controls for the two laws, each a row of three kick coefficients."""
     # a, b measure strength in thousandths. Each time cell spans three steps.
     if 24*(stop-start) % (3*step):
         raise ValueError("incomplete time cell")
     grid = []
-    for d in OFFSETS:
+    for d in offsets:
         samples = [weighted_series(index, d, Q(3*a+j*(b-a), 3000),
                                    24*start, 24*(stop-start), step, (weights,))
                    for j in range(4)]
@@ -140,12 +140,15 @@ def allowance(a, b, step):
     return strength+2*time+4*spread+Q(1, 100)
 
 
-def lower(index, weights, start, stop, a, b, step):
+def lower(index, weights, start, stop, a, b, step, *, offsets=OFFSETS):
     """Lower bound on a noiseless score for every hammer and both press laws."""
     if len(weights) != len(FRAMES) or dot(weights, weights)*10000**2 > (10001*UNIT)**2:
         raise ValueError("check weight length")
+    if not OFFSETS[0] <= offsets[0] < offsets[-1] <= OFFSETS[-1] or tuple(offsets) != tuple(
+            offsets[0]+i*(offsets[-1]-offsets[0])/3 for i in range(4)):
+        raise ValueError("use four equally spaced spreads within the model")
     least = min(CENTER*(x+y+z)-RADIUS*(abs(x)+abs(y)+abs(z))
-                for x, y, z in controls(index, weights, start, stop, a, b, step))
+                for x, y, z in controls(index, weights, start, stop, a, b, step, offsets))
     return Q(least, 6**3*FIXED*UNIT)-allowance(a, b, step)
 
 

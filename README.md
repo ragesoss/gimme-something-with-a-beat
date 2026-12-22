@@ -49,6 +49,8 @@ The [notebook](NOTEBOOK.md) connects the six problems and sets out the larger in
 
 [How steady was the damper?](studies/02h-variation.md) Bound the variation between two recorded presses. Twenty notes can give identical readings. Find out why checking twelve cleaner copies can settle a question about the whole album.
 
+[Two readings for the beat, three for the damper](studies/02i-sparse.md) Pick any two frames of a note. A rival can still hide the strength of the press. Two well-placed readings settle its timing to within 35 ms.
+
 [How faint a new note can four readings reveal?](studies/03a-fresh.md) A ringing A can imitate a fresh attack. Find the exact limit when the old frequencies are uncertain. Then let the drummer miss the beat by a millisecond and try the test on the moving bridge.
 
 [Which string owns the unison?](studies/03b-overlap.md) Two strings at exactly 440 Hz fade at different rates. Find which measurements force a winner, then give each voice an extra amplitude slope and see how one can hide the other.
