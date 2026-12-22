@@ -6,7 +6,7 @@ A pianist plays [four notes](audio/jam-question.wav). The drummer listens. Was t
 
 Even a piano left to ring can keep time. Two steady tones at 439 and 441 Hz swell together twice a second. A beat tracker could mark 120 BPM on a single sustained sound.
 
-[**Try the opening puzzles**](studies/00-beat.md) · [**Download the listening examples and studies**](https://github.com/ragesoss/gimme-something-with-a-beat/archive/refs/heads/main.zip) · [**Join the investigation**](CONTRIBUTING.md)
+[**Play and read online**](https://ragesoss.github.io/gimme-something-with-a-beat/) · [**Try the opening puzzles**](studies/00-beat.md) · [**Download the listening examples and studies**](https://github.com/ragesoss/gimme-something-with-a-beat/archive/refs/heads/main.zip) · [**Join the investigation**](CONTRIBUTING.md)
 
 [**What changes the answer?**](RESULTS.md) A short guide to the results, the assumptions they need and a [comparison you can run on your own predictions](PROBES.md).
 
@@ -100,7 +100,7 @@ python3 examples.py
 python3 -m unittest discover -s tests -v
 ```
 
-The first command prints the six calculations. The second checks the examples, including the sounds. Neither plays audio. To regenerate the WAV files and SVG figures in place, run `python3 render.py`. Everything uses the Python standard library.
+The first command prints the six calculations. The second checks the examples, including the sounds. Neither plays audio. To regenerate the WAV files and SVG figures in place, run `python3 render.py`. The examples, tests and sound generation use the Python standard library. Building the [web edition](website/README.md) also uses Pandoc.
 
 ## Come play
 
