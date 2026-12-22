@@ -90,6 +90,8 @@ The calculation shares weights across groups of cells, subdividing in time or st
 
 ## A question for the next note
 
+[Move the same pair 88 cycles earlier](02e-pair.md#move-just-the-pair-keeping-the-other-experiments-rules). Keep the error allowances and the original thirteen readings. Both ends of the window fit again.
+
 What if the listener must choose the pair before hearing any part of the next note? We would need to say how strongly the hammer excites the touched string. With silence allowed every contact time can sound identical.
 
 *Research note developed with OpenAI Codex. The examples, calculations and checks use synthetic bridge motion.*

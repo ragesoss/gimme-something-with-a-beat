@@ -182,16 +182,21 @@ def damped_bridge():
     return sequence(*parts)
 
 
-def fading_bridge():
-    """Repeat clip 5 of the damper experiment with two natural loss profiles."""
+def fading_bridge(gradual=False):
+    """Repeat clip 5 with two loss profiles and either an abrupt or a gradual press."""
     from bridge import B
     from fading import LENGTH, PROFILES, STRING, step
+    from paired import RISE, ramp
 
     parts = []
+    half = RISE//2 if gradual else 0
     for loss in PROFILES:
-        free, state = bridge_motion(bridge_starts()[B], step(loss, STRING, 0, 1), RATE)
-        tail, _ = bridge_motion(state, step(loss, STRING, 8, 1), LENGTH-RATE)
-        parts.append(bridge_clip(free + tail))
+        free, state = bridge_motion(bridge_starts()[B], step(loss, STRING, 0, 1), RATE-half)
+        press = []
+        if gradual:
+            press, state = ramp(loss, STRING, 8, play=state)
+        tail, _ = bridge_motion(state, step(loss, STRING, 8, 1), LENGTH-RATE-half)
+        parts.append(bridge_clip(free + press + tail))
     return sequence(*parts)
 
 
@@ -214,6 +219,7 @@ def clips():
     yield "02-room", sequence(*(mix(ROOM_SECONDS, line) for line in listening_lines()))
     yield "02-damper", damped_bridge()
     yield "02-fading", fading_bridge()
+    yield "02-press", fading_bridge(gradual=True)
     yield "03-residual", sequence(residual(2*RATE), residual(RATE//5)*10)
     parts = list(listen_parts())
     for part in parts:

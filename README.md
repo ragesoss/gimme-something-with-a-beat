@@ -41,6 +41,8 @@ The [notebook](NOTEBOOK.md) connects the six problems and sets out the larger in
 
 [Which string, and when?](studies/02d-fading.md) The strings are already losing energy and the drummer gives us a 200 ms window. Thirteen readings identify the damped string while leaving both ends of the window possible.
 
+[Which two moments before the press?](studies/02e-pair.md) Two early readings narrow the window even when the damper takes time to press down. Move both readings by 14 frames and the advantage disappears.
+
 [How faint a new note can four readings reveal?](studies/03a-fresh.md) A ringing A can imitate a fresh attack. Find the exact limit when the old frequencies are uncertain. Then let the drummer miss the beat by a millisecond and try the test on the moving bridge.
 
 [Which string owns the unison?](studies/03b-overlap.md) Two strings at exactly 440 Hz fade at different rates. Find which measurements force a winner, then give each voice an extra amplitude slope and see how one can hide the other.

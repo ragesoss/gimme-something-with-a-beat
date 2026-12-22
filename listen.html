@@ -27,12 +27,13 @@ img{display:block;width:100%;margin:1.2rem 0}
 input[type=range]{width:100%;accent-color:#00746e}
 output{font-variant-numeric:tabular-nums;font-weight:bold}
 select{font:inherit;color:var(--ink);background:white;border:1px solid #899995;padding:.35em;max-width:100%}
+#pressChart{display:block;width:100%;max-width:640px;margin:1.1rem auto .35rem}
 footer{font-size:.9rem;color:var(--muted)}
 @media(max-width:640px){.row{grid-template-columns:1fr}audio{max-width:460px}}
 </style>
 </head>
 <body>
-<header><div><b>Listen / 24 examples</b>
+<header><div><b>Listen / 25 examples</b>
 <h1>Gimme Something with a <em>Beat</em></h1>
 <p>Try the questions by ear. Each recording starts only when you press play. Opening another pauses the previous one.</p></div></header>
 <main>
@@ -98,6 +99,37 @@ footer{font-size:.9rem;color:var(--muted)}
 <div class="row"><label for="when">Your estimate (ms)</label><input type="range" id="when" min="900" max="1100" value="1000"></div>
 <output id="timingRisk" for="strength when"></output>
 <p id="timeEvidence"></p>
+</details>
+<h2>What can two moments before the press tell us?</h2>
+<p>The same two notes again. This time it takes 20 ms to apply the damper. Compare with the abrupt press above. At the bridge the recordings differ by at most one count.</p>
+<div class="row"><label for="t25">A gradual press · two notes</label><audio id="t25" controls preload="metadata" src="audio/02-press.wav"></audio></div>
+<details id="paired"><summary>Place two readings before the press</summary>
+<p>Keep the twelve later readings. The listener has to allow both kinds of press, both natural loss profiles and strengths from 4 to 12 per second. The drummer places the midpoint between 900 and 1100 ms.</p>
+<div class="row"><label for="probePair">Spacing at 440 Hz</label><select id="probePair">
+<option value="keep">99 cycles · keep the old reading</option>
+<option value="wide" selected>154 cycles · move it later</option>
+<option value="shift">154 cycles · both 14 frames earlier</option>
+<option value="four">About four cycles</option>
+<option value="quarter">About a quarter cycle</option>
+</select></div>
+<div class="row"><label for="probeClip">Which note?</label><select id="probeClip">
+<option>First · equal losses</option><option>Second · unequal losses</option>
+</select></div>
+<div class="row"><label for="probeEvent">Which instant?</label><select id="probeEvent">
+<option>Midpoint of the change</option><option>First contact</option>
+</select></div>
+<p id="pairCounts"></p>
+<svg id="pressChart" viewBox="0 0 390 95" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<path d="M32 47H368" stroke="#d4d8cd" stroke-width="13"/>
+<path id="pressSpan" stroke="#00746e" stroke-width="13"/>
+<path d="M208 28V67" stroke="#142d32" stroke-dasharray="3 2"/>
+<g fill="#994526" stroke="#faf6ed" stroke-width="2"><circle id="pressLeft" cy="47" r="7"/><circle id="pressRight" cy="47" r="7"/></g>
+<g fill="#142d32" text-anchor="middle" font-size="16"><text x="32" y="85">890</text><text x="208" y="85">1000 ms</text><text x="368" y="85">1100</text>
+<text id="pressA" y="21"/><text id="pressB" y="21"/></g>
+</svg>
+<p id="pairBounds"></p>
+<output id="pairRisk" for="probePair probeClip probeEvent"></output>
+<p>On a gradual press the first contact comes 10 ms before the midpoint. On an abrupt press they coincide. Try shifting both readings by a quarter cycle while keeping the gap fixed.</p>
 </details></section>
 <section><b>03 &nbsp; / &nbsp; Duration</b><h2>Ten short notes</h2><p>Listen to the error left by a tone a quarter hertz too high. In the second half the rival gets to reset its phase and level every 200 ms.</p>
 <div class="row"><label for="t12">One fit, then ten</label><audio id="t12" controls preload="metadata" src="audio/03-residual.wav"></audio></div>
@@ -222,6 +254,38 @@ function showRisk() {
 strength.addEventListener('change', showRisk);
 when.addEventListener('input', showRisk);
 showRisk();
+// The two feasible histories and the outer limits are checked by paired.py.
+const probePair = document.getElementById('probePair');
+const probeClip = document.getElementById('probeClip');
+const probeEvent = document.getElementById('probeEvent');
+function showPair() {
+  const clip = probeClip.selectedIndex;
+  const shift = probeEvent.selectedIndex*10;
+  const [frames, counts, limits] = {
+    keep:[[11086,5686],[[-4628,3872],[-4795,4020]],[[924,930,1085,1092],[924,927,1088,1092]]],
+    wide:[[11086,2686],[[-4628,5224],[-4795,5515]],[[944,946,1070,1074],[943,944,1074,1077]]],
+    shift:[[11100,2700],[[7,-32],[232,-615]]],
+    four:[[2904,2686],[[5228,5224],[5523,5515]]],
+    quarter:[[2700,2686],[[-32,5224],[-615,5515]]]
+  }[probePair.value];
+  const [lo,a,b,hi] = limits ? limits[clip] : [900,900,1100,1100];
+  const x = t => 32+1.6*(t-890);
+  const times = frames.map(f => (1000-f/24).toFixed(3));
+  document.getElementById('pairCounts').textContent =
+    'At '+times[0]+' and '+times[1]+' ms the bridge reads '+counts[clip].join(' and ')+' counts.';
+  document.getElementById('pressSpan').setAttribute('d','M'+x(lo-shift)+' 47H'+x(hi));
+  for (const [side,id,t] of [['Left','A',a-shift],['Right','B',b]]) {
+    document.getElementById('press'+side).setAttribute('cx',x(t));
+    const label = document.getElementById('press'+id);
+    label.setAttribute('x',x(t));
+    label.textContent = t;
+  }
+  document.getElementById('pairBounds').textContent = 'The dots mark two times that fit. All fits lie in the green span from '+(lo-shift)+' to '+hi+' ms.';
+  const low = (b-a+shift)/2, high = (hi-lo+shift)/2;
+  document.getElementById('pairRisk').value = 'Best worst-case error · '+(low===high ? low : low+' to '+high)+' ms. Estimating '+((hi+lo-shift)/2)+' ms guarantees at most '+high+' ms.';
+}
+for (const control of [probePair,probeClip,probeEvent]) control.addEventListener('change',showPair);
+showPair();
 // Integer settings on either side of the 550 ms tie radii in dominance.py.
 const allowance = document.getElementById('allowance');
 function showUnison() {

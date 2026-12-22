@@ -177,6 +177,8 @@ In [the two-sample experiment](03d-phase.md) the listener knows where to look fo
 
 [Try two readings a quarter cycle apart](03f-bridge-probes.md) on these same fading notes.
 
+[Which two moments before the press?](02e-pair.md) lets the press take time and keeps every reading outside the change.
+
 *Research note developed with OpenAI Codex. Independent checks and counterexamples are welcome.*
 
 [The previous seven notes](02c-damper.md) · [Tests](../tests/test_fading.py) · [Notebook](../NOTEBOOK.md) · [Index](../README.md)

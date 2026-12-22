@@ -35,17 +35,22 @@ def readings(loss, before=0):
     return samples("02-fading.wav", (start+k for k in offsets))
 
 
-@lru_cache(maxsize=256)
-def step(loss, label, gamma, frames):
-    """One propagation. Only natural losses run backwards."""
-    if (loss not in PROFILES or not -8100 <= frames <= 5700
-            or (gamma and (frames < 0 or label.endswith("free")))):
+def dynamics(loss, label, gamma):
+    if loss not in PROFILES or (gamma and label.endswith("free")):
         raise ValueError("outside the propagation bounds")
     model, site = SITES[label]
     m = generator(model, site, Q(gamma))
     for j, rate in enumerate(loss, 4):
         m[j][j] -= rate
-    return exponential(m, frames, 13)
+    return m
+
+
+@lru_cache(maxsize=1024)
+def step(loss, label, gamma, frames):
+    """One propagation. Only natural losses run backwards."""
+    if not -8100 <= frames <= 5700 or (gamma and frames < 0):
+        raise ValueError("outside the propagation bounds")
+    return exponential(dynamics(loss, label, gamma), frames, 13)
 
 
 def compact(row):
@@ -85,18 +90,18 @@ def late_box(left, right, curve):
     return Observation(left, right, upper(diff2)/(2*SCALE) + 4*curve + ROUNDING)
 
 
-def exclude_late(loss, label, *, source=None):
-    """Reject a rival on the twelve later samples even with the 13-sample budget."""
+def exclude_late(loss, label, *, source=None, budget2=BUDGET2):
+    """Reject a rival on the twelve later samples with the full error budget."""
     y = readings(loss if source is None else source)
     if label.endswith("free"):
-        if fit(loss, label, 0, source=source)[0]**2 <= BUDGET2:
+        if fit(loss, label, 0, source=source)[0]**2 <= budget2:
             raise ValueError("free motion unresolved")
         return 1
 
     def visit(a, b, depth):
         box = late_box(late_rows(loss, label, a), late_rows(loss, label, b),
                        (b-a)**2/(8*a*a))
-        if box.bounds(y)[0]**2 > BUDGET2:
+        if box.bounds(y)[0]**2 > budget2:
             return 1
         if not depth:
             raise ValueError(f"unresolved {label} at {a} to {b}")
