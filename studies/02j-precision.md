@@ -101,7 +101,7 @@ For example, take the six strength readings on L in slot 1. The true step is at 
 
 The rival steps at 1066.474 ms with a change of +0.00023982 in the half-spread parameter and velocities (10019.920, 10010.959, 10051.869). Both fits miss the shared replies by less than 3.898 counts RMS.
 
-The factor of roughly two has a simple explanation. A report halfway between two performances need only travel half the distance from each. The [three-strings experiment with 26 fixed readings](03j-fixed.md) also uses halfway replies. Here the answers witnessing failure are integers and we check both distances under one RMS limit per performance.
+The factor of roughly two has a simple explanation. A report halfway between two performances need only travel half the distance from each. The [two-string experiment with 26 fixed readings](03j-fixed.md) also uses halfway replies. Here the answers witnessing failure are integers and we check both distances under one RMS limit per performance.
 
 <details>
 <summary>Why the bounds cover continuous fits and all 16,383 nonempty subsets</summary>

@@ -134,7 +134,7 @@ Numerical searches suggested frames, weights, first errors and rival strikes. Ve
 
 ## Where is the last useful moment?
 
-The [three-strings experiment](03n-eight.md) uses two replies to choose six readings for a different question about press duration. For the bridge the ability to revisit the note changes how much error two readings can bear. What happens if we have to finish **before the playback fade**? The best pair above is already out of reach, and [every fixed pair left](02l-look-back.md) can fail at one count. Could a forward decision help under that deadline?
+In the [two-string unison](03n-eight.md), the listener uses two replies to choose six readings to estimate press duration. For the bridge the ability to revisit the note changes how much error two readings can bear. What happens if we have to finish **before the playback fade**? The best pair above is already out of reach, and [every fixed pair left](02l-look-back.md) can fail at one count. Could a forward decision help under that deadline?
 
 *Research note developed with OpenAI Codex, including the search, proof, tests and listening controls. All motions and replies are synthetic.*
 

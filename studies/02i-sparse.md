@@ -81,7 +81,7 @@ What if we had placed the first two readings differently? Keep note 2 and return
 
 There is a short way to check all **3,600,000,000** ordered pairs. For each rival mark the frames where its raw prediction differs from the original by less than 4.49 counts. For each possible first frame, keep just the rivals marked there. Take the union of their marks. The program checks that the union contains every possible second frame. Each set of marks takes 60,000 bits. Rounding the original costs at most half a count, leaving room for arithmetic error.
 
-The [other three-strings experiment](03i-adaptive.md) gained a great deal by letting the first answers guide the last question. Here the first reply is fixed by the original motion. Whichever second frame that reply leads to, a single rival explains both answers. A listener cannot escape the bound by choosing adaptively.
+The [two-string duration experiment](03i-adaptive.md) gained a great deal by letting the first answers guide the last question. Here the first reply is fixed by the original motion. Whichever second frame that reply leads to, a single rival explains both answers. A listener cannot escape the bound by choosing adaptively.
 
 ## What it costs to check the album
 

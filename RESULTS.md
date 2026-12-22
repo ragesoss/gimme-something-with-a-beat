@@ -26,6 +26,17 @@ First touch, midpoint of a rise in loss rate, full damping and the last audible 
 
 On the [coupled bridge](studies/02k-late-pair.md), a pair of late readings can determine a **strength range** and a **timing window** for forty synthetic performances. Move just one sample and a different strength can explain both readings. Even here the result depends on the family of strikes, the given coarse report and how precisely we read.
 
+## What is it worth to go back?
+
+Suppose we know the same fourteen noisy measurements for each of those forty performances. We can ask for two more signed bridge velocities. How much error can we allow across the two replies and still pin down the damping strength range and the side of the beat?
+
+* **As the note plays.** Read frames 32159 and 59977. This works through **1.019 counts RMS**. At 1.020, even a listener who waits for the first reply before choosing a later frame can fail. [Move the second reading by one frame](listen.html#forward) and watch a stronger press fit at 1.019.
+* **With the note stored.** Start at frame 59787. If the reply is below 1900, go back to 48359. Otherwise go back to 31533. [Try the two paths](listen.html#rewind). This rule works through **1.17 counts RMS**, a gain of at least 0.15.
+
+Why can’t a forward decision rescue a failed pair? For each possible starting frame, [No going back](studies/02m-forward.md#why-a-decision-cannot-rescue-the-pair) shows how to defeat every later choice with **the same first reply** whenever the best fixed pair can fail. The rival strike may change with the choice. [Read the tail first](studies/02l-look-back.md) makes two earlier frames available for the decision.
+
+The exact forward limit is still open between 1.019 and 1.020. The winning pair uses the raw motion inside the final playback fade. The stored rule finishes its measurements before the fade. Use the model velocities for this comparison. The WAV file attenuates the final samples.
+
 ## What the eight-reading result buys
 
 We already have 49 signed observations at 24 kHz, with 25 counts RMS error allowed. Tuning, clock, free decays, the damped string and final extra loss are given. The eight starting sine and cosine coefficients, effective midpoint and rise duration are unknown. Each extra reading costs one waveform sample with a separate seven-count error bound.

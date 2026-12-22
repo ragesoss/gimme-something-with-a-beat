@@ -121,7 +121,7 @@ We searched numerically for frames and linear tests on sampled performances, the
 
 ## Can we make the choice earlier?
 
-The [three-strings listener](03n-eight.md) measures the duration of a press by reading two frames and then choosing six. Its noise limit applies to each reading separately. Here two readings share a budget and the first comes almost at the end of the sound. Can we still beat every fixed plan if the second reading must come **later** than the first?
+In the [two-string unison](03n-eight.md), the listener estimates the duration of a press by reading two frames and then choosing six. Each reading has its own noise limit. Here two readings share a budget and the first comes almost at the end of the sound. Can we still beat every fixed plan if the second reading must come **later** than the first?
 
 [No going back](02m-forward.md) settles this question for the forty performances. A fixed pair works whenever any forward decision can. It tolerates 1.019 counts RMS and can fail at 1.020.
 
