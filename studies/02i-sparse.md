@@ -155,6 +155,8 @@ The candidate list came from searching for strikes that fit the ordinary answers
 
 A pair can certify timing while leaving a rival just above the required strength limit. Would a little more precision on two readings buy back the third? Or could we widen the two strength bands a little and still give the listener useful bounds on variation across the album?
 
+[When three readings beat fourteen](02j-precision.md) checks every subset of the original fourteen positions. Even two exact readings there can leave strength in doubt. Three, five and six readings tolerate the most error for three different questions.
+
 *Research note developed with OpenAI Codex. The bridge motions and recording errors are synthetic. The listening example is reused from Study 2g.*
 
 [The twenty-note album](02h-variation.md) · [Choosing a later reading](03i-adaptive.md) · [Notebook](../NOTEBOOK.md) · [Index](../README.md)

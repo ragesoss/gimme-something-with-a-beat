@@ -48,22 +48,26 @@ CUT = {CEILING: 7, LATE: Q("77.2"), EARLY: 27, LIGHT: 1014, LONG: 2, SHORT: 3,
 STRONG_ROWS = (LONG, SHORT, LOW, MIDDLE, HIGH)
 
 
-def split(row):
+def split(row, indices=INDICES):
     """Recover the weights on the two separate reports."""
     combined, clean = row
     ordinary = list(combined)
-    for i, b in zip(INDICES, clean):
+    for i, b in zip(indices, clean):
         ordinary[i] -= b
     return ordinary, clean
 
 
 def excludes(row, counts, clean):
+    return below(row, CUT[row], counts, INDICES, clean, 5)
+
+
+def below(row, cut, counts, indices, clean, rms):
     """Compare the score gap with the sum of two error radii by squaring twice."""
-    w, b = split(row)
-    gap = CUT[row]*c.UNIT-dot(w, counts)-dot(b, clean)
+    w, b = split(row, indices)
+    gap = cut*c.UNIT-dot(w, counts)-dot(b, clean)
     x = len(counts)*25**2*dot(w, w)
-    # With three readings even a score using two pays for the entire budget.
-    y = len(clean)*5**2*dot(b, b)
+    # Even a score using fewer readings pays for the entire budget.
+    y = len(clean)*rms**2*dot(b, b)
     excess = gap*gap-x-y
     return gap > 0 and excess > 0 and excess*excess > 4*x*y
 

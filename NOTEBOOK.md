@@ -104,6 +104,8 @@ In [the damped bridge](studies/02c-damper.md) an entire tail can belong to two i
 
 [Two readings for the beat, three for the damper](studies/02i-sparse.md) cuts the cost of inspecting an album. Any pair of frames can still leave the damping range in doubt, even when we can choose the second after reading the first. Is it worth buying a little more precision on those two readings to save the third?
 
+[When three readings beat fourteen](studies/02j-precision.md) finds that even two exact readings can leave the strength in doubt at the original fourteen positions. Among fixed subsets, six readings tolerate the most error for strength. What changes if the listener can put the probes anywhere in the note?
+
 ## A page to add
 
 Give the listener a question. Write down two possible instruments or performances. Say what the listener observes and what is withheld. Prove where the answers coincide or separate. Change one assumption. Include the example that defeated your first idea.
