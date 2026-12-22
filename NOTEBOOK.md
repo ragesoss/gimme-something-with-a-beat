@@ -84,6 +84,8 @@ In the [four-reading test](studies/03a-fresh.md), knowing an interval of possibl
 
 [Choosing the tenth reading](studies/03i-adaptive.md) after the first nine matches the precision of the entire note with exact answers. Even at one sixteenth of a count it beats every fixed set of 26. At seven counts, can any fixed schedule match the 8 ms guarantee of the adaptive rule?
 
+[A new set of 26 fixed readings](studies/03j-fixed.md) does match it. Removing any one lets two durations more than 16 ms apart give the same replies. A family of 41 pairs rules out every set of 24. Can a different set of 25 work?
+
 ## Can the end of a note identify its source?
 
 In [the damped bridge](studies/02c-damper.md) an entire tail can belong to two instruments. They disagree about the motion leading into it. One well-placed earlier reading separates them in clip 5. There are also preparations for which both past and future agree. If a listener can save only a few moments before contact, how should they choose them when they have only a rough beat and the sound is already fading?

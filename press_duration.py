@@ -100,7 +100,7 @@ def score(weights, values):
     return sum(w*values[i] for i, w in weights)
 
 
-def verify(lo, hi, rules, *, require_all=False, frames=FRAMES):
+def verify(lo, hi, rules, *, require_all=False, frames=FRAMES, width_factor=12):
     """On every old-data fit in the band, prove some or all scores > cuts."""
     if not 0 <= lo <= hi <= FULL or not rules:
         raise ValueError("choose a duration band and scores")
@@ -122,7 +122,8 @@ def verify(lo, hi, rules, *, require_all=False, frames=FRAMES):
         if not depth:
             raise ValueError(f"unresolved midpoint {a} to {b}, duration {l} to {h}")
         # The exponent is more sensitive to timing than to width.
-        if h-l > 12*(b-a):
+        # A larger factor favours splitting time near a short, hidden rise.
+        if h-l > width_factor*(b-a):
             m = (l+h)/2
             return (visit(a, b, l, m, remaining, depth-1)
                     +visit(a, b, m, h, remaining, depth-1))

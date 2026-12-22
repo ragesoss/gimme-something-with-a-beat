@@ -16,7 +16,7 @@ How much can this help when the middle of the press could be anywhere in the dru
 | Up to 7 counts | 26, choosing 13 of them after two initial readings | At most 8 ms |
 | Up to 7 counts | The previous 26 fixed readings | Between 8.48 and 8.50 ms for the best rule |
 
-So **ten slightly noisy readings can beat any fixed set of 26 perfect ones**. At seven counts we can beat the previous schedule. Whether we can beat *every* fixed schedule at that allowance is open here.
+So **ten slightly noisy readings can beat any fixed set of 26 perfect ones**. At seven counts we can beat the previous schedule. In [the next study](03j-fixed.md) a new fixed schedule matches the 8 ms guarantee.
 
 ## What changes when we can go back?
 
@@ -192,4 +192,4 @@ The exact statements use real arithmetic. The bounds on these particular data an
 
 *Research note developed with OpenAI Codex, including the selection rules, proof arguments and synthetic checks. No recorded instrument was tested.*
 
-[How long did the damper take?](03h-duration.md) · [Notebook](../NOTEBOOK.md) · [Index](../README.md)
+[How long did the damper take?](03h-duration.md) · [Which of the 26 readings could you spare?](03j-fixed.md) · [Notebook](../NOTEBOOK.md) · [Index](../README.md)
