@@ -157,6 +157,8 @@ On the [two coupled notes](02e-pair.md#a-way-to-hear-the-problem), switching bet
 
 The [experiment that chooses before the strike](02f-before.md) also varies the hammer and tuning. Here we chose our reference after hearing 49 counts. Could a second sensor near the string supply just enough information about the shape to make the bridge timing useful for first touch?
 
+Or keep the two independent strings and [allow any duration from 0 to 20 ms](03h-duration.md). Can we recognise a press that takes 10 ms?
+
 *Research note developed with OpenAI Codex. The two notes and their difference are synthetic. No recorded instrument was tested.*
 
 [Choosing a pair](03f-bridge-probes.md) · [Tuning uncertainty](03e-detuning.md) · [Notebook](../NOTEBOOK.md) · [Index](../README.md)

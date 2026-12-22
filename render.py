@@ -154,6 +154,24 @@ def presses():
     return sequence(step, rise, difference)
 
 
+def durations():
+    """Steps and rises with the same midpoint, then two short residuals."""
+    from dominance import dot
+    from phase import PHASES, coefficients
+    from press_duration import CLIPS, LENGTH, damped, gain
+
+    c = coefficients(PHASES)
+    raw = [[] for _ in CLIPS]
+    for i in range(LENGTH):
+        fade = 0.5-0.5*math.cos(math.pi*min(1, i/192, (LENGTH-1-i)/192))
+        for wave, width in zip(raw, CLIPS):
+            wave.append(dot(damped(i, gain(i, 975, width)), c)*fade)
+    parts = [list(map(round, wave)) for wave in raw]
+    for a, b in zip(raw, raw[1:]):
+        parts.append([round(400*(a[i]-b[i])) for i in range(21000, 25800)])
+    return sequence(*parts)
+
+
 def bridge_motion(state, matrix, count):
     from operator import mul
     from damped import FIXED
@@ -278,6 +296,7 @@ def clips():
     yield "03-overlap", overlap()
     yield "03-contact", contact()
     yield "03-press", presses()
+    yield "03-duration", durations()
     a, b, c = (440*2**(i/1200) for i in (1, 0, -1))
     yield "04-path", sequence(notes(4, a, b), notes(4, b, c), notes(4, a, c))
     yield "05-target", sequence(notes(1, 879), notes(1, 881))
@@ -685,11 +704,43 @@ def press_figure():
     yield '</g></svg>'
 
 
+def duration_figure():
+    """Two error allowances on the same 26 readings, in milliseconds."""
+    from press_duration import CLIPS, ranges
+
+    def x(ms):
+        return 190+28*ms
+
+    yield '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="554" viewBox="0 0 1000 554">'
+    yield '<title>Possible damper durations at two levels of reading error</title>'
+    yield '<rect width="1000" height="554" rx="12" fill="#faf6ed"/>'
+    yield '<g font-family="DejaVu Sans,sans-serif" fill="#142d32" font-size="20">'
+    yield '<text x="40" y="47" font-size="28" font-weight="bold">How long could the press have taken?</text>'
+    yield '<text x="40" y="84">Every duration in a bar fits. The dot marks the duration played.</text>'
+    for y, noise, label in ((136, 7, "±7 counts"), (353, 1, "±1 count")):
+        yield f'<text x="40" y="{y}" font-weight="bold">{label}</text>'
+        yield f'<text x="785" y="{y}" font-size="17">Duration in ms</text>'
+        for ms in range(0, 21, 5):
+            yield f'<text x="{x(ms)}" y="{y}" text-anchor="middle" font-size="17">{ms}</text>'
+            yield f'<path d="M{x(ms)} {y+12}v137" stroke="#c2bead"/>'
+        for j, clip in enumerate(CLIPS):
+            mid = y+35+45*j
+            (a, b), _ = ranges(clip, noise)
+            yield f'<text x="40" y="{mid+7}">Note {j+1}</text>'
+            yield f'<path d="M190 {mid}H750" stroke="#e9e0cc" stroke-width="16"/>'
+            yield f'<path d="M{x(a)} {mid}H{x(b)}" stroke="#00756e" stroke-width="16"/>'
+            yield f'<circle cx="{x(clip)}" cy="{mid}" r="8" fill="#a64421" stroke="#faf6ed" stroke-width="2"/>'
+            yield f'<text x="785" y="{mid+7}" font-weight="bold">{a:g} to {b:g}</text>'
+    yield '<text x="40" y="529" font-size="18">Extending either end by 0.1 ms covers every possibility within the 0–20 ms search.</text>'
+    yield '</g></svg>'
+
+
 def main():
     for name, signal in clips():
         with wave.open(str(ROOT/"audio"/(name + ".wav")), "wb") as f:
             f.setparams((1, 2, RATE, 0, "NONE", "PCM"))
             f.writeframes(struct.pack(f"<{len(signal)}h", *signal))
+    (ROOT/"figures"/"duration.svg").write_text("\n".join(duration_figure()) + "\n", encoding="utf-8")
     (ROOT/"figures"/"joint-press.svg").write_text("\n".join(press_figure()) + "\n", encoding="utf-8")
     (ROOT/"figures"/"bridge.svg").write_text("\n".join(bridge_figure()) + "\n", encoding="utf-8")
     (ROOT/"figures"/"detuning.svg").write_text("\n".join(detuning_figure()) + "\n", encoding="utf-8")

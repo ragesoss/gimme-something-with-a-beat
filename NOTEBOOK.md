@@ -80,6 +80,8 @@ In the [four-reading test](studies/03a-fresh.md), knowing an interval of possibl
 
 [When and how did the damper come down?](studies/03g-joint-press.md) finds both the time and shape using differences four, five and nine cycles apart. With larger errors the midpoint can remain well determined while first touch is ambiguous. How much does the answer change if the press can take any duration between 0 and 20 ms?
 
+[How long did the damper take?](studies/03h-duration.md) puts the best worst error between 8.48 and 8.50 ms at seven counts per extra reading. Even with perfect readings a short rise can hide between samples. Could we use some readings to locate the midpoint and save the rest for a closer look?
+
 ## Can the end of a note identify its source?
 
 In [the damped bridge](studies/02c-damper.md) an entire tail can belong to two instruments. They disagree about the motion leading into it. One well-placed earlier reading separates them in clip 5. There are also preparations for which both past and future agree. If a listener can save only a few moments before contact, how should they choose them when they have only a rough beat and the sound is already fading?

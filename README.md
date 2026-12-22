@@ -61,6 +61,8 @@ The [notebook](NOTEBOOK.md) connects the six problems and sets out the larger in
 
 [When and how did the damper come down?](studies/03g-joint-press.md) Two presses give the same 49 readings. Three more reveal the difference on these notes. Choose 26 to cover every fitting performance, then see how a small increase in error can hide the difference throughout a note.
 
+[How long did the damper take?](studies/03h-duration.md) Let the press last anywhere from 0 to 20 ms. Hear the change in a 10 ms press, then find two durations 16.96 ms apart that can give the same answers.
+
 [Forty samples and a disputed note](studies/05a-transfer.md) Use 36 readings on other music to locate the four resonances. Find how far the tuning can move before a fresh tone becomes optional in the remaining four readings. Then give a second listener [every possible frequency for each resonance](studies/05b-joint.md) and see what disappears when the lists travel separately.
 
 ## Listen and reproduce

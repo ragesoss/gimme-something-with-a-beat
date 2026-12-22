@@ -39,7 +39,7 @@ footer{font-size:.9rem;color:var(--muted)}
 </style>
 </head>
 <body>
-<header><div><b>Listen / 28 examples</b>
+<header><div><b>Listen / 29 examples</b>
 <h1>Gimme Something with a <em>Beat</em></h1>
 <p>Try the questions by ear. Each recording starts only when you press play. Opening another pauses the previous one.</p></div></header>
 <main>
@@ -277,6 +277,26 @@ footer{font-size:.9rem;color:var(--muted)}
 <p id="pressEvidence"></p>
 <p>On the second note each pair of the three readings admits a sudden press. Compare the times that survive each subtraction.</p>
 <a href="figures/joint-press.svg"><img src="figures/joint-press.svg" alt="The three midpoint ranges have no common time for a sudden press. A rise leaves 973.26 to 976.62 milliseconds."></a>
+</details>
+<h2>How long did the damper take?</h2>
+<p>Listen for a difference between the three notes. All three changes are centred on 975 ms. The two short sounds at the end isolate what changed from one note to the next, amplified 400 times.</p>
+<div class="row"><label for="t29">Three presses and two differences</label><audio id="t29" controls preload="metadata" src="audio/03-duration.wav"></audio></div>
+<details id="duration"><summary>Try a different duration</summary>
+<p>Can a faster or slower press give the same readings? The rival performance can move the midpoint anywhere from 800 to 1050 ms and change the starting levels and phases. All three notes share the original 49 counts.</p>
+<div class="row"><label for="durationClip">Readings from</label><select id="durationClip">
+<option value="0">First note · sudden</option>
+<option value="10" selected>Second note · 10 ms</option>
+<option value="20">Third note · 20 ms</option>
+</select></div>
+<div class="row"><label for="durationNoise">Error on each of 26 extra readings</label><select id="durationNoise">
+<option value="7">±7 counts</option>
+<option value="1">±1 count</option>
+</select></div>
+<label for="durationTrial">Rival duration in ms</label>
+<input id="durationTrial" type="range" min="0" max="20" step="0.05" value="5">
+<output id="durationAnswer" for="durationClip durationNoise durationTrial"></output>
+<p id="durationEvidence"></p>
+<a href="figures/duration.svg"><img src="figures/duration.svg" alt="The middle note admits rises from 4.1 to 15.9 ms at seven counts. At one count the confirmed range shrinks to 9.2 to 10.7 ms."></a>
 </details></section>
 <section><b>04 &nbsp; / &nbsp; Drift</b><h2>Join the two intervals</h2><p>Listen for the first dip in each pair. The third pair brings together the two outer pitches.</p>
 <div class="row"><label for="t13">One cent, one cent, two cents</label><audio id="t13" controls preload="metadata" src="audio/04-path.wav"></audio></div></section>
@@ -453,7 +473,7 @@ law.addEventListener('change', showContact);
 guess.addEventListener('input', showContact);
 showContact();
 function revealStudy() {
-  if (['#fading', '#phase', '#detuning', '#joint', '#calibration'].includes(location.hash)) {
+  if (['#fading', '#phase', '#detuning', '#joint', '#calibration', '#duration'].includes(location.hash)) {
     document.getElementById(location.hash.slice(1)).open = true;
   }
 }
@@ -585,6 +605,31 @@ reference.addEventListener('change', showAlbum);
 quality.addEventListener('change', showAlbum);
 driftLimit.addEventListener('input', showAlbum);
 showAlbum();
+// Confirmed intervals from press_duration.ranges. Each interior endpoint
+// has a 0.1 ms gap to the first duration we can rule out on that side.
+const durationFits = {
+  7: {0:[0,6.5], 10:[4.1,15.9], 20:[13.5,20]},
+  1: {0:[0,1.5], 10:[9.2,10.7], 20:[19.1,20]}
+};
+const durationClip = document.getElementById('durationClip');
+const durationNoise = document.getElementById('durationNoise');
+const durationTrial = document.getElementById('durationTrial');
+function showDuration() {
+  const [lo,hi] = durationFits[durationNoise.value][durationClip.value];
+  const ms = Number(durationTrial.value);
+  const gap = Math.round(100 * Math.max(lo-ms, ms-hi));
+  const answer = gap <= 0 ? 'Fits' : gap >= 10 ? 'Ruled out' : 'Unresolved';
+  document.getElementById('durationAnswer').value = ms.toFixed(2)+' ms · '+answer;
+  document.getElementById('durationEvidence').textContent =
+    'Every duration from '+lo+' to '+hi+' ms fits. '+
+    (lo > 0 ? 'At or below '+(lo-0.1).toFixed(1)+' ms a fit is impossible. ' : '')+
+    (hi < 20 ? 'At or above '+(hi+0.1).toFixed(1)+' ms a fit is impossible. ' : '')+
+    ((lo > 0 && hi < 20) ? 'The two narrow gaps remain open.' : 'The narrow gap remains open.');
+}
+durationClip.addEventListener('change', showDuration);
+durationNoise.addEventListener('change', showDuration);
+durationTrial.addEventListener('input', showDuration);
+showDuration();
 document.addEventListener('play', event => {
   for (const player of document.querySelectorAll('audio')) {
     if (player !== event.target) player.pause();

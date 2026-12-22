@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="554" viewBox="0 0 1000 554">
+<title>Possible damper durations at two levels of reading error</title>
+<rect width="1000" height="554" rx="12" fill="#faf6ed"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#142d32" font-size="20">
+<text x="40" y="47" font-size="28" font-weight="bold">How long could the press have taken?</text>
+<text x="40" y="84">Every duration in a bar fits. The dot marks the duration played.</text>
+<text x="40" y="136" font-weight="bold">±7 counts</text>
+<text x="785" y="136" font-size="17">Duration in ms</text>
+<text x="190" y="136" text-anchor="middle" font-size="17">0</text>
+<path d="M190 148v137" stroke="#c2bead"/>
+<text x="330" y="136" text-anchor="middle" font-size="17">5</text>
+<path d="M330 148v137" stroke="#c2bead"/>
+<text x="470" y="136" text-anchor="middle" font-size="17">10</text>
+<path d="M470 148v137" stroke="#c2bead"/>
+<text x="610" y="136" text-anchor="middle" font-size="17">15</text>
+<path d="M610 148v137" stroke="#c2bead"/>
+<text x="750" y="136" text-anchor="middle" font-size="17">20</text>
+<path d="M750 148v137" stroke="#c2bead"/>
+<text x="40" y="178">Note 1</text>
+<path d="M190 171H750" stroke="#e9e0cc" stroke-width="16"/>
+<path d="M190 171H372.0" stroke="#00756e" stroke-width="16"/>
+<circle cx="190" cy="171" r="8" fill="#a64421" stroke="#faf6ed" stroke-width="2"/>
+<text x="785" y="178" font-weight="bold">0 to 6.5</text>
+<text x="40" y="223">Note 2</text>
+<path d="M190 216H750" stroke="#e9e0cc" stroke-width="16"/>
+<path d="M304.79999999999995 216H635.2" stroke="#00756e" stroke-width="16"/>
+<circle cx="470" cy="216" r="8" fill="#a64421" stroke="#faf6ed" stroke-width="2"/>
+<text x="785" y="223" font-weight="bold">4.1 to 15.9</text>
+<text x="40" y="268">Note 3</text>
+<path d="M190 261H750" stroke="#e9e0cc" stroke-width="16"/>
+<path d="M568.0 261H750" stroke="#00756e" stroke-width="16"/>
+<circle cx="750" cy="261" r="8" fill="#a64421" stroke="#faf6ed" stroke-width="2"/>
+<text x="785" y="268" font-weight="bold">13.5 to 20</text>
+<text x="40" y="353" font-weight="bold">±1 count</text>
+<text x="785" y="353" font-size="17">Duration in ms</text>
+<text x="190" y="353" text-anchor="middle" font-size="17">0</text>
+<path d="M190 365v137" stroke="#c2bead"/>
+<text x="330" y="353" text-anchor="middle" font-size="17">5</text>
+<path d="M330 365v137" stroke="#c2bead"/>
+<text x="470" y="353" text-anchor="middle" font-size="17">10</text>
+<path d="M470 365v137" stroke="#c2bead"/>
+<text x="610" y="353" text-anchor="middle" font-size="17">15</text>
+<path d="M610 365v137" stroke="#c2bead"/>
+<text x="750" y="353" text-anchor="middle" font-size="17">20</text>
+<path d="M750 365v137" stroke="#c2bead"/>
+<text x="40" y="395">Note 1</text>
+<path d="M190 388H750" stroke="#e9e0cc" stroke-width="16"/>
+<path d="M190 388H232.0" stroke="#00756e" stroke-width="16"/>
+<circle cx="190" cy="388" r="8" fill="#a64421" stroke="#faf6ed" stroke-width="2"/>
+<text x="785" y="395" font-weight="bold">0 to 1.5</text>
+<text x="40" y="440">Note 2</text>
+<path d="M190 433H750" stroke="#e9e0cc" stroke-width="16"/>
+<path d="M447.59999999999997 433H489.59999999999997" stroke="#00756e" stroke-width="16"/>
+<circle cx="470" cy="433" r="8" fill="#a64421" stroke="#faf6ed" stroke-width="2"/>
+<text x="785" y="440" font-weight="bold">9.2 to 10.7</text>
+<text x="40" y="485">Note 3</text>
+<path d="M190 478H750" stroke="#e9e0cc" stroke-width="16"/>
+<path d="M724.8000000000001 478H750" stroke="#00756e" stroke-width="16"/>
+<circle cx="750" cy="478" r="8" fill="#a64421" stroke="#faf6ed" stroke-width="2"/>
+<text x="785" y="485" font-weight="bold">19.1 to 20</text>
+<text x="40" y="529" font-size="18">Extending either end by 0.1 ms covers every possibility within the 0–20 ms search.</text>
+</g></svg>
