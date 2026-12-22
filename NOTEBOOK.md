@@ -118,6 +118,8 @@ In [the damped bridge](studies/02c-damper.md) an entire tail can belong to two i
 
 [Read the tail first](studies/02l-look-back.md) gets past one count by letting the first reply choose the other frame. Every fixed pair before the final fade can fail at one count. The rule needs a stored performance. Could a listener choosing the next frame as the note sounds keep the advantage?
 
+[No going back](studies/02m-forward.md) finds one fixed pair that works whenever any forward rule can. The second reading comes less than a millisecond from the end. Could a forward decision help if both readings had to come before the final fade?
+
 ## A page to add
 
 Give the listener a question. Write down two possible instruments or performances. Say what the listener observes and what is withheld. Prove where the answers coincide or separate. Change one assumption. Include the example that defeated your first idea.

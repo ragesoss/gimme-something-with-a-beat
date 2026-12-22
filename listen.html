@@ -102,23 +102,28 @@ select{font:inherit;color:var(--ink);background:white;border:1px solid #899995;p
 #lateResult{color:var(--rust)}
 #lateResult.certain{color:#006a65}
 #lateFit{margin-top:.35rem}
-#rewind{max-width:40rem;font-variant-numeric:tabular-nums}
-#rewind select{width:100%}
+:is(#rewind,#forward){max-width:40rem;font-variant-numeric:tabular-nums}
+:is(#rewind,#forward) select{width:100%}
 #rewind h3{margin:1.6rem 0 .4rem}
 #rewind svg{width:100%;display:block;max-width:32rem;margin:.6rem auto}
 #rewind svg text{font-size:16px;fill:var(--ink)}
 #rewind svg .chosen{fill:#006a65;font-weight:bold}
-#rewind output{display:block;color:#006a65}
+:is(#rewind,#forward) output{display:block;color:#006a65}
 #rewind .positions{display:flex;gap:.65rem;margin:1rem 0}
 #rewind .positions label{flex:1;min-width:0}
-#rewind input[type=number]{font:inherit;display:block;width:100%;padding:.35rem;color:var(--ink)}
-#rewind button{font:inherit;padding:.45rem;background:var(--ink);color:white;border:0;cursor:pointer}
-#rewind table{width:100%;text-align:right;border-collapse:collapse;margin:.7rem 0}
-#rewind th:first-child{text-align:left}
-#rewind td,#rewind th{border-bottom:1px solid #c6c2b7;padding:.35rem .15rem}
-#rewind tr:last-child{color:var(--rust);font-weight:bold}
-#rewind #fixedMatch{color:var(--rust)}
-@media(max-width:430px){#rewind table{font-size:.86rem}}
+:is(#rewind,#forward) input[type=number]{font:inherit;display:block;width:100%;padding:.35rem;color:var(--ink)}
+:is(#rewind,#forward) button{font:inherit;padding:.45rem;background:var(--ink);color:white;border:0;cursor:pointer}
+:is(#rewind,#forward) table{width:100%;text-align:right;border-collapse:collapse;margin:.7rem 0}
+:is(#rewind,#forward) th:first-child{text-align:left}
+:is(#rewind,#forward) td,:is(#rewind,#forward) th{border-bottom:1px solid #c6c2b7;padding:.35rem .15rem}
+:is(#rewind,#forward) tr:last-child{color:var(--rust);font-weight:bold}
+#forwardControls{display:flex;gap:.35rem;align-items:stretch;margin:.45rem 0 1rem}
+#forwardControls button{flex:none;min-width:2.8rem}
+#forwardControls button:disabled{opacity:.5;cursor:default}
+#forwardControls input{flex:1;min-width:0;text-align:center}
+#forwardResult{margin-top:.5rem}
+#forward #forwardResult.both,#rewind #fixedMatch{color:var(--rust)}
+@media(max-width:430px){:is(#rewind,#forward) table{font-size:.86rem}}
 footer{font-size:.9rem;color:var(--muted)}
 @media(max-width:640px){.row{grid-template-columns:1fr}audio{max-width:460px}}
 </style>
@@ -389,6 +394,26 @@ footer{font-size:.9rem;color:var(--muted)}
 </table>
 <p id="lockDetails"></p>
 <a href="studies/02l-look-back.md">How to check all 3.6 billion fixed pairs</a>
+</details>
+<details id="forward"><summary>What if you can only go forward?</summary>
+<p>Take the late press in slot 17. The bridge gives you <strong>−3714.655871</strong> at frame 32159. That answer stays put. Pick any later frame. Can you rule out a stronger press?</p>
+<label for="forwardFrame">Second frame · <span id="forwardTime"></span></label>
+<div id="forwardControls">
+<button type="button" id="forwardBack" aria-label="One frame earlier">−</button>
+<input type="number" id="forwardFrame" min="32160" max="59999" value="59977">
+<button type="button" id="forwardNext" aria-label="One frame later">+</button>
+<button type="button" id="forwardReset" aria-label="Return to frame 59977">59977</button>
+</div>
+<div class="row"><label for="forwardBudget">Error over both replies</label>
+<select id="forwardBudget"><option value="1.019">1.019 counts RMS</option><option value="1.020">1.020 counts RMS</option></select></div>
+<output id="forwardResult" for="forwardFrame forwardBudget"></output>
+<table id="forwardTable" aria-label="Raw bridge velocities and a proposed pair of replies">
+<thead><tr><th>Counts</th><th>First</th><th>Second</th></tr></thead>
+<tbody id="forwardValues"></tbody>
+</table>
+<p id="forwardCost"></p>
+<p>Try one frame either side of 59977. Then raise the allowance by a thousandth. These are raw velocities before the final playback fade. Values shown are rounded.</p>
+<a href="studies/02m-forward.md">Why every other choice can fail</a>
 </details></section>
 <section><b>03 &nbsp; / &nbsp; Duration</b><h2>Ten short notes</h2><p>Listen to the error left by a tone a quarter hertz too high. In the second half the rival gets to reset its phase and level every 200 ms.</p>
 <div class="row"><label for="t12">One fit, then ten</label><audio id="t12" controls preload="metadata" src="audio/03-residual.wav"></audio></div>
@@ -643,6 +668,7 @@ footer{font-size:.9rem;color:var(--muted)}
 <script src="sparse_fits.js"></script>
 <script src="late_strikes.js"></script>
 <script src="bridge_segments.js"></script>
+<script src="forward_strikes.js"></script>
 <script src="fixed_rivals.js"></script>
 <script src="minimum_rivals.js"></script>
 <script src="choose_scores.js"></script>
@@ -719,17 +745,17 @@ function showPair() {
 for (const control of [probePair,probeClip,probeEvent]) control.addEventListener('change',showPair);
 showPair();
 // One frame on piano A with unequal losses, used in Studies 2f, 2i and 2k.
-function bridgeStep(x, d, gamma) {
-  const scale = Math.PI/24000;
+function bridgeStep(x, d, gamma, frames=1) {
+  const scale = frames*Math.PI/24000;
   let v = x;
   for (let k=12; k>0; k--) {
     const [a,b,c,e,f,g,h,j] = v;
     const r = scale/k;
     v = [x[0]+880*r*f, x[1]+880*r*g, x[2]+880*r*h, x[3]+880*r*j,
-         x[4]+r*(e-(880-d)*a)-0.5*f/(24000*k),
-         x[5]+r*(e-880*b)-(1+gamma)*g/(24000*k),
-         x[6]+r*(e-(880+d)*c)-1.5*h/(24000*k),
-         x[7]+r*(a+b+c-880*e)-0.8*j/(24000*k)];
+         x[4]+r*(e-(880-d)*a)-frames*0.5*f/(24000*k),
+         x[5]+r*(e-880*b)-frames*(1+gamma)*g/(24000*k),
+         x[6]+r*(e-(880+d)*c)-frames*1.5*h/(24000*k),
+         x[7]+r*(a+b+c-880*e)-frames*0.8*j/(24000*k)];
   }
   return v;
 }
@@ -811,7 +837,7 @@ law.addEventListener('change', showContact);
 guess.addEventListener('input', showContact);
 showContact();
 function revealStudy() {
-  if (['#fading', '#phase', '#detuning', '#joint', '#calibration', '#duration', '#variation', '#adaptive', '#fixed', '#minimum', '#choose', '#nine', '#eight', '#sparse', '#precision', '#late', '#rewind'].includes(location.hash)) {
+  if (['#fading', '#phase', '#detuning', '#joint', '#calibration', '#duration', '#variation', '#adaptive', '#fixed', '#minimum', '#choose', '#nine', '#eight', '#sparse', '#precision', '#late', '#rewind', '#forward'].includes(location.hash)) {
     document.getElementById(location.hash.slice(1)).open = true;
   }
 }
@@ -1158,6 +1184,11 @@ setupPrecision();
 // sparse_reads.py separately verifies every pair with fixed-point arithmetic.
 const sparsePowers = new Map();
 function advanceBridge(x, frames, d, gamma) {
+  // A step may start between frames. Propagate that fraction separately.
+  if (frames%1) {
+    x = bridgeStep(x,d,gamma,frames%1);
+    frames = Math.floor(frames);
+  }
   function apply(columns, state) {
     const out = Array(8).fill(0);
     for (let j=0; j<8; j++) {
@@ -1376,6 +1407,102 @@ document.getElementById('rewind').addEventListener('toggle',function startRewind
   }
   showPlan();
   showFixed();
+});
+// Study 2m. Hold the first reply fixed as the listener changes the second frame.
+document.getElementById('forward').addEventListener('toggle',function startForward() {
+  if (!this.open) return;
+  this.removeEventListener('toggle',startForward);
+  const el = id => document.getElementById(id);
+  const frame = el('forwardFrame');
+  const first = 32159, last = 59977;
+  const truth = sparseMotion([1100,0,1000000,1000000,1007700],4);
+  const firstTrue = truth(first);
+  const error = forwardStrikes.other.find(([i]) => i===first)[2]/1e6;
+  const reply = firstTrue+error;
+  const [,,time,spread,hit] = forwardStrikes.last.find(([i]) => i===first);
+  const limit = sparseMotion([time/1e6,spread/1e7,...hit.map(h => h/1e4)],4.135);
+  const paths = forwardStrikes.L.map(([ms,d,...hits]) => {
+    const reads = hits.map(h => sparseMotion([ms,d/1000,...h.map(x => x/100)],4.135));
+    return {ms,reads,x:reads.map(read => read(first)-reply)};
+  });
+  function example(j,second) {
+    if (j===last) return {ms:time/1e6,x:limit(first)-reply,y:limit(j)-second,
+                          shift:(limit(j)-second)/2};
+    let best = Infinity, result;
+    for (const {ms,reads,x} of paths) {
+      if (Math.min(...x)>1.5 || Math.max(...x)<-1.5) continue;
+      const y = reads.map(read => read(j)-second);
+      // For a given strike, minimise the larger squared error over the
+      // second reply. The two quadratics meet here, clipped to the means.
+      function cost(t) {
+        const a = x[0]+t*(x.at(-1)-x[0]), b = y[0]+t*(y.at(-1)-y[0]);
+        const shift = b===0 ? 0 : b*Math.max(0,Math.min(1,(a*a+b*b-error*error)/(2*b*b)));
+        const value = Math.max(error*error+shift*shift,a*a+(b-shift)**2);
+        if (value<best) {
+          best = value;
+          result = {ms,x:a,y:b,shift};
+        }
+        return value;
+      }
+      cost(0);
+      if (reads.length===1) continue;
+      cost(1);
+      // Partial minimisation preserves convexity along the strike segment.
+      let lo = 0, hi = 1;
+      for (let k=0; k<46; k++) {
+        const a = (2*lo+hi)/3, b = (lo+2*hi)/3;
+        if (cost(a)<cost(b)) hi = b;
+        else lo = a;
+      }
+    }
+    return result;
+  }
+  function show() {
+    const j = frame.valueAsNumber;
+    const valid = Number.isInteger(j) && j>first && j<60000;
+    el('forwardBack').disabled = !valid || j===first+1;
+    el('forwardNext').disabled = !valid || j===59999;
+    el('forwardTable').hidden = !valid;
+    const out = el('forwardResult');
+    out.classList.remove('both');
+    if (!valid) {
+      el('forwardTime').textContent = '';
+      el('forwardCost').textContent = '';
+      out.value = 'Choose a whole frame from 32160 to 59999.';
+      return;
+    }
+    el('forwardTime').textContent = (j/24).toFixed(3)+' ms'+(j>=59808 ? ' · inside fade' : '');
+    const second = truth(j);
+    const {ms,x,y,shift} = example(j,second);
+    const a = Math.hypot(error,shift)/Math.SQRT2, b = Math.hypot(x,y-shift)/Math.SQRT2;
+    const budget = Number(el('forwardBudget').value);
+    const both = Math.max(a,b)<=budget;
+    out.classList.toggle('both',both);
+    out.value = both ? 'Both presses can give the same two replies.' :
+      j===last ? 'Only this frame guarantees strength below 4.135 per second after that first reply.' :
+      'Could not reconstruct a shared reply.';
+    const body = el('forwardValues');
+    body.replaceChildren();
+    for (const [name,u,v] of [['Slot 17',firstTrue,second],['Rival',reply+x,second+y],
+                              ['Reply',reply,second+shift]]) {
+      const row = body.insertRow();
+      row.append(document.createElement('th'));
+      row.cells[0].textContent = name;
+      for (const value of [u,v]) row.insertCell().textContent = value.toFixed(5);
+    }
+    el('forwardCost').textContent = 'Slot 17 presses at 1100 ms with strength 4. The rival presses at '+
+      ms+' ms with strength 4.135. The proposed reply costs '+a.toFixed(6)+' and '+b.toFixed(6)+
+      ' counts RMS respectively.'+(both ? '' : ' It exceeds the allowance.');
+  }
+  frame.addEventListener('input',show);
+  el('forwardBudget').addEventListener('change',show);
+  for (const [id,step] of [['forwardBack',-1],['forwardNext',1],['forwardReset',0]]) {
+    el(id).addEventListener('click', () => {
+      frame.value = step ? frame.valueAsNumber+step : last;
+      show();
+    });
+  }
+  show();
 });
 // Study 3i. Width and offset in frames. Both examples have nonzero A
 // at each marked reading. The gain differs only strictly inside the rise.

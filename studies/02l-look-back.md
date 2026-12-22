@@ -123,6 +123,8 @@ We searched numerically for frames and linear tests on sampled performances, the
 
 The [three-strings listener](03n-eight.md) measures the duration of a press by reading two frames and then choosing six. Its noise limit applies to each reading separately. Here two readings share a budget and the first comes almost at the end of the sound. Can we still beat every fixed plan if the second reading must come **later** than the first?
 
+[No going back](02m-forward.md) settles this question for the forty performances. A fixed pair works whenever any forward decision can. It tolerates 1.019 counts RMS and can fail at 1.020.
+
 *Research note developed with OpenAI Codex, including the numerical search, proofs, tests and listening controls. All motions and replies are synthetic. The clip is reused from Study 2g.*
 
 [Three frames in the tail](02k-late-pair.md) · [Notebook](../NOTEBOOK.md) · [Index](../README.md)

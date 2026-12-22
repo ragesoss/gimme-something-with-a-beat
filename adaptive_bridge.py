@@ -120,33 +120,34 @@ def residuals():
         yield slot, traces[0], traces[-1]
 
 
-def interval(x, y):
-    """Indices k in 0..STEPS with |x + (y-x) k/STEPS| <= BOX."""
+def interval(x, y, limit=BOX):
+    """Indices k in 0..STEPS with |x + (y-x) k/STEPS| <= limit."""
     if x == y:
-        return (0, STEPS) if abs(x) <= BOX else (1, 0)
+        return (0, STEPS) if abs(x) <= limit else (1, 0)
     if x > y:
         x, y = -x, -y
-    lo = max(0, -((BOX+x)*STEPS//(y-x)))
-    hi = min(STEPS, (BOX-x)*STEPS//(y-x))
+    lo = max(0, -((limit+x)*STEPS//(y-x)))
+    hi = min(STEPS, (limit-x)*STEPS//(y-x))
     return (lo, hi) if lo <= hi else (1, 0)
 
 
-def limits(a, b):
+def limits(a, b, limit=BOX):
     """Store just two short integers per frame."""
     low = array('H')
     high = array('H')
     for x, y in zip(a, b):
-        lo, hi = interval(x, y)
+        lo, hi = interval(x, y, limit)
         low.append(lo)
         high.append(hi)
     return low, high
 
 
-def prune(rows, low, high, start, stop):
+def prune(rows, low, high, start, stop, *, first=None):
     """Remove pairs of frames whose intervals share an index on this segment.
 
     Bits describe second frames in the current block. A nonempty interval
-    [l,h] intersects [a,b] exactly when a <= h and b >= l.
+    [l,h] intersects [a,b] exactly when a <= h and b >= l. Supply first
+    when the row frames have different intervals from the column frames.
     """
     begins = [0]*(STEPS+1)
     ends = [0]*(STEPS+1)
@@ -159,6 +160,8 @@ def prune(rows, low, high, start, stop):
     for k in range(STEPS):
         begins[k+1] |= begins[k]
         ends[STEPS-1-k] |= ends[STEPS-k]
+    if first is not None:
+        low, high = first
     for i, mask in enumerate(rows):
         if mask and low[i] <= high[i]:
             rows[i] = mask & ~(begins[high[i]] & ends[low[i]])
