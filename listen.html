@@ -36,7 +36,7 @@ footer{font-size:.9rem;color:var(--muted)}
 </style>
 </head>
 <body>
-<header><div><b>Listen / 26 examples</b>
+<header><div><b>Listen / 27 examples</b>
 <h1>Gimme Something with a <em>Beat</em></h1>
 <p>Try the questions by ear. Each recording starts only when you press play. Opening another pauses the previous one.</p></div></header>
 <main>
@@ -225,6 +225,26 @@ footer{font-size:.9rem;color:var(--muted)}
 <p id="fiveRule"></p>
 <a href="figures/detuning.svg"><img src="figures/detuning.svg" alt="Count back four cycles from frame 23395. The earlier point falls between frames 23176 and 23177, much closer to the second."></a>
 <p>Three readings work at every setting. Interpolate the earlier value, then subtract it from frame 23395. The original 49 readings already constrain the pitches. This test concerns the explanations of this one recording.</p>
+</details>
+<h2>When and how did the damper come down?</h2>
+<p>Two unisons give exactly the same 49 rounded counts. Listen for a change near one second in each. The third sound isolates their difference, amplified 200 times.</p>
+<div class="row"><label for="t27">Two presses and their difference</label><audio id="t27" controls preload="metadata" src="audio/03-press.wav"></audio></div>
+<details id="joint"><summary>Can you tell first touch from the midpoint?</summary>
+<p>Keep the tuning at 440 Hz and the final strength fixed. The midpoint could be anywhere from 800 to 1050 ms. On a sudden press it marks first touch. On a 20 ms rise the damper touches 10 ms earlier.</p>
+<div class="row"><label for="pressExample">Which performance?</label><select id="pressExample">
+<option value="step">First note</option>
+<option value="rise" selected>Second note</option>
+<option value="all">Any fit to the 49 counts</option>
+</select></div>
+<div class="row"><label for="pressBudget">Extra readings and allowed error</label><select id="pressBudget">
+<option value="0">3 readings · ±10 counts</option>
+<option value="1">26 readings · ±10 counts</option>
+<option value="2">26 readings · ±7 counts</option>
+</select></div>
+<output id="pressAnswer" for="pressExample pressBudget"></output>
+<p id="pressEvidence"></p>
+<p>On the second note each pair of the three readings admits a sudden press. Compare the times that survive each subtraction.</p>
+<a href="figures/joint-press.svg"><img src="figures/joint-press.svg" alt="The three midpoint ranges have no common time for a sudden press. A rise leaves 973.26 to 976.62 milliseconds."></a>
 </details></section>
 <section><b>04 &nbsp; / &nbsp; Drift</b><h2>Join the two intervals</h2><p>Listen for the first dip in each pair. The third pair brings together the two outer pitches.</p>
 <div class="row"><label for="t13">One cent, one cent, two cents</label><audio id="t13" controls preload="metadata" src="audio/04-path.wav"></audio></div></section>
@@ -401,7 +421,7 @@ law.addEventListener('change', showContact);
 guess.addEventListener('input', showContact);
 showContact();
 function revealStudy() {
-  if (['#fading', '#phase', '#detuning'].includes(location.hash)) {
+  if (['#fading', '#phase', '#detuning', '#joint'].includes(location.hash)) {
     document.getElementById(location.hash.slice(1)).open = true;
   }
 }
@@ -448,6 +468,38 @@ function showTolerance() {
 }
 tolerance.addEventListener('change', showTolerance);
 showTolerance();
+// Midpoint enclosures from joint_press.retain. The last choice covers
+// every admissible performance and every allowed set of new errors.
+const pressExample = document.getElementById('pressExample');
+const pressBudget = document.getElementById('pressBudget');
+function showPress() {
+  const answer = document.getElementById('pressAnswer');
+  const evidence = document.getElementById('pressEvidence');
+  const n = Number(pressBudget.value);
+  if (pressExample.value === 'all') {
+    answer.value = [
+      'The shape can be ambiguous.',
+      'Midpoint within 1.75 ms · First touch within 5.43 ms.',
+      'Shape determined · First touch within 1.35 ms.'
+    ][n];
+    evidence.textContent = n === 2
+      ? 'Compare readings four, five and nine cycles apart. Both the shape and the time follow for every fit to the original counts.'
+      : 'One sudden press at 978 ms and one gradual press starting at 968 ms can give the same reports even on the entire note. The extra reports here may include fractions of a count.';
+    return;
+  }
+  const rise = pressExample.value === 'rise';
+  const [lo,hi] = (rise ? [[97326,97662],[97326,97662],[97366,97622]]
+                        : [[97356,97650],[97378,97618],[97412,97588]])[n];
+  const time = x => (x/100).toFixed(2);
+  const shift = rise ? 1000 : 0;
+  answer.value = (rise ? '20 ms rise' : 'Sudden press')+' · First touch between '+
+    time(lo-shift)+' and '+time(hi-shift)+' ms.';
+  evidence.textContent = 'Every fitting midpoint lies between '+time(lo)+' and '+
+    time(hi)+' ms. The two examples share a midpoint of 975 ms.';
+}
+pressExample.addEventListener('change', showPress);
+pressBudget.addEventListener('change', showPress);
+showPress();
 document.addEventListener('play', event => {
   for (const player of document.querySelectorAll('audio')) {
     if (player !== event.target) player.pause();

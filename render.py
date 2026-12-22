@@ -137,6 +137,23 @@ def contact():
     return sequence(*parts)
 
 
+def presses():
+    """Step, gradual press and 200 times their difference before rounding."""
+    from joint_press import LENGTH, row
+    from phase import PHASES, coefficients
+    from dominance import dot
+
+    c = coefficients(PHASES)
+    step, rise, difference = [], [], []
+    for i in range(LENGTH):
+        fade = 0.5-0.5*math.cos(math.pi*min(1, i/192, (LENGTH-1-i)/192))
+        x, y = (dot(row(i, r, 975), c)*fade for r in (False, True))
+        step.append(round(x))
+        rise.append(round(y))
+        difference.append(round(200*(x-y)))
+    return sequence(step, rise, difference)
+
+
 def bridge_motion(state, matrix, count):
     from operator import mul
     from damped import FIXED
@@ -251,6 +268,7 @@ def clips():
     yield "03-fresh", sequence(*parts)
     yield "03-overlap", overlap()
     yield "03-contact", contact()
+    yield "03-press", presses()
     a, b, c = (440*2**(i/1200) for i in (1, 0, -1))
     yield "04-path", sequence(notes(4, a, b), notes(4, b, c), notes(4, a, c))
     yield "05-target", sequence(notes(1, 879), notes(1, 881))
@@ -615,11 +633,55 @@ def detuning_figure():
     yield '</g></svg>'
 
 
+def press_figure():
+    """Midpoints left by each pair of readings on the gradual example."""
+    from joint_press import EXAMPLE, cover, report, retain, spans
+
+    cells = list(cover())
+    values = dict(zip(EXAMPLE, report(True, EXAMPLE)))
+    a, b, c = EXAMPLE
+    comparisons = (("Middle − early", (a, b)), ("Late − middle", (b, c)),
+                   ("Late − early", (a, c)), ("All three", (a, b, c)))
+
+    def x(ms):
+        return 229+17*(ms-952)
+
+    yield '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="628" viewBox="0 0 1000 628">'
+    yield '<title>Testing the three readings from the gradual press</title>'
+    yield '<rect width="1000" height="628" rx="14" fill="#faf6ed"/>'
+    yield '<g font-family="DejaVu Sans,sans-serif" fill="#142d32" font-size="19">'
+    yield '<text x="40" y="47" font-size="27" font-weight="bold">Could one press fit all three readings?</text>'
+    yield '<text x="40" y="83">Bars show the midpoints left by each subtraction, in milliseconds.</text>'
+    for top, rise, title, colour in ((133, False, "Sudden press", "#a64421"),
+                                     (377, True, "20 ms rise", "#00756e")):
+        yield f'<text x="40" y="{top}" font-size="21" font-weight="bold">{title}</text>'
+        for ms in range(955, 992, 5):
+            xx = x(ms)
+            yield f'<text x="{xx}" y="{top}" text-anchor="middle" font-size="17">{ms}</text>'
+            yield f'<path d="M{xx} {top+12}v161" stroke="#c9c4b5"/>'
+        for j, (label, frames) in enumerate(comparisons):
+            selected = {i: values[i] for i in frames}
+            ranges = spans(retain(cells, selected, 10), rise)
+            yy = top+36+40*j
+            if j == 3:
+                yield f'<rect x="26" y="{yy-19}" width="946" height="39" rx="6" fill="#eee4cd"/>'
+            yield f'<text x="40" y="{yy+7}">{label}</text>'
+            for lo, hi in ranges:
+                yield (f'<rect x="{x(lo):.2f}" y="{yy-8}" width="{x(hi)-x(lo):.2f}" '
+                       f'height="16" rx="3" fill="{colour}"/>')
+            if j == 3:
+                result = "No overlap" if not ranges else f"{ranges[0][0]:.2f} to {ranges[0][1]:.2f} ms"
+                yield f'<text x="694" y="{yy+7}" fill="{colour}" font-weight="bold">{result}</text>'
+    yield '<text x="40" y="599">On the rise, first touch is 10 ms before the midpoint.</text>'
+    yield '</g></svg>'
+
+
 def main():
     for name, signal in clips():
         with wave.open(str(ROOT/"audio"/(name + ".wav")), "wb") as f:
             f.setparams((1, 2, RATE, 0, "NONE", "PCM"))
             f.writeframes(struct.pack(f"<{len(signal)}h", *signal))
+    (ROOT/"figures"/"joint-press.svg").write_text("\n".join(press_figure()) + "\n", encoding="utf-8")
     (ROOT/"figures"/"bridge.svg").write_text("\n".join(bridge_figure()) + "\n", encoding="utf-8")
     (ROOT/"figures"/"detuning.svg").write_text("\n".join(detuning_figure()) + "\n", encoding="utf-8")
     (ROOT/"figures"/"phase.svg").write_text("\n".join(phase_figure()) + "\n", encoding="utf-8")

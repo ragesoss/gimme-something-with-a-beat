@@ -159,6 +159,8 @@ The [coupled strings](02d-fading.md) give us a different problem. The time of co
 
 For the independent strings, the next assumption to test is our knowledge of the midpoint. How precisely must the drummer place that beat for one set of measurements to work?
 
+[Let the midpoint move](03g-joint-press.md) and try to identify both the shape and the time of the press.
+
 *Research note developed with OpenAI Codex. The examples use synthetic sound. The code, numerical bounds and waveform checks are open for review.*
 
 [Two samples](03d-phase.md) · [Quarter of a cycle](03f-bridge-probes.md) · [Index](../README.md)

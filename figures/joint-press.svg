@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="628" viewBox="0 0 1000 628">
+<title>Testing the three readings from the gradual press</title>
+<rect width="1000" height="628" rx="14" fill="#faf6ed"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#142d32" font-size="19">
+<text x="40" y="47" font-size="27" font-weight="bold">Could one press fit all three readings?</text>
+<text x="40" y="83">Bars show the midpoints left by each subtraction, in milliseconds.</text>
+<text x="40" y="133" font-size="21" font-weight="bold">Sudden press</text>
+<text x="280" y="133" text-anchor="middle" font-size="17">955</text>
+<path d="M280 145v161" stroke="#c9c4b5"/>
+<text x="365" y="133" text-anchor="middle" font-size="17">960</text>
+<path d="M365 145v161" stroke="#c9c4b5"/>
+<text x="450" y="133" text-anchor="middle" font-size="17">965</text>
+<path d="M450 145v161" stroke="#c9c4b5"/>
+<text x="535" y="133" text-anchor="middle" font-size="17">970</text>
+<path d="M535 145v161" stroke="#c9c4b5"/>
+<text x="620" y="133" text-anchor="middle" font-size="17">975</text>
+<path d="M620 145v161" stroke="#c9c4b5"/>
+<text x="705" y="133" text-anchor="middle" font-size="17">980</text>
+<path d="M705 145v161" stroke="#c9c4b5"/>
+<text x="790" y="133" text-anchor="middle" font-size="17">985</text>
+<path d="M790 145v161" stroke="#c9c4b5"/>
+<text x="875" y="133" text-anchor="middle" font-size="17">990</text>
+<path d="M875 145v161" stroke="#c9c4b5"/>
+<text x="40" y="176">Middle − early</text>
+<rect x="553.36" y="161" width="43.18" height="16" rx="3" fill="#a64421"/>
+<text x="40" y="216">Late − middle</text>
+<rect x="268.10" y="201" width="229.84" height="16" rx="3" fill="#a64421"/>
+<rect x="640.40" y="201" width="48.96" height="16" rx="3" fill="#a64421"/>
+<text x="40" y="256">Late − early</text>
+<rect x="590.42" y="241" width="54.06" height="16" rx="3" fill="#a64421"/>
+<rect x="26" y="270" width="946" height="39" rx="6" fill="#eee4cd"/>
+<text x="40" y="296">All three</text>
+<text x="694" y="296" fill="#a64421" font-weight="bold">No overlap</text>
+<text x="40" y="377" font-size="21" font-weight="bold">20 ms rise</text>
+<text x="280" y="377" text-anchor="middle" font-size="17">955</text>
+<path d="M280 389v161" stroke="#c9c4b5"/>
+<text x="365" y="377" text-anchor="middle" font-size="17">960</text>
+<path d="M365 389v161" stroke="#c9c4b5"/>
+<text x="450" y="377" text-anchor="middle" font-size="17">965</text>
+<path d="M450 389v161" stroke="#c9c4b5"/>
+<text x="535" y="377" text-anchor="middle" font-size="17">970</text>
+<path d="M535 389v161" stroke="#c9c4b5"/>
+<text x="620" y="377" text-anchor="middle" font-size="17">975</text>
+<path d="M620 389v161" stroke="#c9c4b5"/>
+<text x="705" y="377" text-anchor="middle" font-size="17">980</text>
+<path d="M705 389v161" stroke="#c9c4b5"/>
+<text x="790" y="377" text-anchor="middle" font-size="17">985</text>
+<path d="M790 389v161" stroke="#c9c4b5"/>
+<text x="875" y="377" text-anchor="middle" font-size="17">990</text>
+<path d="M875 389v161" stroke="#c9c4b5"/>
+<text x="40" y="420">Middle − early</text>
+<rect x="578.86" y="405" width="90.78" height="16" rx="3" fill="#00756e"/>
+<text x="40" y="460">Late − middle</text>
+<rect x="267.76" y="445" width="411.74" height="16" rx="3" fill="#00756e"/>
+<text x="40" y="500">Late − early</text>
+<rect x="590.42" y="485" width="57.12" height="16" rx="3" fill="#00756e"/>
+<rect x="26" y="514" width="946" height="39" rx="6" fill="#eee4cd"/>
+<text x="40" y="540">All three</text>
+<rect x="590.42" y="525" width="57.12" height="16" rx="3" fill="#00756e"/>
+<text x="694" y="540" fill="#00756e" font-weight="bold">973.26 to 976.62 ms</text>
+<text x="40" y="599">On the rise, first touch is 10 ms before the midpoint.</text>
+</g></svg>
