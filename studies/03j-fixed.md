@@ -83,7 +83,7 @@ To allow a complete redesign, look at **all 36,000 frames**. Write down which pa
 
 The smallest number of choices covering all 41 pairs is **25**. The [code](../fixed_press.py) picks an uncovered pair and tries each remaining choice that covers it. Each time it removes all pairs that choice covers and solves the smaller problem. The empty problem costs zero. Every solution has to cover the chosen pair somehow, so taking the smallest cost over those alternatives gives the exact minimum for this finite family.
 
-This rules out every schedule of 24. Covering the 41 pairs is only a necessary condition for success on all possible performances. The minimum for the original question is **25 or 26**.
+This rules out every schedule of 24. Covering the 41 pairs is only a necessary condition for success on all possible performances. This narrows the minimum to **25 or 26**. [The next study](03k-minimum.md) settles the last case by adding more pairs.
 
 ## Try it
 
@@ -102,4 +102,4 @@ The waveform comparisons, old fits and continuous bounds use floating point with
 
 *Research note developed with OpenAI Codex, including the schedule, counterexamples, checks and interactive exercise. No recorded instrument was tested.*
 
-[Choosing the tenth reading](03i-adaptive.md) · [Notebook](../NOTEBOOK.md) · [Index](../README.md)
+[Choosing the tenth reading](03i-adaptive.md) · [Can 25 readings ever suffice?](03k-minimum.md) · [Notebook](../NOTEBOOK.md) · [Index](../README.md)

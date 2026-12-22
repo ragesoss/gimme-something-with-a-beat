@@ -47,12 +47,18 @@ def check(test):
             verify(long, FULL, below, frames=FRAMES, require_all=True))
 
 
+def read_pairs(filename, name, parse_float=float):
+    """Load a player table, optionally keeping the decimal inputs exact."""
+    text = Path(__file__).with_name(filename).read_text(encoding="utf-8")
+    data = text.split(f"const {name} = ", 1)[1].strip().removesuffix(";")
+    width = parse_float(str(RISE))
+    for (t, a), (s, b) in json.loads(data, parse_float=parse_float):
+        yield (t, 0, a), (s, width, b)
+
+
 def rivals():
     """Read the same synthetic examples used by the offline player."""
-    text = Path(__file__).with_name("fixed_rivals.js").read_text(encoding="utf-8")
-    data = text.split("const fixedRivals = ", 1)[1].strip().removesuffix(";")
-    for (t, a), (s, b) in json.loads(data):
-        yield (t, 0, a), (s, RISE, b)
+    yield from read_pairs("fixed_rivals.js", "fixedRivals")
 
 
 def check_pair(pair):
