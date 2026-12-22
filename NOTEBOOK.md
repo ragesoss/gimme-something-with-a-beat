@@ -92,6 +92,8 @@ In [the damped bridge](studies/02c-damper.md) an entire tail can belong to two i
 
 [Choose before the hammer strikes](studies/02f-before.md) gives a pair that works across a family of tunings and strikes if the final damping strength is already known quite closely. With a wider range even a listener who chooses the second frame after hearing the first can lose the entire advantage. What could an independent passage tell us about the strength of a future press?
 
+[Can one press date another?](studies/02g-calibration.md) gives two earlier performances that put the very same target readings on opposite sides of the beat. A third permits both extremes even if damping strength stays fixed. Which other observations could test how much that strength actually changes from press to press?
+
 ## A page to add
 
 Give the listener a question. Write down two possible instruments or performances. Say what the listener observes and what is withheld. Prove where the answers coincide or separate. Change one assumption. Include the example that defeated your first idea.

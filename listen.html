@@ -31,12 +31,15 @@ select{font:inherit;color:var(--ink);background:white;border:1px solid #899995;p
 #hammerPlot{display:block;width:100%;max-width:670px;margin:1rem auto}
 #hammer p{font-variant-numeric:tabular-nums}
 #hammer button{background:var(--ink);color:white;border:0;padding:.5rem .8rem;font:inherit;cursor:pointer}
+#albumPlot{display:block;width:100%;max-width:610px;margin:1rem auto}
+#calibration select{width:100%}
+#albumEvidence{margin-top:.4rem;color:var(--muted)}
 footer{font-size:.9rem;color:var(--muted)}
 @media(max-width:640px){.row{grid-template-columns:1fr}audio{max-width:460px}}
 </style>
 </head>
 <body>
-<header><div><b>Listen / 27 examples</b>
+<header><div><b>Listen / 28 examples</b>
 <h1>Gimme Something with a <em>Beat</em></h1>
 <p>Try the questions by ear. Each recording starts only when you press play. Opening another pauses the previous one.</p></div></header>
 <main>
@@ -154,6 +157,35 @@ footer{font-size:.9rem;color:var(--muted)}
 <p><output id="bothErrors" for="frame1 frame2"></output></p>
 <button type="button" id="resetFrames">Restore the chosen pair</button>
 <p>These two presses force at least 80 ms of worst-case error on any pair. The restored pair guarantees at most 82 ms over a family of hammer strikes and tunings when the extra damping is between 7.9 and 8.1 per second and the middle string is touched.</p>
+</details>
+<h2>Can one press date another?</h2>
+<p>Two pairs of notes. In each pair a louder reference comes first. Listen for the softer note that follows it. Does the damper come down before or after the one-second beat?</p>
+<div class="row"><label for="t28">Two possible albums</label><audio id="t28" controls preload="metadata" src="audio/02-calibration.wav"></audio></div>
+<details id="calibration"><summary>Change the earlier note</summary>
+<p>The two softer notes can give the same fourteen readings within 25 counts RMS. Keep those answers fixed. Let only the final damping strength carry over from the earlier note, with a little room to change.</p>
+<div class="row"><label for="reference">Earlier note</label>
+<select id="reference">
+<option value="none">None</option>
+<option value="weak" selected>First pair · note 1</option>
+<option value="strong">Second pair · note 3</option>
+<option value="other">Another strike · data only</option>
+</select></div>
+<div class="row"><label for="quality">Earlier error allowance</label>
+<select id="quality"><option value="5">5 counts RMS</option><option value="25">25 counts RMS</option></select></div>
+<div class="row"><label for="driftLimit">Strength change allowed (s⁻¹) · <span id="driftValue"></span></label>
+<input type="range" id="driftLimit" min="0" max="20" value="5" aria-describedby="albumEvidence"></div>
+<svg id="albumPlot" viewBox="0 0 420 100" aria-hidden="true">
+<path d="M30 50H390" stroke="#d7dfd9" stroke-width="13"/>
+<path d="M210 26V72" stroke="#994526" stroke-width="2"/>
+<path id="albumRange" stroke="#00746e" stroke-width="13"/>
+<circle id="albumEdge" cy="50" r="6" stroke="#00746e" stroke-width="2" fill="#faf6ed"/>
+<g fill="#142d32" font-size="17" text-anchor="middle">
+<text x="210" y="18" fill="#994526">Beat</text>
+<text x="30" y="89">900</text><text x="210" y="89">1000 ms</text><text x="390" y="89">1100</text>
+</g></svg>
+<output for="reference quality driftLimit" id="albumResult"></output>
+<p id="albumEvidence"></p>
+<p>The green bar encloses all fitting midpoints. An open circle excludes that end. A gradual press starts 10 ms before its midpoint. <a href="studies/02g-calibration.md">See the readings and the calculation</a>.</p>
 </details></section>
 <section><b>03 &nbsp; / &nbsp; Duration</b><h2>Ten short notes</h2><p>Listen to the error left by a tone a quarter hertz too high. In the second half the rival gets to reset its phase and level every 200 ms.</p>
 <div class="row"><label for="t12">One fit, then ten</label><audio id="t12" controls preload="metadata" src="audio/03-residual.wav"></audio></div>
@@ -421,7 +453,7 @@ law.addEventListener('change', showContact);
 guess.addEventListener('input', showContact);
 showContact();
 function revealStudy() {
-  if (['#fading', '#phase', '#detuning', '#joint'].includes(location.hash)) {
+  if (['#fading', '#phase', '#detuning', '#joint', '#calibration'].includes(location.hash)) {
     document.getElementById(location.hash.slice(1)).open = true;
   }
 }
@@ -500,6 +532,59 @@ function showPress() {
 pressExample.addEventListener('change', showPress);
 pressBudget.addEventListener('change', showPress);
 showPress();
+// Outer intervals from calibration.py for these fixed replies. The endpoints
+// 900 and 1100 are both witnessed only in the no-reference and control cases.
+const reference = document.getElementById('reference');
+const quality = document.getElementById('quality');
+const driftLimit = document.getElementById('driftLimit');
+function showAlbum() {
+  const earlier = reference.value;
+  const weak = earlier === 'weak';
+  const recorded = weak || earlier === 'strong';
+  const drift = Number(driftLimit.value);
+  quality.disabled = !recorded;
+  driftLimit.disabled = !recorded || quality.value === '25';
+  quality.parentElement.style.display = recorded ? '' : 'none';
+  driftLimit.parentElement.style.display = driftLimit.disabled ? 'none' : '';
+  document.getElementById('driftValue').textContent = (drift/100).toFixed(2);
+  driftLimit.setAttribute('aria-valuetext', (drift/100).toFixed(2)+' per second');
+  let result = 'Both 900 and 1100 ms fit.';
+  let evidence = 'The disputed readings by themselves allow both ends of the window.';
+  let left = 30, right = 390;
+  if (earlier === 'other') {
+    evidence = 'This third example has a 25-count RMS allowance. Both ends still fit even with identical damping strength across the two notes.';
+  } else if (recorded) {
+    const limit = weak ? 9 : 14;
+    if (quality.value === '25') {
+      result = 'A midpoint on the beat fits.';
+      evidence = 'With this much error on the earlier note, even zero change in strength allows the beat.';
+    } else if (drift <= limit) {
+      const gap = drift <= 5 ? 10 : 0;
+      if (weak) left = 210+1.8*gap;
+      else right = 210-1.8*gap;
+      result = weak ? 'Midpoint after '+(1000+gap)+' ms.' : 'Midpoint before '+(1000-gap)+' ms.';
+      evidence = weak ? 'Note 1 puts the earlier strength below 4.045 per second.' :
+                        'Note 3 puts the earlier strength above 5.125 per second.';
+      if (gap) evidence += ' First touch is on the same side of the beat.';
+    } else if (!weak && drift === 15) {
+      result = 'Still open at this allowance.';
+      evidence = 'The midpoint is early through 0.14. At 0.16 a press on the beat fits. This test leaves a gap between the two.';
+    } else {
+      result = 'A midpoint on the beat fits.';
+      evidence = 'A second explanation puts the press just '+(weak ? 'before' : 'after')+' the beat. The original performance still fits too.';
+    }
+  }
+  document.getElementById('albumResult').value = result;
+  document.getElementById('albumEvidence').textContent = evidence;
+  document.getElementById('albumRange').setAttribute('d', 'M'+left+' 50H'+right);
+  const edge = document.getElementById('albumEdge');
+  edge.setAttribute('cx', left > 30 ? left : right);
+  edge.style.display = left > 30 || right < 390 ? '' : 'none';
+}
+reference.addEventListener('change', showAlbum);
+quality.addEventListener('change', showAlbum);
+driftLimit.addEventListener('input', showAlbum);
+showAlbum();
 document.addEventListener('play', event => {
   for (const player of document.querySelectorAll('audio')) {
     if (player !== event.target) player.pause();

@@ -87,12 +87,12 @@ def successive(state, matrix, steps):
 
 
 @lru_cache(maxsize=32)
-def before(index, spread, origin):
+def before(index, spread, origin, block=BLOCK, step=STEP):
     """Transposed response to the three kicks at successive possible rise starts."""
     motion = flow(index, spread, 0, origin-HALF)
     first = tuple(zip(*motion))[4:7]
-    stride = tuple(zip(*flow(index, spread, 0, STEP)))
-    return tuple(successive(first, stride, BLOCK//STEP+1))
+    stride = tuple(zip(*flow(index, spread, 0, step)))
+    return tuple(successive(first, stride, block//step+1))
 
 
 def scores(index):
@@ -101,17 +101,16 @@ def scores(index):
 
 
 @lru_cache(maxsize=64)
-def response(index, spread, gamma):
-    """Three linear readouts of the final motion, two possible presses and early terms."""
-    weights = scores(index)
+def response(index, spread, gamma, weights):
+    """Linear readouts of the final motion, two possible presses and early terms."""
     hop = flow(index, spread, gamma, HOP)
     tail = [IDENTITY[-1]]
     for _ in LATE[1:]:
         tail.append(multiply((tail[-1],), hop)[0])
-    # Keep the weight factor UNIT in each row throughout the check.
+    # Keep each row's integer weight factor throughout the check.
     weighted = tuple(tuple(dot(w[:12], col) for col in zip(*tail)) for w in weights)
     early = [flow(index, spread, 0, f)[-1][4:7] for f in PAIR]
-    constants = tuple(dot(TIME[index][-2:], col) for col in zip(*early))
+    constants = tuple(tuple(dot(w[-2:], col) for col in zip(*early)) for w in weights)
     label, loss = MODES[index]
     sudden = multiply(flow(index, spread, gamma, HALF), flow(index, spread, 0, HALF))
     gradual = ramp(loss, label, gamma, forward=True, spread=spread)
@@ -120,21 +119,26 @@ def response(index, spread, gamma):
 
 def series(index, spread, gamma, origin):
     """Eighteen coefficients at each time. Two laws, three scores, three kicks."""
-    weighted, constants, changes = response(index, spread, gamma)
+    return weighted_series(index, spread, gamma, origin, BLOCK, STEP, scores(index))
+
+
+def weighted_series(index, spread, gamma, origin, block, step, weights):
+    """Coefficients in law, score, kick order at each midpoint in a frame grid."""
+    if step <= 0 or block % step or not 900*24 <= origin <= origin+block <= 1100*24:
+        raise ValueError("check midpoint grid")
+    weighted, constants, changes = response(index, spread, gamma, weights)
     # Work from the latest midpoint back, so every propagation is forward.
-    delay = FRAMES[0]-origin-BLOCK-HALF
+    delay = FRAMES[0]-origin-block-HALF
     end = multiply(weighted, flow(index, spread, gamma, delay))
-    inc = flow(index, spread, gamma, STEP)
-    starts = before(index, spread, origin)
+    inc = flow(index, spread, gamma, step)
+    starts = before(index, spread, origin, block, step)
     result = []
     for left, right in zip(successive(end, inc, len(starts)), reversed(starts)):
         coeff = []
         for change in changes:
             rows = multiply(left, change)
-            for row in rows:
-                coeff.extend(dot(row, col)//FIXED for col in right)
-            for i, c in enumerate(constants):
-                coeff[-3+i] += c
+            for row, early in zip(rows, constants):
+                coeff.extend(dot(row, col)//FIXED+c for col, c in zip(right, early))
         result.append(tuple(coeff))
     return result[::-1]
 

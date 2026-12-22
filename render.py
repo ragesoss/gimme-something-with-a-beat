@@ -217,27 +217,35 @@ def fading_bridge(gradual=False):
     return sequence(*parts)
 
 
-def before_bridge():
-    """Two histories in Study 2f, then the unrounded difference times 90."""
-    from before import DOUBLE, HALF, flow
+def hammer_note(case):
+    """One unrounded velocity trace for the hammer experiments."""
+    from before import HALF, flow
     from damped import LENGTH
     from fading import UNEQUAL
     from paired import ramp
 
-    parts = []
-    for ms, gamma, spread, kick, rise in DOUBLE:
-        state = [0]*4+list(map(float, kick))+[0]
-        free, state = bridge_motion(state, flow(1, spread, 0, 1), 24*ms-HALF*rise)
-        press = []
-        if rise:
-            press, state = ramp(UNEQUAL, "A middle", gamma, play=state, spread=spread)
-        tail, _ = bridge_motion(state, flow(1, spread, gamma, 1), LENGTH-24*ms-HALF*rise)
-        parts.append(free+press+tail)
+    ms, gamma, spread, kick, rise = case
+    state = [0]*4+list(map(float, kick))+[0]
+    free, state = bridge_motion(state, flow(1, spread, 0, 1), 24*ms-HALF*rise)
+    press = []
+    if rise:
+        press, state = ramp(UNEQUAL, "A middle", gamma, play=state, spread=spread)
+    tail, _ = bridge_motion(state, flow(1, spread, gamma, 1), LENGTH-24*ms-HALF*rise)
+    return free+press+tail
+
+
+def before_bridge():
+    """Two histories in Study 2f, then the unrounded difference times 90."""
+    from before import DOUBLE
+
+    parts = list(map(hammer_note, DOUBLE))
     difference = [90*(a-b) for a, b in zip(*parts)]
     return sequence(*(bridge_clip(part) for part in (*parts, difference)))
 
 
 def clips():
+    from calibration import SOFT, FIRM
+
     stroke = pulse()
     yield "jam-question", question()
     yield "jam-90", with_grid(question(), 2*RATE//3)
@@ -258,6 +266,7 @@ def clips():
     yield "02-fading", fading_bridge()
     yield "02-press", fading_bridge(gradual=True)
     yield "02-before", before_bridge()
+    yield "02-calibration", sequence(*(bridge_clip(hammer_note(h)) for h in SOFT+FIRM))
     yield "03-residual", sequence(residual(2*RATE), residual(RATE//5)*10)
     parts = list(listen_parts())
     for part in parts:

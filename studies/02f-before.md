@@ -137,6 +137,8 @@ Allow 0.7 count for interpolation and arithmetic. Measurement errors move a scor
 
 A passage on the same instrument might supply a useful tuning interval. The final damping strength may also depend on the player's gesture. How much can we infer about the **next** press if the previous ones tell us only how fast the motion died away, with uncertain hammer strikes each time?
 
+In [Can one press date another?](02g-calibration.md) an earlier note gives a one-sided bound on the strength. Try changing that note while keeping all fourteen disputed readings fixed.
+
 *Research note developed with OpenAI Codex. These are synthetic signals from a four-coordinate model. No recorded piano was tested.*
 
 [Two early readings](02e-pair.md) · [Quarter cycle](03f-bridge-probes.md) · [Notebook](../NOTEBOOK.md) · [Index](../README.md)
