@@ -102,6 +102,23 @@ select{font:inherit;color:var(--ink);background:white;border:1px solid #899995;p
 #lateResult{color:var(--rust)}
 #lateResult.certain{color:#006a65}
 #lateFit{margin-top:.35rem}
+#rewind{max-width:40rem;font-variant-numeric:tabular-nums}
+#rewind select{width:100%}
+#rewind h3{margin:1.6rem 0 .4rem}
+#rewind svg{width:100%;display:block;max-width:32rem;margin:.6rem auto}
+#rewind svg text{font-size:16px;fill:var(--ink)}
+#rewind svg .chosen{fill:#006a65;font-weight:bold}
+#rewind output{display:block;color:#006a65}
+#rewind .positions{display:flex;gap:.65rem;margin:1rem 0}
+#rewind .positions label{flex:1;min-width:0}
+#rewind input[type=number]{font:inherit;display:block;width:100%;padding:.35rem;color:var(--ink)}
+#rewind button{font:inherit;padding:.45rem;background:var(--ink);color:white;border:0;cursor:pointer}
+#rewind table{width:100%;text-align:right;border-collapse:collapse;margin:.7rem 0}
+#rewind th:first-child{text-align:left}
+#rewind td,#rewind th{border-bottom:1px solid #c6c2b7;padding:.35rem .15rem}
+#rewind tr:last-child{color:var(--rust);font-weight:bold}
+#rewind #fixedMatch{color:var(--rust)}
+@media(max-width:430px){#rewind table{font-size:.86rem}}
 footer{font-size:.9rem;color:var(--muted)}
 @media(max-width:640px){.row{grid-template-columns:1fr}audio{max-width:460px}}
 </style>
@@ -333,6 +350,45 @@ footer{font-size:.9rem;color:var(--muted)}
 <output id="lateResult" for="lateFrame"></output>
 <p id="lateFit"></p>
 <a href="studies/02k-late-pair.md">Why a shift of 42 microseconds can change the answer</a>
+</details>
+<h2>Read the tail first</h2>
+<p>Keep the same fourteen noisy readings. You have two more chances to measure the bridge. How much does it help to wait for the first answer before deciding where to look next?</p>
+<details id="rewind"><summary>Let the first reading choose the second</summary>
+<div class="row"><label for="rewindNote">Listen in <a href="#t28">the two pairs</a></label>
+<select id="rewindNote"><option value="2">Note 2</option><option value="4">Note 4</option></select></div>
+<p>Start at frame 59787. Below 1900 counts go back to 48359. Otherwise go back to 31533. Both readings share an allowance of 1.17 counts RMS.</p>
+<svg viewBox="0 0 380 106" role="img" aria-labelledby="rewindTitle">
+<title id="rewindTitle">Two possible earlier readings</title>
+<path d="M42 65H338" stroke="#899995" stroke-width="2"/>
+<path id="rewindPath" fill="none" stroke="#006a65" stroke-width="3"/>
+<circle cx="338" cy="65" r="6" fill="#142d32"/>
+<text x="338" y="93" text-anchor="middle">59787</text>
+<g id="rewindShort"><circle cx="218" cy="65" r="6"/><text x="218" y="93" text-anchor="middle">48359</text></g>
+<g id="rewindLong"><circle cx="42" cy="65" r="6"/><text x="42" y="93" text-anchor="middle">31533</text></g>
+<text id="rewindSpan" y="20" text-anchor="middle" class="chosen"></text>
+</svg>
+<div class="row"><label for="rewindFirst">First error · <span id="rewindX"></span></label>
+<input id="rewindFirst" type="range" min="-165" max="165" value="0"></div>
+<div class="row"><label for="rewindSecond">Second error · <span id="rewindY"></span></label>
+<input id="rewindSecond" type="range" min="-100" max="100" value="0"></div>
+<p id="rewindReadings"></p>
+<output id="rewindResult" for="rewindNote rewindFirst rewindSecond"></output>
+<p>The more error you spend on the first reply, the less the second can use. Even the most misleading replies within budget give the right range.</p>
+<h3>Fix both frames in advance</h3>
+<p>Pick any two frames from 0 to 59999, before playback edits. Try locking in either of the two plans above.</p>
+<button type="button" id="lockShort">Use 48359</button>
+<button type="button" id="lockLong">Use 31533</button>
+<div class="positions">
+<label>First frame<input type="number" id="lockA" min="0" max="59999" value="59787"></label>
+<label>Second frame<input type="number" id="lockB" min="0" max="59999" value="48359"></label>
+</div>
+<output id="fixedMatch" for="lockA lockB"></output>
+<table id="lockTable" aria-label="Bridge velocities in counts and a reply that fits both performances">
+<thead><tr><th>Counts</th><th>First</th><th>Second</th></tr></thead>
+<tbody id="lockValues"></tbody>
+</table>
+<p id="lockDetails"></p>
+<a href="studies/02l-look-back.md">How to check all 3.6 billion fixed pairs</a>
 </details></section>
 <section><b>03 &nbsp; / &nbsp; Duration</b><h2>Ten short notes</h2><p>Listen to the error left by a tone a quarter hertz too high. In the second half the rival gets to reset its phase and level every 200 ms.</p>
 <div class="row"><label for="t12">One fit, then ten</label><audio id="t12" controls preload="metadata" src="audio/03-residual.wav"></audio></div>
@@ -586,6 +642,7 @@ footer{font-size:.9rem;color:var(--muted)}
 <footer>All sounds are synthetic. Read the studies in the <a href="https://github.com/ragesoss/gimme-something-with-a-beat">project repository</a>. Original writing, figures and audio are available under <a href="LICENSE-CC-BY-4.0.txt">CC BY 4.0</a>. Code is available under <a href="LICENSE">GPLv3</a>.</footer>
 <script src="sparse_fits.js"></script>
 <script src="late_strikes.js"></script>
+<script src="bridge_segments.js"></script>
 <script src="fixed_rivals.js"></script>
 <script src="minimum_rivals.js"></script>
 <script src="choose_scores.js"></script>
@@ -754,7 +811,7 @@ law.addEventListener('change', showContact);
 guess.addEventListener('input', showContact);
 showContact();
 function revealStudy() {
-  if (['#fading', '#phase', '#detuning', '#joint', '#calibration', '#duration', '#variation', '#adaptive', '#fixed', '#minimum', '#choose', '#nine', '#eight', '#sparse', '#precision', '#late'].includes(location.hash)) {
+  if (['#fading', '#phase', '#detuning', '#joint', '#calibration', '#duration', '#variation', '#adaptive', '#fixed', '#minimum', '#choose', '#nine', '#eight', '#sparse', '#precision', '#late', '#rewind'].includes(location.hash)) {
     document.getElementById(location.hash.slice(1)).open = true;
   }
 }
@@ -1226,6 +1283,99 @@ document.getElementById('late').addEventListener('toggle',function startLate() {
   el('Next').addEventListener('click', () => { slider.stepUp(); show(); });
   slider.addEventListener('input',show);
   show();
+});
+// Study 2l. Use the same step response as the other bridge demonstrations.
+document.getElementById('rewind').addEventListener('toggle',function startRewind() {
+  if (!this.open) return;
+  this.removeEventListener('toggle',startRewind);
+  const el = id => document.getElementById(id);
+  const actual = new Map([
+    [-11, sparseMotion([1100,0,1000000,1000000,1006500],4)],
+    [-20, sparseMotion([1100,0,1000000,1000000,1008300],4)],
+    [11, sparseMotion([900,0,1014900,1015700,1015200],5.18)]
+  ]);
+  function showPlan() {
+    const read = actual.get(el('rewindNote').value==='2' ? -11 : 11);
+    const dx = el('rewindFirst').valueAsNumber/100;
+    const dy = el('rewindSecond').valueAsNumber/100*Math.sqrt(2*1.17**2-dx**2);
+    const first = read(59787)+dx, weak = first<1900;
+    const next = weak ? 48359 : 31533, second = read(next)+dy;
+    const x = weak ? 218 : 42;
+    el('rewindShort').setAttribute('fill',weak ? '#006a65' : '#b4b6b0');
+    el('rewindLong').setAttribute('fill',weak ? '#b4b6b0' : '#006a65');
+    el('rewindPath').setAttribute('d','M338 56Q'+(338+x)/2+' 5 '+x+' 56l3 -11m-3 11l11 -1');
+    el('rewindSpan').setAttribute('x',(338+x)/2);
+    el('rewindSpan').textContent = 'Back '+((59787-next)/24000).toFixed(3)+' s';
+    el('rewindTitle').textContent = 'Read frame 59787, then go back to '+next;
+    el('rewindX').textContent = dx.toFixed(3);
+    el('rewindY').textContent = dy.toFixed(3);
+    el('rewindFirst').setAttribute('aria-valuetext',dx.toFixed(3)+' counts');
+    el('rewindSecond').setAttribute('aria-valuetext',dy.toFixed(3)+' counts');
+    el('rewindReadings').textContent = first.toFixed(3)+' at 59787 → '+second.toFixed(3)+' at '+next+
+      ' · '+(Math.hypot(dx,dy)/Math.SQRT2).toFixed(3)+' counts RMS';
+    const passes = weak ? .782764*first+.622158*second<1895.296 :
+                          -.794366*first+.582503*second<949.726;
+    el('rewindResult').value = !passes ? 'Unresolved.' : weak ?
+      'Strength below 4.135 per second. Midpoint after the beat.' :
+      'Strength above 5.035 and below 5.29 per second. Midpoint before the beat.';
+  }
+  for (const id of ['rewindNote','rewindFirst','rewindSecond']) el(id).addEventListener('input',showPlan);
+  const rivals = bridgeSegments.map(([slot,ms,d,...hits]) => {
+    const strength = slot<0 ? 4.135 : 5.035;
+    const motion = hits.map(h => sparseMotion([ms,d/1000,...h.map(x => x/100)],strength));
+    return {slot,ms,strength,left:motion[0],right:motion.at(-1)};
+  });
+  function showFixed() {
+    const inputs = [el('lockA'), el('lockB')];
+    const valid = inputs.every(s => s.value!=='' && s.validity.valid);
+    el('lockTable').hidden = !valid;
+    el('lockDetails').textContent = '';
+    if (!valid) {
+      el('fixedMatch').value = 'Choose whole frames from 0 to 59999.';
+      return;
+    }
+    const frames = inputs.map(s => s.valueAsNumber);
+    const beforeFade = Math.max(...frames)<59808;
+    let best = Infinity, match;
+    for (const {slot,ms,strength,left,right} of rivals) {
+      if (beforeFade && slot===-20) continue;
+      const truth = frames.map(actual.get(slot)), a = frames.map(left), b = frames.map(right);
+      const dx = b[0]-a[0], dy = b[1]-a[1], length = dx*dx+dy*dy;
+      const weight = length ? ((truth[0]-a[0])*dx+(truth[1]-a[1])*dy)/length : 0;
+      const t = Math.max(0,Math.min(1,weight));
+      const other = [a[0]+t*dx,a[1]+t*dy];
+      const error = Math.hypot(other[0]-truth[0],other[1]-truth[1])/Math.sqrt(8);
+      if (error<best) {
+        best = error;
+        match = {slot,ms,strength,truth,other};
+      }
+    }
+    const {slot,ms,strength,truth,other} = match;
+    const note = slot===11 ? 'Note 4' : slot===-11 ? 'Note 2' : 'L in slot 20';
+    el('fixedMatch').value = note+' and a rival both fit at '+(beforeFade ? '1' : '1.03')+' count'+
+      (beforeFade ? '' : 's')+' RMS.';
+    const body = el('lockValues');
+    body.replaceChildren();
+    for (const [name,values] of [[note,truth],['Rival',other],['Shared',truth.map((v,i) => (v+other[i])/2)]]) {
+      const row = body.insertRow();
+      row.append(document.createElement('th'));
+      row.cells[0].textContent = name;
+      for (const value of values) row.insertCell().textContent = value.toFixed(3);
+    }
+    el('lockDetails').textContent = 'The rival presses at '+ms+' ms with strength '+strength+
+      ' per second. '+note+' has strength '+(slot<0 ? '4' : '5.18')+
+      '. The shared reply is halfway between the two, '+best.toFixed(4)+' counts RMS from each. Display rounded.';
+  }
+  for (const id of ['lockA','lockB']) el(id).addEventListener('input',showFixed);
+  for (const [id,frame] of [['lockShort',48359],['lockLong',31533]]) {
+    el(id).addEventListener('click', () => {
+      el('lockA').value = 59787;
+      el('lockB').value = frame;
+      showFixed();
+    });
+  }
+  showPlan();
+  showFixed();
 });
 // Study 3i. Width and offset in frames. Both examples have nonzero A
 // at each marked reading. The gain differs only strictly inside the rise.

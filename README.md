@@ -55,6 +55,8 @@ The [notebook](NOTEBOOK.md) connects the six problems and sets out the larger in
 
 [Three frames in the tail](studies/02k-late-pair.md) With the whole note available, two extra readings can settle both strength and timing. [Move one by a single frame](listen.html#late) and a different damper can give the same answers.
 
+[Read the tail first](studies/02l-look-back.md) Let the first reply choose how far back to look. Two readings then recover damping strength through 1.17 counts RMS. [Try any fixed pair](listen.html#rewind) and it can fail at 1.03.
+
 [How faint a new note can four readings reveal?](studies/03a-fresh.md) A ringing A can imitate a fresh attack. Find the exact limit when the old frequencies are uncertain. Then let the drummer miss the beat by a millisecond and try the test on the moving bridge.
 
 [Which string owns the unison?](studies/03b-overlap.md) Two strings at exactly 440 Hz fade at different rates. Find which measurements force a winner, then give each voice an extra amplitude slope and see how one can hide the other.
