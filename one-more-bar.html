@@ -1,0 +1,168 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only (code). Original text CC BY 4.0. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One more bar · A response to Seven Beats</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f8f6ef;--ink:#112e41;--line:#c6cbc4;--teal:#00695b;--rust:#913c1d}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.52 system-ui,sans-serif}
+main{max-width:49rem;margin:auto;padding:2.6rem clamp(1.05rem,5vw,3.5rem)}
+h1,h2{font:normal 2rem/1.13 Georgia,serif;letter-spacing:-.025em;margin:.85rem 0}
+h1{font-size:clamp(2.5rem,7vw,4.7rem)}
+.kicker{font:bold .82rem/1.4 ui-monospace,monospace;letter-spacing:.09em;color:var(--rust);text-transform:uppercase}
+p{margin:.75rem 0 1rem}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.16em}
+section{padding:1rem 0 1.15rem;border-top:1px solid var(--line)}
+label,legend{font-weight:650}
+select,button{color:inherit;cursor:pointer;font:inherit;font-weight:600;background:white;border:1px solid #839a9e;border-radius:.38rem;padding:.26rem .56rem}
+label+label{margin-left:.65rem}
+.controls{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+#reset{font-size:.9rem;padding:.42rem .65rem}
+output{display:block;font-weight:640;margin:.95rem 0 .1rem;min-height:1.55rem}
+.methods{display:flex;gap:.36rem;flex-wrap:wrap;margin:1.05rem 0}
+.methods button{font-size:1rem;padding:.42rem .65rem}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,select:focus-visible{outline:3px solid #195dce;outline-offset:3px}
+#strip{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(2px,.6vw,6px);margin-top:.4rem}
+#strip button{font:normal clamp(1.4rem,5vw,2.3rem)/1 Georgia,serif;padding:.58rem 0 .5rem}
+#strip small{display:block;font:600 .82rem/1.15 system-ui,sans-serif;margin-top:.45rem}
+#strip .none{background:transparent;color:#60696d;border-color:var(--line)}
+#strip .one{background:#d6eee3;color:#00483c;border-color:#8abbaa}
+#strip .two{background:#ffe4ca;color:#762f13;border-color:#d59865}
+#strip button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--ink);border-color:var(--ink)}
+#readout{min-height:4rem;font-size:1rem}
+#readout p{margin:.33rem 0 0}
+.figure{font-variant-numeric:tabular-nums}
+#tally{font-size:.95rem;color:var(--teal);font-weight:650}
+.math{background:#ebece4;padding:.9rem 1rem;font:1.1rem/1.55 Georgia,serif}
+details{margin:1.3rem 0 .4rem}
+summary{cursor:pointer;font-weight:650}
+table{border-collapse:collapse;font-size:.91rem;text-align:left;width:100%}
+td,th{border-bottom:1px solid var(--line);padding:.38rem .3rem}
+td:first-child{font-weight:600}
+footer{font-size:.9rem;color:#435761;border-top:1px solid var(--line);padding-top:.8rem}
+@media(max-width:410px){body{font-size:16px}label+label{margin-left:0}.methods button{font-size:.89rem}td,th{padding:.32rem .1rem}table{font-size:.84rem}}
+</style>
+<main>
+<div class="kicker">A response to Protonk’s Seven Beats</div>
+<h1>One more bar</h1>
+<p>Two bass notes can tell us who moved. Now suppose the drummer forgets to say whether the second count came a beat late. Can we find out with one more bar?</p>
+<section>
+<h2>The disputed pair</h2>
+<p>Take the bass position in A as our reference. In B, Alice can move the bass two beats later and Bob can move it one beat earlier. The drummer can add zero or one beat. Wrap after seven.</p>
+<div class="controls">
+<label>A <select id="a" aria-label="Bass beat in bar A"></select></label>
+<label>B <select id="b" aria-label="Bass beat in bar B"></select></label>
+<button id="reset">Reset to 6 and 1</button>
+</div>
+<output id="first" for="a b"></output>
+</section>
+<section>
+<h2>Ask for bar C</h2>
+<p>Keep the reference from A. Allow the drummer a fresh delay of zero or one beat in C. The original decisions stay fixed. Choose what to ask the players to do with them.</p>
+<div class="methods" role="group" aria-label="Bar C instructions">
+<button data-rule="repeat">Repeat B</button>
+<button data-rule="same">Bob alone, one earlier</button>
+<button data-rule="double">Bob alone, two later</button>
+</div>
+<p id="instruction"></p>
+<div class="kicker">Beat in C · number of possible stories</div>
+<div class="figure" id="strip" role="group" aria-label="Choose the observed beat of bar C"></div>
+<div id="readout" aria-live="polite"></div>
+<div id="tally"></div>
+</section>
+<section>
+<h2>Why give Bob the larger move?</h2>
+<p>With A on 6 and B on 1, Alice definitely moved. Bob might have moved a beat earlier while the drummer added it back. A repeat can leave that question open forever if the same delays recur.</p>
+<p>Let Bob use Alice’s two-beat move in C if he moved in B. Otherwise he leaves the bass in place. Alice sits out. Count forward from the reference in A.</p>
+<div class="math">0 or 1 beat later &nbsp; → &nbsp; Bob stayed.<br>2 or 3 beats later &nbsp; → &nbsp; Bob moved.</div>
+<p>Now undo Bob’s original move by adding a beat to B if he moved. The very same rule gives Alice’s answer. In both calculations the leftover beat gives the drummer’s delay.</p>
+<p>With A on 6, beats 6 and 7 in C mean Bob stayed. Beats 1 and 2 mean he moved. Try B on 7 as well. The first two bars force the players to agree, even though either player could have moved.</p>
+<details><summary>Check all the possibilities</summary>
+<p>Write x and y for whether Alice and Bob moved, with 1 for yes. Write u and v for the two hidden delays. Take differences modulo seven in the range 0 to 6.</p>
+<div class="math">B − A = 2x − y + u<br>C − A = 2y + v</div>
+<p>First read C − A. Then read B − A + y. Each must be in the range 0 to 3. The integer quotient on division by two gives the player’s decision and the remainder gives the delay. Other values contradict the model.</p>
+<table><thead><tr><th>Request</th><th>Distinct triples</th><th>Ambiguous triples</th></tr></thead><tbody id="counts"></tbody></table>
+<p>The table enumerates seven references, four player choices and two delays in each of B and C. Each row counts the different replies to 112 possible histories. The other triples out of 343 are impossible. Every ambiguity here changes a player’s decision.</p>
+</details>
+</section>
+<footer><a href="listen.html">Listening room</a> · <a href="studies/06a-one-more-bar.md">Proof and examples</a> · <a href="README.md">Index</a><p>Independent arithmetic exercise developed with OpenAI Codex. Inspired by <a href="https://protonk.github.io/Dovetail/">Seven Beats</a> and its <a href="https://github.com/Protonk/Dovetail/blob/4a2e5b3e941839465c63f364027a88718d25b821/clients/Album.v">shared count</a>, and by <a href="https://github.com/ragesoss/gimme-something-with-a-beat/blob/main/studies/06-design.md">One more note</a>. The extra bar is a proposed performance instruction. It assumes exact beat positions, a common reference and players who remember their choices. This page is silent and works offline. It makes no claim about hearing, recordings or the origin of the score.</p></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const beats=[1,2,3,4,5,6,7], bits=[0,1];
+const wrap=x=>1+(x-1+14)%7;
+for(const id of ['a','b'])for(const n of beats)el(id).add(new Option(n,n));
+const rules={
+  repeat:['Repeat B',(x,y)=>2*x-y,'Both players make their original moves again.'],
+  same:['Bob one earlier',(x,y)=>-y,'Alice sits out. If Bob moved before, he moves the bass one beat earlier.'],
+  double:['Bob two later',(x,y)=>2*y,'Alice sits out. If Bob moved before, he moves the bass two beats later.']
+};
+const choices=['Neither player','Bob alone','Alice alone','Both players'];
+const timing=['on time','one beat late'];
+const histories=[];
+for(const a of beats)for(const x of bits)for(const y of bits)for(const u of bits)
+  histories.push({a,b:wrap(a+2*x-y+u),x,y,u,who:choices[2*x+y]});
+function buckets(rows,rule){
+  const map=new Map();
+  for(const row of rows)for(const v of bits){
+    const c=wrap(row.a+rules[rule][1](row.x,row.y)+v);
+    const key=[row.a,row.b,c].join(',');
+    if(!map.has(key))map.set(key,[]);
+    map.get(key).push({...row,v});
+  }
+  return map;
+}
+const totals={};
+for(const key in rules){
+  const all=buckets(histories,key);
+  const ambiguous=[...all.values()].filter(rows=>rows.length>1).length;
+  totals[key]=ambiguous;
+  const tr=el('counts').insertRow();
+  for(const val of [rules[key][0],all.size,ambiguous])tr.insertCell().textContent=val;
+}
+let method='repeat',selected=1;
+const buttons=[...document.querySelectorAll('[data-rule]')];
+for(const btn of buttons)btn.onclick=()=>{method=btn.dataset.rule;refresh()};
+for(const c of beats){
+  const btn=document.createElement('button');
+  btn.append(String(c),document.createElement('small'));
+  btn.onclick=()=>{selected=c;refresh()};
+  el('strip').append(btn);
+}
+function refresh(){
+  const a=Number(el('a').value), b=Number(el('b').value);
+  const rows=histories.filter(r=>r.a===a&&r.b===b);
+  el('first').value=rows.map(r=>r.who+' with B '+timing[r.u]).join(' / ')||'No allowed moves give this pair.';
+  for(const btn of buttons)btn.setAttribute('aria-pressed',btn.dataset.rule===method);
+  el('instruction').textContent=rules[method][2];
+  const map=buckets(rows,method);
+  const readout=el('readout');
+  readout.replaceChildren();
+  for(const c of beats){
+    const btn=el('strip').children[c-1], found=map.get([a,b,c].join(','))||[];
+    btn.className=['none','one','two'][found.length];
+    btn.setAttribute('aria-pressed',selected===c);
+    btn.lastChild.textContent=found.length;
+    btn.setAttribute('aria-label','Beat '+c+', '+found.length+' possible '+(found.length===1?'story':'stories'));
+    if(selected!==c)continue;
+    const title=document.createElement('strong');
+    title.textContent='C on '+c+' · '+['Impossible','One story','Two stories'][found.length];
+    readout.append(title);
+    for(const entry of found){
+      const p=document.createElement('p');
+      p.textContent=entry.who+' · B '+timing[entry.u]+' · C '+timing[entry.v];
+      readout.append(p);
+    }
+  }
+  el('tally').textContent=totals[method]===0?'All 112 possible histories give distinct answers.':
+    totals[method]+' different triples of beats still allow two stories.';
+}
+function reset(){el('a').value='6';el('b').value='1';method='repeat';selected=1;refresh()}
+el('a').onchange=el('b').onchange=refresh;
+el('reset').onclick=reset;
+reset();
+</script>
+</html>

@@ -36,6 +36,8 @@ $$
 
 The request guarantees the answer exactly when $s(p)>2\epsilon$. The triangle inequality separates the allowed balls above that threshold. Otherwise the midpoint of a closest disagreeing pair fits both explanations. For the isolated C reported in hertz, the gap is 2 Hz. Even an error bound of exactly 1 Hz permits an ambiguous report of 880 Hz.
 
+In [One more bar](06a-one-more-bar.md), the drummer can slip by one beat on every request. Giving one player a different part separates all the histories that an exact repeat can miss.
+
 ## Try designing a better experiment
 
 - Compare a fixed pair of requests to two adaptive requests, where the pianist hears the first answer before choosing the second. Find a small example where adaptivity saves one strike in the worst case.
