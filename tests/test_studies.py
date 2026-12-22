@@ -127,7 +127,7 @@ class PublicationTests(unittest.TestCase):
         for stem, source in (("strings", render.figure), ("beats", render.beats_figure),
                              ("timing", render.timing_figure), ("drift", render.drift_figure),
                              ("overlap", render.overlap_figure), ("contact", render.contact_figure),
-                             ("phase", render.phase_figure),
+                             ("phase", render.phase_figure), ("detuning", render.detuning_figure),
                              ("bridge", render.bridge_figure)):
             svg = (render.ROOT/"figures"/(stem+".svg")).read_text(encoding="utf-8")
             ElementTree.fromstring(svg)

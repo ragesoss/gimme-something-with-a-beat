@@ -175,6 +175,8 @@ A second recording can help in two different ways. It might supply the undisturb
 
 In [the two-sample experiment](03d-phase.md) the listener knows where to look for a gradual press. Two readings four cycles apart can distinguish it from a sudden touch. Can a pair chosen before we know the time of contact narrow the drummer's window on this moving bridge?
 
+[Try two readings a quarter cycle apart](03f-bridge-probes.md) on these same fading notes.
+
 *Research note developed with OpenAI Codex. Independent checks and counterexamples are welcome.*
 
 [The previous seven notes](02c-damper.md) · [Tests](../tests/test_fading.py) · [Notebook](../NOTEBOOK.md) · [Index](../README.md)

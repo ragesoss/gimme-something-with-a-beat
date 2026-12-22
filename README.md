@@ -49,6 +49,10 @@ The [notebook](NOTEBOOK.md) connects the six problems and sets out the larger in
 
 [Which two samples would you keep?](studies/03d-phase.md) An exact reading can leave a damper change ambiguous. Two noisy readings taken four cycles apart can settle it. Try moving one by a single frame.
 
+[What if the two strings are slightly out of tune?](studies/03e-detuning.md) A pitch uncertainty of 0.022 cent can defeat every pair. Keep one more reading to catch the return of a vibration between samples.
+
+[What can a quarter of a cycle tell us?](studies/03f-bridge-probes.md) Try those three readings on the moving bridge. Two contacts 200 ms apart still fit. A different pair puts both notes within 65 ms of one estimate.
+
 [Forty samples and a disputed note](studies/05a-transfer.md) Use 36 readings on other music to locate the four resonances. Find how far the tuning can move before a fresh tone becomes optional in the remaining four readings. Then give a second listener [every possible frequency for each resonance](studies/05b-joint.md) and see what disappears when the lists travel separately.
 
 ## Listen and reproduce

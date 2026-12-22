@@ -544,12 +544,57 @@ def phase_figure():
     yield '</g></svg>'
 
 
+def detuning_figure():
+    """The 440 Hz phase reference and the two frames bracketing its return."""
+    from contact import RATE
+    from detuning import THREE
+    from fractions import Fraction
+    last, right, left = THREE
+    earlier = last-Fraction(4*RATE, 440)
+    part = earlier-left
+
+    def x(frame):
+        return 88+828*float(frame-earlier)/(last-float(earlier))
+
+    def y(frame):
+        return 169-47*math.cos(math.tau*440*float(frame-last)/RATE)
+
+    yield '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="532" viewBox="0 0 1000 532">'
+    yield '<title>Four nominal cycles span 218 and two elevenths frames</title>'
+    yield '<rect width="1000" height="532" rx="14" fill="#faf6ed"/>'
+    yield '<g font-family="DejaVu Sans,sans-serif" fill="#142d32" font-size="18">'
+    yield '<text x="42" y="46" font-size="26" font-weight="bold">Where was the string four cycles ago?</text>'
+    yield '<text x="42" y="79">Phase reference at 440 Hz, with a crest placed at the later reading</text>'
+    yield '<path d="M42 169H958" stroke="#b8c1ba"/>'
+    points = [f"{x(i):.2f},{y(i):.2f}" for i in range(left-11, last+11)]
+    yield f'<polyline points="{" ".join(points)}" fill="none" stroke="#00756e" stroke-width="3.5"/>'
+    yield '<path d="M88 122V247H916V122" stroke="#496868" fill="none" stroke-dasharray="4 4"/>'
+    yield '<circle cx="88" cy="122" r="7" fill="#a64421"/><circle cx="916" cy="122" r="7" fill="#142d32"/>'
+    yield '<text x="88" y="274" text-anchor="middle" fill="#a64421">Earlier</text>'
+    yield f'<text x="916" y="274" text-anchor="middle">{last}</text>'
+    yield '<text x="502" y="274" text-anchor="middle" font-weight="bold">218 + 2/11 frames</text>'
+    yield '<rect x="41" y="303" width="918" height="194" rx="10" fill="#f3e9d3"/>'
+    yield '<text x="78" y="343" font-weight="bold">Zoom in on the earlier frame</text>'
+    mark = 96+440*float(part)
+    yield '<path d="M96 405H536M96 393V417M536 393V417" stroke="#142d32" stroke-width="3"/>'
+    yield f'<path d="M{mark} 379V451" stroke="#a64421" stroke-width="3"/>'
+    yield f'<circle cx="{mark}" cy="405" r="7" fill="#a64421"/>'
+    yield f'<text x="{mark}" y="374" text-anchor="middle" fill="#a64421">{float(earlier):.3f}</text>'
+    for pos, frame in ((96, left), (536, right)):
+        yield f'<text x="{pos}" y="446" text-anchor="middle">{frame}</text>'
+    yield '<text x="616" y="368" font-weight="bold">Interpolate</text>'
+    yield f'<text x="616" y="406">{-THREE[left]}/11 of frame {left}</text>'
+    yield f'<text x="616" y="442">+ {-THREE[right]}/11 of frame {right}</text>'
+    yield '</g></svg>'
+
+
 def main():
     for name, signal in clips():
         with wave.open(str(ROOT/"audio"/(name + ".wav")), "wb") as f:
             f.setparams((1, 2, RATE, 0, "NONE", "PCM"))
             f.writeframes(struct.pack(f"<{len(signal)}h", *signal))
     (ROOT/"figures"/"bridge.svg").write_text("\n".join(bridge_figure()) + "\n", encoding="utf-8")
+    (ROOT/"figures"/"detuning.svg").write_text("\n".join(detuning_figure()) + "\n", encoding="utf-8")
     (ROOT/"figures"/"phase.svg").write_text("\n".join(phase_figure()) + "\n", encoding="utf-8")
     (ROOT/"figures"/"contact.svg").write_text("\n".join(contact_figure()) + "\n", encoding="utf-8")
     (ROOT/"figures"/"overlap.svg").write_text("\n".join(overlap_figure()) + "\n", encoding="utf-8")

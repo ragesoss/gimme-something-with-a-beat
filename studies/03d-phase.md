@@ -116,6 +116,8 @@ This is a deliberately narrow example. Tighten the phase error to 0.099 degrees 
 
 The four-cycle subtraction depends on the pitches, and our choice of frames depends on the midpoint. How much detuning or timing uncertainty can the pair tolerate? If different tunings give different ellipsoids, the union need no longer be convex. That is where a single weighted sum may start throwing away evidence.
 
+[Let the strings move independently](03e-detuning.md) and see when every pair can fail.
+
 *Research note developed with OpenAI Codex. All sounds are synthetic. No recorded piano was tested.*
 
 [Damper contact](03c-contact.md) · [One more note](06-design.md) · [Index](../README.md)

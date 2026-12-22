@@ -76,11 +76,15 @@ In the [four-reading test](studies/03a-fresh.md), knowing an interval of possibl
 
 [Which two samples would you keep?](studies/03d-phase.md) asks what survives when the phases have to be inferred. In one example a reading near the start of the note resolves a question that the entire 20 ms press leaves open. What timing and tuning uncertainty could the simpler four-cycle subtraction survive?
 
+[Allowing the tuning to vary](studies/03e-detuning.md) makes the difference between two readings and three. Linear interpolation gives useful weights because the nominal vibration returns between two samples. Could one set of weights survive uncertainty about the midpoint as well?
+
 ## Can the end of a note identify its source?
 
 In [the damped bridge](studies/02c-damper.md) an entire tail can belong to two instruments. They disagree about the motion leading into it. One well-placed earlier reading separates them in clip 5. There are also preparations for which both past and future agree. If a listener can save only a few moments before contact, how should they choose them when they have only a rough beat and the sound is already fading?
 
 [Which string, and when?](studies/02d-fading.md) shows how much can still be learned when the change time is unknown. With unequal natural losses a before spectrum and an after spectrum can recover a tuning even if the recording of the change itself is lost. What kinds of movement between tracks would make their difference unreliable?
+
+[A quarter cycle](studies/03f-bridge-probes.md) gives a way to spend two more readings inside the drummer’s window. The pair narrows the window on both generated notes. How much of that improvement could be guaranteed before we hear the hammer strike?
 
 ## A page to add
 
