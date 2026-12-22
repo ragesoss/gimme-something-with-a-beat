@@ -96,6 +96,8 @@ In [the damped bridge](studies/02c-damper.md) an entire tail can belong to two i
 
 [Can one press date another?](studies/02g-calibration.md) gives two earlier performances that put the very same target readings on opposite sides of the beat. A third permits both extremes even if damping strength stays fixed. Which other observations could test how much that strength actually changes from press to press?
 
+[How steady was the damper?](studies/02h-variation.md) measures the difference between two presses and shows how to check a group of disputed notes at random. A particular unchecked press can still surprise us. If only some recordings have a cleaner copy, what would make them representative of the passages we most want to understand?
+
 ## A page to add
 
 Give the listener a question. Write down two possible instruments or performances. Say what the listener observes and what is withheld. Prove where the answers coincide or separate. Change one assumption. Include the example that defeated your first idea.

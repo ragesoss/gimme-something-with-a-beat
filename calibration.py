@@ -71,11 +71,11 @@ EARLIER = (-134179, -65236, 54758, 92929, 96574, -101595, -321810, 77060, 510951
 CUT = {PROFILE: 1000, LOW: -4833, HIGH: -4357, AFTER: 7, LATER: 6, BEFORE: 1, EARLIER: 3}
 
 
-def excludes(row, counts, rms):
+def excludes(row, counts, rms, *, cut=None):
     """Even the largest allowed increase in this score falls short of its cut."""
     if len(counts) != len(FRAMES) or rms < 0:
         raise ValueError("supply fourteen counts and a nonnegative error budget")
-    gap = CUT[row]*UNIT-dot(row, counts)
+    gap = (CUT[row] if cut is None else cut)*UNIT-dot(row, counts)
     return gap > 0 and gap**2 > len(counts)*Q(rms)**2*dot(row, row)
 
 
@@ -163,16 +163,21 @@ def checks():
             (minimum, 2), (5500, 4), (7000, 5), (9500, 5), (12000, 0))
 
 
-def certify():
-    """Verify each cut independently of the particular counts in the study."""
+def verify(boxes, cuts):
+    """Check the noiseless lower bound for each region against its score cut."""
     results = {}
-    for index, weights, start, stop, grid in checks():
+    for index, weights, start, stop, grid in boxes:
         least = min(lower(index, weights, start, stop, a, b, step)
                     for (a, step), (b, _) in zip(grid, grid[1:]))
-        if least <= CUT[weights]:
+        if least <= cuts[weights]:
             raise ValueError(f"insufficient margin for {index}, {start}, {stop}, {grid}")
         results[index, weights] = least
     return results
+
+
+def certify():
+    """Verify each cut independently of the particular counts in the study."""
+    return verify(checks(), CUT)
 
 
 if __name__ == "__main__":

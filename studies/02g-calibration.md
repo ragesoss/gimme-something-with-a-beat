@@ -193,6 +193,8 @@ Try collecting two references with the first and second lines of counts at five 
 
 The [three-reading experiment](03g-joint-press.md) uses readings close to the change to learn its timing and shape at a given strength. Could a few such readings on ordinary earlier notes let us measure the variation in strength separately from the player's timing?
 
+[How steady was the damper?](02h-variation.md) bounds the actual variation between these two references and asks what a random check of earlier performances buys us.
+
 *Research note developed with OpenAI Codex. All motions and error examples are synthetic. No recorded piano was tested.*
 
 [Choose before the hammer strikes](02f-before.md) · [Album problem](05-album.md) · [Notebook](../NOTEBOOK.md) · [Index](../README.md)

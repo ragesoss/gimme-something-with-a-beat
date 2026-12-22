@@ -34,6 +34,15 @@ select{font:inherit;color:var(--ink);background:white;border:1px solid #899995;p
 #albumPlot{display:block;width:100%;max-width:610px;margin:1rem auto}
 #calibration select{width:100%}
 #albumEvidence{margin-top:.4rem;color:var(--muted)}
+#auditGrid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:530px;margin:1rem auto;padding:0;list-style:none}
+#auditGrid li{background:#e8e9de;text-align:center;font:bold 1rem/2.2 monospace;color:#435961;border-radius:3px}
+#auditGrid .late{background:#006a65;color:white}
+#auditGrid .early{background:var(--rust);color:white}
+#variation button{font:inherit;padding:.4rem .7rem;border:1px solid var(--ink);background:var(--ink);color:white;cursor:pointer}
+#variation button+button{background:none;color:var(--ink)}
+#variation button:disabled{opacity:.5;cursor:default}
+#drawResult{display:block;margin:.8rem 0}
+#missRisk{color:var(--rust)}
 footer{font-size:.9rem;color:var(--muted)}
 @media(max-width:640px){.row{grid-template-columns:1fr}audio{max-width:460px}}
 </style>
@@ -186,6 +195,22 @@ footer{font-size:.9rem;color:var(--muted)}
 <output for="reference quality driftLimit" id="albumResult"></output>
 <p id="albumEvidence"></p>
 <p>The green bar encloses all fitting midpoints. An open circle excludes that end. A gradual press starts 10 ms before its midpoint. <a href="studies/02g-calibration.md">See the readings and the calculation</a>.</p>
+</details>
+<h2>How many presses should we check?</h2>
+<p>Imagine twenty variations on the two softer notes above. Every note can give the same fourteen counts. For some notes we can recover a cleaner copy. Can we say how many presses fall on the same side of the beat?</p>
+<details id="variation"><summary>Try a twenty-note album</summary>
+<p>Decide how many exceptions to allow. If every checked note puts the damping strength in the same range, claim that all but that many notes belong to it. If the checks disagree, make no claim.</p>
+<div class="row"><label for="outsiders">Exceptions allowed</label>
+<select id="outsiders"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+<div class="row"><label for="inspected">Notes checked · <span id="checkCount">12</span> of 20</label>
+<input type="range" id="inspected" min="6" max="20" value="12"></div>
+<p><output id="missRisk" for="outsiders inspected"></output> <span id="requiredChecks"></span></p>
+<p>Here the album has one more early press than you allow. See all twenty answers below. Only the solid tiles enter the decision. E means early and L means late.</p>
+<ol id="auditGrid" aria-label="Twenty press midpoints in track order"></ol>
+<button type="button" id="drawChecks">Draw again</button>
+<button type="button" id="missChecks">Show a miss</button>
+<output id="drawResult" for="outsiders inspected drawChecks missChecks"></output>
+<p>The percentage counts false claims across all random draws, including draws with no decision. On this album every claim the rule makes is wrong. <a href="studies/02h-variation.md">Why twelve checks suffice with two exceptions</a>.</p>
 </details></section>
 <section><b>03 &nbsp; / &nbsp; Duration</b><h2>Ten short notes</h2><p>Listen to the error left by a tone a quarter hertz too high. In the second half the rival gets to reset its phase and level every 200 ms.</p>
 <div class="row"><label for="t12">One fit, then ten</label><audio id="t12" controls preload="metadata" src="audio/03-residual.wav"></audio></div>
@@ -473,7 +498,7 @@ law.addEventListener('change', showContact);
 guess.addEventListener('input', showContact);
 showContact();
 function revealStudy() {
-  if (['#fading', '#phase', '#detuning', '#joint', '#calibration', '#duration'].includes(location.hash)) {
+  if (['#fading', '#phase', '#detuning', '#joint', '#calibration', '#duration', '#variation'].includes(location.hash)) {
     document.getElementById(location.hash.slice(1)).open = true;
   }
 }
@@ -630,6 +655,61 @@ durationClip.addEventListener('change', showDuration);
 durationNoise.addEventListener('change', showDuration);
 durationTrial.addEventListener('input', showDuration);
 showDuration();
+// Exact counts for twenty notes. At least six are checked, so the smaller
+// group of at most five can never make a unanimous sample.
+const inspected = document.getElementById('inspected');
+const outsiders = document.getElementById('outsiders');
+const missChecks = document.getElementById('missChecks');
+function misses(n, k) {
+  let chance = 1;
+  for (let i = 0; i <= k; i++) chance *= Math.max(0, 20-n-i)/(20-i);
+  return chance;
+}
+function drawAlbum(forceMiss) {
+  const n = Number(inspected.value), k = Number(outsiders.value);
+  const early = new Set([3,9,18,14,6].slice(0,k+1));
+  const order = Array.from({length:20}, (_,i) => i+1);
+  if (forceMiss) {
+    order.sort((a,b) => Number(early.has(a))-Number(early.has(b)));
+  } else {
+    // An illustrative shuffle. The risk above comes from counting every subset.
+    for (let i = 19; i > 0; i--) {
+      const j = Math.floor(Math.random()*(i+1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+  }
+  const sample = new Set(order.slice(0,n));
+  const grid = document.getElementById('auditGrid');
+  grid.replaceChildren();
+  let found = 0;
+  for (let i = 1; i <= 20; i++) {
+    const tile = document.createElement('li');
+    const kind = early.has(i) ? 'early' : 'late';
+    tile.textContent = early.has(i) ? 'E' : 'L';
+    tile.setAttribute('aria-label', 'Note '+i+', '+kind+(sample.has(i)?', checked':', unchecked'));
+    if (sample.has(i)) {
+      tile.className = kind;
+      if (early.has(i)) found++;
+    }
+    grid.appendChild(tile);
+  }
+  document.getElementById('checkCount').textContent = n;
+  let needed = 6;
+  while (misses(needed,k) > 0.05) needed++;
+  document.getElementById('missRisk').value =
+    'Worst chance of a false claim · '+(100*misses(n,k)).toFixed(2)+'%.';
+  document.getElementById('requiredChecks').textContent =
+    'Check at least '+needed+' notes to keep it at or below 5%.';
+  missChecks.disabled = n > 19-k;
+  document.getElementById('drawResult').value = found ?
+    'No claim. The sample includes both early and late presses.' :
+    'False claim. All '+n+' checks say late. The sample missed '+(k === 0 ? 'the early press.' : 'all '+(k+1)+' early presses.');
+}
+inspected.addEventListener('input', () => drawAlbum(false));
+outsiders.addEventListener('change', () => drawAlbum(false));
+document.getElementById('drawChecks').addEventListener('click', () => drawAlbum(false));
+missChecks.addEventListener('click', () => drawAlbum(true));
+drawAlbum(false);
 document.addEventListener('play', event => {
   for (const player of document.querySelectorAll('audio')) {
     if (player !== event.target) player.pause();
