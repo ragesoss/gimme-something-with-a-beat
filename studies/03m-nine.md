@@ -121,6 +121,8 @@ from press_duration import report
 print(nine(lambda i: report(10, (i,))[0]))  # 9.5 ms
 ```
 
+[Six more after two](03n-eight.md) shows how to split the difficult interval and what happens when ten pairs all share the same opening replies.
+
 *Research note developed with OpenAI Codex, including the plans, examples, numerical checks and interactive exercise. The sounds are synthetic.*
 
 [Two readings to choose eight more](03l-choosing.md) · [Notebook](../NOTEBOOK.md) · [Index](../README.md)

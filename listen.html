@@ -59,7 +59,7 @@ select{font:inherit;color:var(--ink);background:white;border:1px solid #899995;p
 #nextFrames small{font-size:.84rem}
 #choiceResult{display:block;color:var(--rust)}
 @media(max-width:370px){#nextFrames{grid-template-columns:repeat(2,1fr)}}
-#nine{max-width:38rem;font-variant-numeric:tabular-nums}
+#nine,#eight{max-width:38rem;font-variant-numeric:tabular-nums}
 .frameSet,.frameActions{display:flex;flex-wrap:wrap;gap:.35rem;margin:.7rem 0}
 #nine button{font:inherit;font-size:1rem;background:white;color:var(--ink);border:1px solid #697973;border-radius:4px;padding:.45rem .6rem;cursor:pointer}
 #nine button[aria-pressed]{min-width:5.7rem}
@@ -68,11 +68,15 @@ select{font:inherit;color:var(--ink);background:white;border:1px solid #899995;p
 #nine button[aria-pressed=false]::before{content:"＋";font-size:.9em}
 #nine .frameActions button{background:var(--ink);color:white}
 #sixScore{color:var(--rust);display:block;margin-top:1rem}
-#nine table{border-collapse:collapse;width:100%;text-align:right}
-#nine th,#nine td{padding:.24rem;border-bottom:1px solid #c6c2b7}
-#nine th:first-child{text-align:left}
-#sixPairs .apart{color:#006a65;font-weight:bold}
-@media(max-width:400px){#nine table{font-size:.9rem}}
+#nine table,#eight table{border-collapse:collapse;width:100%;text-align:right}
+#nine th,#nine td,#eight th,#eight td{padding:.24rem;border-bottom:1px solid #c6c2b7}
+#nine th:first-child,#eight th:first-child{text-align:left}
+#sixPairs .apart,#tenPairs .apart{color:#006a65;font-weight:bold}
+@media(max-width:400px){#nine table,#eight table{font-size:.9rem}}
+#eight select{min-width:5rem}
+#eightPicks{display:flex;flex-wrap:wrap;gap:.7rem}
+#eightPicks label{display:grid;gap:.2rem;font-size:.95rem}
+#eightScore{display:block;margin-top:1rem;color:var(--rust)}
 #precision{--sea:#006a65;--sand:#e1b056;max-width:42rem}
 #precision select{width:100%}
 #precisionBars{display:flex;height:13rem;position:relative;border-top:1px solid #c6c2b7}
@@ -512,7 +516,7 @@ footer{font-size:.9rem;color:var(--muted)}
 <details id="choose"><summary>Can two readings tell us where to look next?</summary>
 <p>Try the same 94 pairs with a listener who can go back in the note. Give the same replies for both presses at frames 22631 and 23831 if you can. Each reply may be off by seven counts.</p>
 <p><label for="choiceCount">Readings per note</label>
-<select id="choiceCount"><option value="10">Ten · 2 then 8</option><option value="9">Nine · 2 then 7</option></select></p>
+<select id="choiceCount"><option value="10">Ten · 2 then 8</option><option value="9">Nine · 2 then 7</option><option value="8">Eight · 2 then 6</option></select></p>
 <label for="choicePair">Choose a pair</label>
 <input id="choicePair" type="range" min="1" max="94" step="1" value="79">
 <output id="choiceLabel" for="choicePair"></output>
@@ -520,15 +524,16 @@ footer{font-size:.9rem;color:var(--muted)}
 <p><label for="sharedContrast">Move from the lowest to the highest shared contrast</label></p>
 <input id="sharedContrast" type="range" min="0" max="100" value="0">
 <output id="choiceRoute" for="choiceCount choicePair sharedContrast"></output>
-<p>Subtract 1.1 times the first reply from the second. Try both rules on pair 79. Only the ten-reading rule changes plans when the contrast crosses −505. Each tile gives the frame and the gap between predictions in counts. A gap above 14 separates the pair.</p>
+<p>Subtract 1.1 times the first reply from the second. Try all three rules on pair 79. Only the ten-reading rule changes plans when the contrast crosses −505. Each tile gives the frame and the gap between predictions in counts. A gap above 14 separates the pair.</p>
 <ul id="nextFrames"></ul>
 </div>
 <output id="choiceResult" for="choiceCount choicePair sharedContrast"></output>
 <p id="choiceAnswer"></p>
-<p><a href="studies/03l-choosing.md">How ten readings work</a> · <a href="studies/03m-nine.md">How to save one more</a></p>
+<p><a href="studies/03l-choosing.md">How ten readings work</a> · <a href="studies/03m-nine.md">How to save one more</a> · <a href="studies/03n-eight.md">How eight work</a></p>
 </details>
 <details id="nine"><summary>Can you separate seven pairs with six readings?</summary>
-<p>Here are seven new pairs of presses. Within each pair the listener can get identical first replies. All seven pairs lead to plan 6 of the nine-reading rule. Choose the same follow-up frames for all of them.</p>
+<p>Here are seven new pairs of presses. Within each pair the listener can get identical first replies. All seven pairs lead to plan 6 of the nine-reading rule. Start by choosing the same follow-up frames for all of them.</p>
+<div id="fixedSix">
 <p><strong>Plan 6</strong> · Press a frame to add or remove it.</p>
 <div class="frameSet" id="planSix"></div>
 <details><summary>Try the other 53 frames from the two rules</summary>
@@ -536,13 +541,32 @@ footer{font-size:.9rem;color:var(--muted)}
 <p id="outsideFrame">Try a frame outside those 60 &nbsp; </p>
 <div class="frameActions"><button type="button" id="clearSix">Clear</button>
 <button type="button" id="restoreSix">Use plan 6</button></div>
+</div>
+<p><label><input type="checkbox" id="splitSix"> Try the eight-reading rule instead</label></p>
+<p id="splitHelp" hidden>Use six frames per pair. Below a contrast of −766 use the new plan 6. At or above −766 use the new plan 7. Both lists come from the same 60 frames.</p>
 <label><input type="checkbox" id="addEighth"> Include one more pair centred at 967 ms</label>
 <output id="sixScore"></output>
 <p>Each row shows the largest gap between predictions on your frames. A gap over 14 counts separates that pair.</p>
 <table><thead><tr><th>Pair</th><th>Frame</th><th>Gap</th><th>Separated?</th></tr></thead>
 <tbody id="sixPairs"></tbody></table>
 <p>Try frame 23310 on its own, then add frame 23285. This checks just seven pairs. The full nine-reading rule covers every press that fits the original counts.</p>
-<p><a href="studies/03m-nine.md">When seven follow-up readings are necessary</a></p>
+<p><a href="studies/03m-nine.md">When seven follow-up readings are necessary</a> · <a href="studies/03n-eight.md">How the split works</a></p>
+</details>
+<details id="eight"><summary>What if ten pairs give the very same first two replies?</summary>
+<p>All twenty performances allow 2349 at frame 22631 and 1785 at frame 23831. Choose the rest together, from the 61 follow-up frames used across the three rules.</p>
+<p>Pairs 1, 2 and 3 force frames <strong>23122, 23176 and 23231</strong>. Can you separate all ten pairs with just two more frames? Each gap must exceed 14 counts.</p>
+<div id="eightPicks">
+<label>Fourth<select id="fourthFrame"></select></label>
+<label>Fifth<select id="fifthFrame"></select></label>
+<label>Sixth<select id="sixthFrame"></select></label>
+</div>
+<output id="eightScore" for="fourthFrame fifthFrame sixthFrame outsideOnly"></output>
+<table><thead><tr><th>Pair</th><th>Best frame</th><th>Gap</th><th>Separated?</th></tr></thead>
+<tbody id="tenPairs"></tbody></table>
+<p>Try 294 and 13249, then add 23667 to complete plan 5. Now look just four samples beyond 23176, outside the list.</p>
+<label><input type="checkbox" id="outsideOnly"> Use just frame 23180 after the two replies</label>
+<p>This tests ten pairs. Separating them all leaves other presses to check.</p>
+<p><a href="studies/03n-eight.md">Why two more frames always miss a pair</a></p>
 </details></section>
 <section><b>04 &nbsp; / &nbsp; Drift</b><h2>Join the two intervals</h2><p>Listen for the first dip in each pair. The third pair brings together the two outer pitches.</p>
 <div class="row"><label for="t13">One cent, one cent, two cents</label><audio id="t13" controls preload="metadata" src="audio/04-path.wav"></audio></div></section>
@@ -567,6 +591,8 @@ footer{font-size:.9rem;color:var(--muted)}
 <script src="choose_scores.js"></script>
 <script src="nine_scores.js"></script>
 <script src="nine_rivals.js"></script>
+<script src="eight_scores.js"></script>
+<script src="eight_rivals.js"></script>
 <script>
 // Clip 5. The full strength interval is checked in damped.py.
 const lookback = document.getElementById('lookback');
@@ -728,7 +754,7 @@ law.addEventListener('change', showContact);
 guess.addEventListener('input', showContact);
 showContact();
 function revealStudy() {
-  if (['#fading', '#phase', '#detuning', '#joint', '#calibration', '#duration', '#variation', '#adaptive', '#fixed', '#minimum', '#choose', '#nine', '#sparse', '#precision', '#late'].includes(location.hash)) {
+  if (['#fading', '#phase', '#detuning', '#joint', '#calibration', '#duration', '#variation', '#adaptive', '#fixed', '#minimum', '#choose', '#nine', '#eight', '#sparse', '#precision', '#late'].includes(location.hash)) {
     document.getElementById(location.hash.slice(1)).open = true;
   }
 }
@@ -1309,7 +1335,7 @@ function compareSchedules() {
 }
 pairNumber.addEventListener('input', compareSchedules);
 compareSchedules();
-// Studies 3l and 3m. The pair controls which replies can be shared. The listener
+// Studies 3l through 3n. The pair controls which replies can be shared. The listener
 // receives only the two replies when choosing the rest of the frames.
 const choiceCount = document.getElementById('choiceCount');
 const choicePair = document.getElementById('choicePair');
@@ -1327,7 +1353,7 @@ function showChoices() {
   choicePair.setAttribute('aria-valuetext', label);
   const predictions = i => [fixedPrediction(i, step, 0), fixedPrediction(i, rise, 16.001)];
   const gap = ([a, b]) => Math.abs(a-b);
-  const {pilot, cuts, plans} = choiceCount.value==='9' ? nineChoices : pressChoices;
+  const {pilot, cuts, plans} = {8:eightChoices, 9:nineChoices, 10:pressChoices}[choiceCount.value];
   const initial = pilot.map(predictions);
   const split = initial.findIndex(pair => gap(pair)>14);
   const result = document.getElementById('choiceResult');
@@ -1380,30 +1406,42 @@ showChoices();
 const sixth = nineChoices.plans[5][0];
 const pool = new Set([pressChoices, nineChoices].flatMap(t => t.plans.flatMap(plan => plan[0])));
 const frameButtons = new Map();
+function gapRow(label, frames, step, rise) {
+  let best = 0, frame = '–';
+  for (const i of frames) {
+    const gap = Math.abs(fixedPrediction(i, step, 0)-fixedPrediction(i, rise, 16.001));
+    if (gap>best) {best=gap; frame=i;}
+  }
+  const tr = document.createElement('tr');
+  const th = document.createElement('th');
+  th.scope = 'row';
+  th.textContent = label;
+  tr.append(th);
+  for (const value of [frame, frames.length ? best.toFixed(3) : '–', best>14 ? 'Yes' : 'No']) {
+    tr.insertCell().textContent = value;
+  }
+  if (best>14) tr.className='apart';
+  return tr;
+}
+function showGaps(body, score, rows, label) {
+  document.getElementById(body).replaceChildren(...rows);
+  const count = rows.filter(row => row.classList.contains('apart')).length;
+  document.getElementById(score).value = label+' · '+count+' of '+rows.length+' pairs separated';
+}
 function scoreSix() {
-  const selected = [...frameButtons].filter(([,b]) => b.getAttribute('aria-pressed')==='true');
-  let count = 0;
+  const split = document.getElementById('splitSix').checked;
+  document.getElementById('fixedSix').hidden = split;
+  document.getElementById('splitHelp').hidden = !split;
+  const selected = [...frameButtons].filter(([,b]) => b.getAttribute('aria-pressed')==='true').map(([i]) => i);
   const cases = document.getElementById('addEighth').checked ? nineRivals : nineRivals.slice(0,7);
-  const rows = cases.map(([,step,rise], j) => {
-    let best = 0, frame = '–';
-    for (const [i] of selected) {
-      const gap = Math.abs(fixedPrediction(i, step, 0)-fixedPrediction(i, rise, 16.001));
-      if (gap>best) {best=gap; frame=i;}
-    }
-    const tr = document.createElement('tr');
-    const label = document.createElement('th');
-    label.scope = 'row';
-    label.textContent = j+1;
-    tr.append(label);
-    for (const value of [frame, selected.length ? best.toFixed(3) : '–', best>14 ? 'Yes' : 'No']) {
-      tr.insertCell().textContent = value;
-    }
-    if (best>14) {tr.className='apart'; count++;}
-    return tr;
+  const rows = cases.map(([[early,late],step,rise], j) => {
+    if (!split) return gapRow(j+1, selected, step, rise);
+    const q = (10*late-11*early)/10;
+    const k = eightChoices.cuts.filter(c => q>=c).length;
+    return gapRow((j+1)+' · Plan '+(k+1), eightChoices.plans[k][0], step, rise);
   });
-  document.getElementById('sixPairs').replaceChildren(...rows);
-  document.getElementById('sixScore').value = selected.length+
-    (selected.length===1 ? ' frame' : ' frames')+' selected · '+count+' of '+rows.length+' pairs separated';
+  const label = split ? '6 frames per pair' : selected.length+(selected.length===1 ? ' frame' : ' frames')+' selected';
+  showGaps('sixPairs', 'sixScore', rows, label);
 }
 function offerFrame(id, i) {
   const button = document.createElement('button');
@@ -1426,7 +1464,30 @@ offerFrame('outsideFrame', 23310);
 document.getElementById('addEighth').addEventListener('change', scoreSix);
 document.getElementById('clearSix').addEventListener('click', () => useFrames([]));
 document.getElementById('restoreSix').addEventListener('click', () => useFrames(sixth));
+document.getElementById('splitSix').addEventListener('change', scoreSix);
 useFrames(sixth);
+// The ten new pairs share the same two replies, even across pairs.
+const forced = [23122, 23176, 23231];
+const options = [...new Set([...pool, ...eightChoices.plans.flatMap(plan => plan[0])])]
+  .filter(i => !forced.includes(i)).sort((a,b) => a-b);
+const further = [...document.querySelectorAll('#eightPicks select')];
+const outsideOnly = document.getElementById('outsideOnly');
+function scoreEight() {
+  for (const el of further) el.disabled = outsideOnly.checked;
+  const extra = further.map(el => Number(el.value)).filter(Boolean);
+  const frames = outsideOnly.checked ? [23180] : [...new Set([...forced, ...extra])];
+  const rows = eightRivals[1].map(([step,rise], j) => gapRow(j+1, frames, step, rise));
+  const label = frames.length===1 ? '1 follow-up frame' : frames.length+' distinct follow-up frames';
+  showGaps('tenPairs', 'eightScore', rows, label);
+}
+further.forEach((el, j) => {
+  el.add(new Option('Skip', ''));
+  for (const i of options) el.add(new Option(i, i));
+  el.value = [294, 13249, ''][j];
+  el.addEventListener('change', scoreEight);
+});
+outsideOnly.addEventListener('change', scoreEight);
+scoreEight();
 document.addEventListener('play', event => {
   for (const player of document.querySelectorAll('audio')) {
     if (player !== event.target) player.pause();

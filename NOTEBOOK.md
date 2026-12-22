@@ -92,6 +92,8 @@ In the [four-reading test](studies/03a-fresh.md), knowing an interval of possibl
 
 [Nine readings, one choice](studies/03m-nine.md) saves another reading by using the first two replies more precisely. One of the plans needs seven follow-up frames even if we let it borrow any other plan’s frames. Could we split the plans differently and use six?
 
+[Six more after two](studies/03n-eight.md) splits the difficult interval. Eight readings are enough and are necessary if we choose the six together from the 61 follow-up frames used so far. Keep the same first two frames and one decision, but allow the whole note. The minimum is now between six and eight. Can we rule out every choice of four follow-ups for one particular pair of opening replies?
+
 ## Can the end of a note identify its source?
 
 In [the damped bridge](studies/02c-damper.md) an entire tail can belong to two instruments. They disagree about the motion leading into it. One well-placed earlier reading separates them in clip 5. There are also preparations for which both past and future agree. If a listener can save only a few moments before contact, how should they choose them when they have only a rough beat and the sound is already fading?
