@@ -8,6 +8,10 @@ Even a piano left to ring can keep time. Two steady tones at 439 and 441 Hz swel
 
 [**Try the opening puzzles**](studies/00-beat.md) · [**Download the listening examples and studies**](https://github.com/ragesoss/gimme-something-with-a-beat/archive/refs/heads/main.zip) · [**Join the investigation**](CONTRIBUTING.md)
 
+[**What changes the answer?**](RESULTS.md) A short guide to the results, the assumptions they need and a [comparison you can run on your own predictions](PROBES.md).
+
+[**One more bar**](studies/06a-one-more-bar.md) Our response to Protonk’s [Seven Beats](https://protonk.github.io/Dovetail/). The drummer can be a beat late and keep it a secret. [Choose what to ask Bob to play.](one-more-bar.html)
+
 ## Can you recover the piano’s tuning from the album?
 
 Imagine an entire album made on one piano. The player strikes different keys in every piece. Sometimes we know the notes, often we don't. Could we recover the tuning of each string, including the three strings struck by a single hammer? Would that help us hear a disputed note in another piece?

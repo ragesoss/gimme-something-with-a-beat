@@ -50,9 +50,15 @@ Start with a synthetic instrument and known performance. Give a reader the exact
 
 A useful return to recorded music would begin with a specific predicted correction and a way to catch false corrections. Keep the target performance separate when learning what the other tracks say. Verify continuity rather than assuming it from an album cover. Test the same reader with the information withheld and supplied. Check disputed notes independently. A closer waveform fit alone cannot decide which keys were struck.
 
+[Compare a fixed choice with a conditional one](PROBES.md) on 8,836 possible pairings of sudden and gradual presses. The example has just two labels. How much does the best request change when we ask for a timing window instead?
+
 ## A shared unknown can help
 
 In [the three-string calculation](studies/02a-three-strings.md#two-bands-one-hammer), either of two hammer profiles can fit one frequency band. The same is true of a second band. Requiring both bands to agree on one unknown fraction of the impulse selects a single tuning in each. The calculation gives a sharp tolerance for disagreement in that fraction. A physical question comes first now. Which, if any, aspects of excitation really do persist across partial orders or repeated notes?
+
+## When can the drummer lose count?
+
+[One more bar](studies/06a-one-more-bar.md) returns to the drummer after Protonk’s [Seven Beats](https://protonk.github.io/Dovetail/). A shared count can settle two players’ decisions. Two unknown one-beat delays still permit full recovery with a different request for the third bar. What other requests work if the players can remember only their own decisions? What if the drummer can be early as well as late?
 
 ## The moment before a note
 
