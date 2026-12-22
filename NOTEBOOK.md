@@ -90,6 +90,8 @@ In the [four-reading test](studies/03a-fresh.md), knowing an interval of possibl
 
 [Two readings to choose eight more](studies/03l-choosing.md) save 16 readings at seven counts of error. Even when either of two plans can follow the same performance, both must work. Could a listener who chooses again after the third reading get by with nine?
 
+[Nine readings, one choice](studies/03m-nine.md) saves another reading by using the first two replies more precisely. One of the plans needs seven follow-up frames even if we let it borrow any other plan’s frames. Could we split the plans differently and use six?
+
 ## Can the end of a note identify its source?
 
 In [the damped bridge](studies/02c-damper.md) an entire tail can belong to two instruments. They disagree about the motion leading into it. One well-placed earlier reading separates them in clip 5. There are also preparations for which both past and future agree. If a listener can save only a few moments before contact, how should they choose them when they have only a rough beat and the sound is already fading?

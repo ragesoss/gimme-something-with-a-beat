@@ -7,7 +7,7 @@ How many extra readings does it take to measure a damper press to within **8 ms*
 * Choose all the frames in advance and it takes [exactly 26](03k-minimum.md).
 * Read two frames, then choose the rest, and **ten in all suffice**.
 
-That saves 16 readings with a single decision. We need a stored note. After the first two replies the listener sometimes goes back almost a second. Whether nine can suffice is open.
+That saves 16 readings with a single decision. We need a stored note. After the first two replies the listener sometimes goes back almost a second. [The next study](03m-nine.md) shows how to save one more reading.
 
 ## Half a count changes the plan
 

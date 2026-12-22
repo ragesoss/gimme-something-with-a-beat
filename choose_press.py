@@ -9,9 +9,10 @@ from pathlib import Path
 from press_duration import CLIPS, FULL, NOISE, report, verify
 
 
-def load():
-    text = Path(__file__).with_name("choose_scores.js").read_text(encoding="utf-8")
-    return json.loads(text.split("const pressChoices = ", 1)[1].strip().removesuffix(";"))
+def load(filename="choose_scores.js", name="pressChoices", parse_float=float):
+    text = Path(__file__).with_name(filename).read_text(encoding="utf-8")
+    data = text.split(f"const {name} = ", 1)[1].strip().removesuffix(";")
+    return json.loads(data, parse_float=parse_float)
 
 
 TABLE = load()
@@ -22,15 +23,15 @@ BANDS = ((1.5, 16), (4, 17.5))
 SCALE = 10**7
 
 
-def branch(early, late):
+def branch(early, late, table=TABLE):
     """Zero-based plan index. At a cut, take the plan on the right."""
     if not isfinite(early) or not isfinite(late):
         raise ValueError("supply two finite pilot readings")
-    return bisect_right(CUTS, (10*late-11*early)/10)
+    return bisect_right(table["cuts"], (10*late-11*early)/10)
 
 
-def frames(index):
-    return PILOT+tuple(PLANS[index][0])
+def frames(index, table=TABLE):
+    return tuple(table["pilot"])+tuple(table["plans"][index][0])
 
 
 def size(weights):
@@ -47,8 +48,13 @@ def passes(rows, values):
 
 def ten(read):
     """Call read(frame) exactly ten times on a stored note. Return ms."""
-    first = tuple(read(i) for i in PILOT)
-    extra, test1, test2 = PLANS[branch(*first)]
+    return estimate(read, TABLE)
+
+
+def estimate(read, table):
+    """Choose a plan once, reusing the exact pilot replies for scoring."""
+    first = tuple(read(i) for i in table["pilot"])
+    extra, test1, test2 = table["plans"][branch(*first, table=table)]
     values = first+tuple(read(i) for i in extra)
     if not all(map(isfinite, values)):
         raise ValueError("supply finite readings")
@@ -57,13 +63,13 @@ def ten(read):
     return 9.5 if passes(test2, values) else 12
 
 
-def short_rules(index, rows):
+def short_rules(index, rows, cuts=CUTS):
     """Sufficient inequalities for a pass, or for ruling out this plan."""
     # The observed contrast Q = p.y lies between the neighbouring cuts.
     # Write w.y = (w+h*p).y - h*Q. Bound the noise on the first term
     # jointly, then take the worse end of the interval for h*Q.
-    lo = CUTS[index-1] if index else None
-    hi = CUTS[index] if index < len(CUTS) else None
+    lo = cuts[index-1] if index else None
+    hi = cuts[index] if index < len(cuts) else None
     for cap, h, weights in rows:
         v = list(weights)
         v[0] -= 1.1*h
@@ -80,16 +86,17 @@ def short_rules(index, rows):
         yield ((0, -1.1), (1, 1)), hi+2.1*NOISE
 
 
-def check(test):
+def check(test, table=TABLE):
     """Bound every short case on its plan and every long case on all plans."""
     short, long = BANDS[test]
-    union = sorted({i for j in range(len(PLANS)) for i in frames(j)})
+    plans = table["plans"]
+    union = sorted({i for j in range(len(plans)) for i in frames(j, table)})
     pos = {i: j for j, i in enumerate(union)}
     above, below = [], []
-    for j, plan in enumerate(PLANS):
-        chosen = frames(j)
+    for j, plan in enumerate(plans):
+        chosen = frames(j, table)
         rows = plan[test+1]
-        rules = list(short_rules(j, rows))
+        rules = list(short_rules(j, rows, table["cuts"]))
         above.append(verify(0, short, rules, frames=chosen, width_factor=120 if test == 0 else 18))
         for cap, _, weights in rows:
             # Negate to check each upper bound with the same lower-bound code.

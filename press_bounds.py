@@ -118,11 +118,14 @@ def check(model, old):
     return samples
 
 
-def marked(pair, old):
+def marked(pair, old, *, shared=()):
     """All frames where these two performances cannot share a reply."""
     if pair[0][1] != 0 or pair[1][1] <= 16:
         raise ValueError("expected durations more than sixteen ms apart")
     a, b = (check(model, old) for model in pair)
+    for i, value in shared:
+        if max(abs(s[i]-value*COUNT_SCALE) for s in (a, b))+ERROR > 7*COUNT_SCALE:
+            raise ValueError("reply outside the shared allowance")
     frames = set()
     for i, (x, y) in enumerate(zip(a, b, strict=True)):
         margin = abs(x-y)-14*COUNT_SCALE
