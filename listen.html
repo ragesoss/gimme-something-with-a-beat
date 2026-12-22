@@ -51,6 +51,14 @@ select{font:inherit;color:var(--ink);background:white;border:1px solid #899995;p
 #gapPlot,#fixedPlot,#minimumPlot{display:block;width:100%;max-width:560px;margin:1rem auto}
 #fixedResult,#pairResult{display:block;color:var(--rust)}
 #fixedEvidence,#pairMidpoints{font-variant-numeric:tabular-nums}
+#choose{max-width:42rem;font-variant-numeric:tabular-nums}
+#nextFrames{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:0;list-style:none}
+#nextFrames li{display:grid;text-align:center;padding:.45rem .15rem;background:#e8e9de;border-radius:3px}
+#nextFrames .apart{background:#006a65;color:white}
+#nextFrames .peak{background:var(--rust)}
+#nextFrames small{font-size:.84rem}
+#choiceResult{display:block;color:var(--rust)}
+@media(max-width:370px){#nextFrames{grid-template-columns:repeat(2,1fr)}}
 #precision{--sea:#006a65;--sand:#e1b056;max-width:42rem}
 #precision select{width:100%}
 #precisionBars{display:flex;height:13rem;position:relative;border-top:1px solid #c6c2b7}
@@ -456,6 +464,22 @@ footer{font-size:.9rem;color:var(--muted)}
 <output id="pairResult" for="pairNumber"></output>
 <p>One schedule failing leaves room for another. The calculation checks every choice of 25, including frames outside these two schedules.</p>
 <p><a href="studies/03k-minimum.md">Why the last pair rules out every remaining choice</a></p>
+</details>
+<details id="choose"><summary>Can two readings tell us where to take the next eight?</summary>
+<p>Try the same 94 pairs with a listener who can go back in the note. Give the same replies for both presses at frames 22631 and 23831 if you can. Each reply may be off by seven counts.</p>
+<label for="choicePair">Choose a pair</label>
+<input id="choicePair" type="range" min="1" max="94" step="1" value="79">
+<output id="choiceLabel" for="choicePair"></output>
+<div id="choiceShared">
+<p><label for="sharedContrast">Move from the lowest to the highest shared contrast</label></p>
+<input id="sharedContrast" type="range" min="0" max="100" value="0">
+<output id="choiceRoute" for="choicePair sharedContrast"></output>
+<p>Subtract 1.1 times the first reply from the second. On pair 79, crossing −505 changes the eight frames below. Each tile gives the frame and the gap between predictions in counts. A gap above 14 separates the pair.</p>
+<ul id="nextFrames"></ul>
+</div>
+<output id="choiceResult" for="choicePair sharedContrast"></output>
+<p id="choiceAnswer"></p>
+<p><a href="studies/03l-choosing.md">Why ten readings work even for presses outside these pairs</a></p>
 </details></section>
 <section><b>04 &nbsp; / &nbsp; Drift</b><h2>Join the two intervals</h2><p>Listen for the first dip in each pair. The third pair brings together the two outer pitches.</p>
 <div class="row"><label for="t13">One cent, one cent, two cents</label><audio id="t13" controls preload="metadata" src="audio/04-path.wav"></audio></div></section>
@@ -476,6 +500,7 @@ footer{font-size:.9rem;color:var(--muted)}
 <script src="sparse_fits.js"></script>
 <script src="fixed_rivals.js"></script>
 <script src="minimum_rivals.js"></script>
+<script src="choose_scores.js"></script>
 <script>
 // Clip 5. The full strength interval is checked in damped.py.
 const lookback = document.getElementById('lookback');
@@ -637,7 +662,7 @@ law.addEventListener('change', showContact);
 guess.addEventListener('input', showContact);
 showContact();
 function revealStudy() {
-  if (['#fading', '#phase', '#detuning', '#joint', '#calibration', '#duration', '#variation', '#adaptive', '#fixed', '#minimum', '#sparse', '#precision'].includes(location.hash)) {
+  if (['#fading', '#phase', '#detuning', '#joint', '#calibration', '#duration', '#variation', '#adaptive', '#fixed', '#minimum', '#choose', '#sparse', '#precision'].includes(location.hash)) {
     document.getElementById(location.hash.slice(1)).open = true;
   }
 }
@@ -1158,6 +1183,71 @@ function compareSchedules() {
 }
 pairNumber.addEventListener('input', compareSchedules);
 compareSchedules();
+// Study 3l. The pair controls which replies can be shared. The listener
+// receives only the two replies when choosing the other eight frames.
+const choicePair = document.getElementById('choicePair');
+const sharedContrast = document.getElementById('sharedContrast');
+function pressEstimate([frames, first, second], values) {
+  const passes = rows => rows.some(([cap, h, weights]) =>
+    weights.reduce((total, a, j) => total+a*values[j]-7*Math.abs(a), 0) > cap);
+  return passes(first) ? 8 : passes(second) ? 9.5 : 12;
+}
+function showChoices() {
+  const [step, rise] = allPairs[Number(choicePair.value)-1];
+  const label = 'Pair '+choicePair.value+' · Step at '+step[0].toFixed(3)+
+    ' ms · Rise centred at '+rise[0].toFixed(3)+' ms';
+  document.getElementById('choiceLabel').value = label;
+  choicePair.setAttribute('aria-valuetext', label);
+  const predictions = i => [fixedPrediction(i, step, 0), fixedPrediction(i, rise, 16.001)];
+  const gap = ([a, b]) => Math.abs(a-b);
+  const {pilot, cuts, plans} = pressChoices;
+  const initial = pilot.map(predictions);
+  const split = initial.findIndex(pair => gap(pair)>14);
+  const result = document.getElementById('choiceResult');
+  const answer = document.getElementById('choiceAnswer');
+  document.getElementById('choiceShared').hidden = split>=0;
+  if (split>=0) {
+    result.value = 'Frame '+pilot[split]+' already separates these presses by '+
+      gap(initial[split]).toFixed(3)+' counts. No shared reply fits.';
+    answer.textContent = 'The listener still takes eight more readings to estimate duration.';
+    return;
+  }
+  // Traverse opposite corners of the rectangle of shared pilot replies.
+  const t = Number(sharedContrast.value)/100;
+  const replies = initial.map(([a,b], j) => {
+    const lo = Math.max(a,b)-7, hi = Math.min(a,b)+7;
+    return lo+(hi-lo)*(j===0 ? 1-t : t);
+  });
+  const q = (10*replies[1]-11*replies[0])/10;
+  const index = cuts.filter(c => q>=c).length;
+  sharedContrast.setAttribute('aria-valuetext', 'Contrast '+q.toFixed(3)+' counts');
+  document.getElementById('choiceRoute').value = 'Replies '+replies.map(x => x.toFixed(3)).join(' and ')+
+    ' · Contrast '+q.toFixed(3)+' · Plan '+(index+1);
+  const plan = plans[index];
+  const extra = plan[0].map(predictions);
+  const gaps = extra.map(gap);
+  const best = gaps.indexOf(Math.max(...gaps));
+  document.getElementById('nextFrames').replaceChildren(...plan[0].map((frame, j) => {
+    const item = document.createElement('li');
+    const value = document.createElement('small');
+    value.textContent = gaps[j].toFixed(3);
+    item.append(String(frame), value);
+    if (gaps[j]>14) item.classList.add('apart');
+    if (j===best) item.classList.add('peak');
+    return item;
+  }));
+  result.value = 'Frame '+plan[0][best]+' separates the pair by '+gaps[best].toFixed(3)+' counts.';
+  // Bring each pair of extra replies as close as their error bounds allow.
+  const estimates = [0,1].map(k => pressEstimate(plan, replies.concat(extra.map(pair => {
+    const x = pair[k], y = pair[1-k];
+    return x+Math.max(-7, Math.min(7, (y-x)/2));
+  }))));
+  answer.textContent = 'Push the eight replies as close together as possible. The listener still gives '+
+    estimates[0]+' ms for the step and '+estimates[1]+' ms for the 16.001 ms rise.';
+}
+choicePair.addEventListener('input', showChoices);
+sharedContrast.addEventListener('input', showChoices);
+showChoices();
 document.addEventListener('play', event => {
   for (const player of document.querySelectorAll('audio')) {
     if (player !== event.target) player.pause();

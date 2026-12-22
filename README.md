@@ -75,6 +75,8 @@ The [notebook](NOTEBOOK.md) connects the six problems and sets out the larger in
 
 [Can 25 readings ever suffice?](studies/03k-minimum.md) Try a schedule that distinguishes 93 pairs of presses. The next pair defeats it and every remaining choice of 25.
 
+[Two readings to choose eight more](studies/03l-choosing.md) Let the first two replies decide where to look next. Ten readings give the same 8 ms guarantee that takes 26 with a fixed schedule.
+
 [Forty samples and a disputed note](studies/05a-transfer.md) Use 36 readings on other music to locate the four resonances. Find how far the tuning can move before a fresh tone becomes optional in the remaining four readings. Then give a second listener [every possible frequency for each resonance](studies/05b-joint.md) and see what disappears when the lists travel separately.
 
 ## Listen and reproduce

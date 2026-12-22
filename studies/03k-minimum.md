@@ -114,6 +114,8 @@ Run `python3 minimum_press.py` from the project directory. The [tests](../tests/
 
 Our argument needs a single schedule that meets all 94 marked sets. With [adaptive readings](03i-adaptive.md#back-to-seven-counts), the early replies might send the listener to different frames on different pairs. Can that freedom save even one reading at seven counts?
 
+We can [use two readings to choose eight more](03l-choosing.md) and save 16. On pair 79 a change of half a count can send us back to the start of the note.
+
 *Research note developed with OpenAI Codex, including the counterexamples, covering argument, numerical checks and interactive comparison. The sounds are synthetic.*
 
 [Which of the 26 readings could you spare?](03j-fixed.md) · [Notebook](../NOTEBOOK.md) · [Index](../README.md)

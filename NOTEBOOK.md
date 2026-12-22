@@ -88,6 +88,8 @@ In the [four-reading test](studies/03a-fresh.md), knowing an interval of possibl
 
 [The minimum is 26](studies/03k-minimum.md) when the frames have to be chosen in advance. A family of 94 pairs forces that many. What if the listener can choose the next frame after each answer? Different pairs could lead to different choices.
 
+[Two readings to choose eight more](studies/03l-choosing.md) save 16 readings at seven counts of error. Even when either of two plans can follow the same performance, both must work. Could a listener who chooses again after the third reading get by with nine?
+
 ## Can the end of a note identify its source?
 
 In [the damped bridge](studies/02c-damper.md) an entire tail can belong to two instruments. They disagree about the motion leading into it. One well-placed earlier reading separates them in clip 5. There are also preparations for which both past and future agree. If a listener can save only a few moments before contact, how should they choose them when they have only a rough beat and the sound is already fading?
