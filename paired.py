@@ -28,31 +28,31 @@ def readings(source, probes=PAIR, gradual=False):
     return samples(name, [start+k for k in LATE]+[start-p for p in probes])
 
 
-def ramp(loss, label, gamma, *, play=None):
+def ramp(loss, label, gamma, *, play=None, forward=False, spread=0):
     """Solve the linear rise with a local power series on each subinterval.
 
-    Forward, return samples and the final state for the player. Backward,
-    propagate all eight basis states at once and return the inverse map.
+    With a player state return audio and the final state. Otherwise propagate
+    eight basis states, returning the inverse map by default or the forward map.
     """
-    reverse = play is None
-    count = 64 if reverse else RISE
+    reverse = play is None and not forward
+    count = 64 if play is None else RISE
     velocity = 4+SITES[label][1]
     dt = Q(-RISE if reverse else RISE, RATE*count)
     # In local time [0, 1], matrix = A + t B. B has just one entry.
-    matrix = dynamics(loss, label, gamma if reverse else 0)
+    matrix = dynamics(loss, label, gamma if reverse else 0, spread)
     slope = -abs(dt)*gamma/count
     b = round(FIXED*slope)
     rows = [tuple((j, round(x*dt*FIXED)) for j, x in enumerate(row) if x)
             for row in matrix]
-    zero = (0,)*(8 if reverse else 1)
-    state = IDENTITY if reverse else tuple((round(x*FIXED),) for x in play)
+    zero = (0,)*(8 if play is None else 1)
+    state = IDENTITY if play is None else tuple((round(x*FIXED),) for x in play)
     audio = []
     for i in range(count):
-        if not reverse:
+        if play is not None:
             audio.append(state[-1][0]/FIXED)
         total = [list(r) for r in state]
         prev, term = zero, state
-        for k in range(1, 25 if reverse else 15):
+        for k in range(1, 25 if play is None else 15):
             nxt = []
             for j, row in enumerate(rows):
                 values = [0]*len(zero)
@@ -68,7 +68,7 @@ def ramp(loss, label, gamma, *, play=None):
                 nxt.append(coeff)
             prev, term = term[velocity], nxt
         state = tuple(map(tuple, total))
-    if reverse:
+    if play is None:
         return state
     return audio, [row[0]/FIXED for row in state]
 

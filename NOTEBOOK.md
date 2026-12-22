@@ -88,6 +88,8 @@ In [the damped bridge](studies/02c-damper.md) an entire tail can belong to two i
 
 [Two readings before the press](studies/02e-pair.md) help time a change even when its shape is uncertain. Moving the quarter-cycle pair exactly 88 cycles earlier loses the timing information it gave us inside the window. Which parts of the slower beating should a listener remember when the damper might come down at any moment?
 
+[Choose before the hammer strikes](studies/02f-before.md) gives a pair that works across a family of tunings and strikes if the final damping strength is already known quite closely. With a wider range even a listener who chooses the second frame after hearing the first can lose the entire advantage. What could an independent passage tell us about the strength of a future press?
+
 ## A page to add
 
 Give the listener a question. Write down two possible instruments or performances. Say what the listener observes and what is withheld. Prove where the answers coincide or separate. Change one assumption. Include the example that defeated your first idea.

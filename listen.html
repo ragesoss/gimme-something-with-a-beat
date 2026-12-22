@@ -28,12 +28,15 @@ input[type=range]{width:100%;accent-color:#00746e}
 output{font-variant-numeric:tabular-nums;font-weight:bold}
 select{font:inherit;color:var(--ink);background:white;border:1px solid #899995;padding:.35em;max-width:100%}
 #pressChart{display:block;width:100%;max-width:640px;margin:1.1rem auto .35rem}
+#hammerPlot{display:block;width:100%;max-width:670px;margin:1rem auto}
+#hammer p{font-variant-numeric:tabular-nums}
+#hammer button{background:var(--ink);color:white;border:0;padding:.5rem .8rem;font:inherit;cursor:pointer}
 footer{font-size:.9rem;color:var(--muted)}
 @media(max-width:640px){.row{grid-template-columns:1fr}audio{max-width:460px}}
 </style>
 </head>
 <body>
-<header><div><b>Listen / 25 examples</b>
+<header><div><b>Listen / 26 examples</b>
 <h1>Gimme Something with a <em>Beat</em></h1>
 <p>Try the questions by ear. Each recording starts only when you press play. Opening another pauses the previous one.</p></div></header>
 <main>
@@ -130,6 +133,27 @@ footer{font-size:.9rem;color:var(--muted)}
 <p id="pairBounds"></p>
 <output id="pairRisk" for="probePair probeClip probeEvent"></output>
 <p>On a gradual press the first contact comes 10 ms before the midpoint. On an abrupt press they coincide. Try shifting both readings by a quarter cycle while keeping the gap fixed.</p>
+</details>
+<h2>Choose before the hammer strikes</h2>
+<p>Two possible performances. The first press builds up over 20 ms, centred at 940 ms. The second arrives suddenly at 1100 ms. The third sound is their difference amplified 90 times.</p>
+<div class="row"><label for="t26">Early · late · difference</label><audio id="t26" controls preload="metadata" src="audio/02-before.wav"></audio></div>
+<details id="hammer"><summary>Try to separate these two performances</summary>
+<p>Keep the same twelve counts after the press. Ask for any two earlier samples. At each frame the recorder replies with the nearest whole count halfway between the two predictions. Can you make either fit miss by more than 25 counts RMS over all fourteen?</p>
+<svg id="hammerPlot" viewBox="0 0 440 166" role="img" aria-label="Largest absolute difference in each five millisecond slice, with the two chosen differences marked. Both are below 91 counts." xmlns="http://www.w3.org/2000/svg">
+<g fill="#142d32" font-size="16"><text x="36" y="16">Difference in counts</text>
+<text x="26" y="44" text-anchor="end">90</text><text x="26" y="89" text-anchor="end">45</text>
+<text x="26" y="134" text-anchor="end">0</text><text x="36" y="158">8 ms</text>
+<text x="228" y="158" text-anchor="middle">449 ms</text><text x="420" y="158" text-anchor="end">890 ms</text></g>
+<path d="M36 39H420M36 84H420M36 129H420" stroke="#b6c6bd"/>
+<path id="peakDifference" stroke="#00746e" stroke-width="2" fill="none"/>
+<g stroke="#faf6ed" stroke-width="1.8"><circle id="mark1" r="6" fill="#994526"/><rect id="mark2" width="12" height="12" fill="#142d32"/></g>
+</svg>
+<p>The curve shows the largest gap in each 5 ms slice. The dot and square show the gaps at your two frames. Use the arrow keys to move one frame at a time.</p>
+<div class="row"><label for="frame1">Dot · <span id="gap1"></span></label><input type="range" min="192" max="21360" value="10432" id="frame1"></div>
+<div class="row"><label for="frame2">Square · <span id="gap2"></span></label><input type="range" min="192" max="21360" value="21313" id="frame2"></div>
+<p><output id="bothErrors" for="frame1 frame2"></output></p>
+<button type="button" id="resetFrames">Restore the chosen pair</button>
+<p>These two presses force at least 80 ms of worst-case error on any pair. The restored pair guarantees at most 82 ms over a family of hammer strikes and tunings when the extra damping is between 7.9 and 8.1 per second and the middle string is touched.</p>
 </details></section>
 <section><b>03 &nbsp; / &nbsp; Duration</b><h2>Ten short notes</h2><p>Listen to the error left by a tone a quarter hertz too high. In the second half the rival gets to reset its phase and level every 200 ms.</p>
 <div class="row"><label for="t12">One fit, then ten</label><audio id="t12" controls preload="metadata" src="audio/03-residual.wav"></audio></div>
@@ -286,6 +310,68 @@ function showPair() {
 }
 for (const control of [probePair,probeClip,probeEvent]) control.addEventListener('change',showPair);
 showPair();
+// Independent floating-point illustration of the two histories in before.py.
+// Integrate only the free motion up to 890 ms, on opening the exercise.
+function earlyMotion(d, kick) {
+  const out = new Float64Array(21361);
+  const scale = Math.PI/24000;
+  let x = [0,0,0,0,...kick,0];
+  for (let frame=0; frame<out.length; frame++) {
+    out[frame] = x[7];
+    let v = x;
+    for (let k=12; k>0; k--) {
+      const [a,b,c,e,f,g,h,j] = v;
+      const r = scale/k;
+      v = [x[0]+880*r*f, x[1]+880*r*g, x[2]+880*r*h, x[3]+880*r*j,
+           x[4]+r*(e-(880-d)*a)-0.5*f/(24000*k),
+           x[5]+r*(e-880*b)-g/(24000*k),
+           x[6]+r*(e-(880+d)*c)-1.5*h/(24000*k),
+           x[7]+r*(a+b+c-880*e)-0.8*j/(24000*k)];
+    }
+    x = v;
+  }
+  return out;
+}
+document.getElementById('hammer').addEventListener('toggle',function startHammer() {
+  if (!this.open) return;
+  this.removeEventListener('toggle',startHammer);
+  const a = earlyMotion(3.004,[10028.28,10192.18,10303.97]);
+  const b = earlyMotion(3.002,[10000,10000,10280.56]);
+  const x = i => 36+384*(i-192)/(21360-192);
+  const gap = i => Math.abs(a[i]-b[i]);
+  const curve = [];
+  for (let i=192; i<=21360; i+=120) {
+    let height = 0;
+    const end = Math.min(i+119,21360);
+    for (let j=i; j<=end; j++) height = Math.max(height,gap(j));
+    curve.push(x((i+end)/2).toFixed(2)+' '+(129-height).toFixed(2));
+  }
+  document.getElementById('peakDifference').setAttribute('d','M'+curve.join('L'));
+  const frames = ['frame1','frame2'].map(id=>document.getElementById(id));
+  function compareFrames() {
+    // Squared residuals on the twelve late counts, rounded for display.
+    let first = 4566.80103, second = 4573.34953;
+    frames.forEach((el,index)=>{
+      const i = Number(el.value), reply = Math.round((a[i]+b[i])/2);
+      const text = (i/24).toFixed(3)+' ms · reply '+reply;
+      document.getElementById('gap'+(index+1)).textContent = text;
+      el.setAttribute('aria-valuetext','frame '+i+', '+text);
+      first += (reply-a[i])**2;
+      second += (reply-b[i])**2;
+      const marker = document.getElementById('mark'+(index+1));
+      marker.setAttribute('transform','translate('+(x(i)-6*index)+' '+(129-gap(i)-6*index)+')');
+    });
+    const rms = value => Math.sqrt(value/14).toFixed(3);
+    document.getElementById('bothErrors').value =
+      'Early press '+rms(first)+' · Late press '+rms(second)+' counts RMS. Both fit.';
+  }
+  frames.forEach(el=>el.addEventListener('input',compareFrames));
+  document.getElementById('resetFrames').addEventListener('click',()=>{
+    frames.forEach(el=>{el.value=el.defaultValue});
+    compareFrames();
+  });
+  compareFrames();
+});
 // Integer settings on either side of the 550 ms tie radii in dominance.py.
 const allowance = document.getElementById('allowance');
 function showUnison() {

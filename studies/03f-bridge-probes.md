@@ -94,6 +94,8 @@ The calculation shares weights across groups of cells, subdividing in time or st
 
 What if the listener must choose the pair before hearing any part of the next note? We would need to say how strongly the hammer excites the touched string. With silence allowed every contact time can sound identical.
 
+[Try a family of hammer strikes](02f-before.md) with the two probes placed before the change. The listener can still learn something even with uncertain tuning.
+
 *Research note developed with OpenAI Codex. The examples, calculations and checks use synthetic bridge motion.*
 
 [Which string, and when?](02d-fading.md) · [Uncertain tuning](03e-detuning.md) · [Index](../README.md)

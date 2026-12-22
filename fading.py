@@ -10,7 +10,7 @@ from fractions import Fraction as Q
 from functools import lru_cache
 from math import sqrt
 
-from damped import (A, B, FIXED, HOP, LABELS, LENGTH, RATE, RMS, ROUNDING, SCALE,
+from damped import (A, B, FIXED, HOP, LABELS, LENGTH, PI, RATE, RMS, ROUNDING, SCALE,
                     Observation, exponential, generator, multiply, upper)
 from transfer import dot, samples
 
@@ -35,11 +35,14 @@ def readings(loss, before=0):
     return samples("02-fading.wav", (start+k for k in offsets))
 
 
-def dynamics(loss, label, gamma):
+def dynamics(loss, label, gamma, spread=0):
+    """Shift d by spread in the three-string matrix, leaving g unchanged."""
     if loss not in PROFILES or (gamma and label.endswith("free")):
         raise ValueError("outside the propagation bounds")
     model, site = SITES[label]
     m = generator(model, site, Q(gamma))
+    m[4][0] += PI*spread
+    m[6][2] -= PI*spread
     for j, rate in enumerate(loss, 4):
         m[j][j] -= rate
     return m

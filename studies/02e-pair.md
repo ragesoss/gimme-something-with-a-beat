@@ -176,6 +176,8 @@ The search uses floating point to propose weights and an approximate left invers
 
 A moving bridge offers two clocks. The fast oscillation tells us how much a 14-frame shift can matter. The slow beating tells us why two readings at the same nominal phase can see very different motion. If an earlier passage gives us uncertain estimates of the four resonances, which spacings still give useful timing information across all those tunings?
 
+[Choose before the hammer strikes](02f-before.md) takes up this question with two ranges of tunings, a positive hammer strike and a calibration of the extra loss.
+
 *Research note developed with OpenAI Codex. All sounds are synthetic. No piano recording was used.*
 
 [One early reading](02d-fading.md) · [A quarter cycle](03f-bridge-probes.md) · [Notebook](../NOTEBOOK.md) · [Index](../README.md)
