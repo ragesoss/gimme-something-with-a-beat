@@ -58,6 +58,8 @@ In [the three-string calculation](studies/02a-three-strings.md#two-bands-one-ham
 
 ## When can the drummer lose count?
 
+[Does a rhythm have an arrow of time?](studies/00a-rhythm.md) Remembering one four-hit count saves two pulses of live listening in a pair of twelve-pulse loops. For a known length of at least six pulses, [two thirds of the circle](studies/00b-window.md) rounded down suffices for the span of the shapes we tally over a full cycle. If we already know all the triples, [three changes](studies/00c-switches.md) force a reach of just over a third of an even circle of at least twelve pulses. Is that always enough? Which small set of counts buys the biggest reduction in the history needed for the next attack?
+
 [One more bar](studies/06a-one-more-bar.md) returns to the drummer after Protonk’s [Seven Beats](https://protonk.github.io/Dovetail/). A shared count can settle two players’ decisions. Two unknown one-beat delays still permit full recovery with a different request for the third bar. What other requests work if the players can remember only their own decisions? What if the drummer can be early as well as late?
 
 ## The moment before a note
@@ -75,6 +77,18 @@ In the [four-reading test](studies/03a-fresh.md), knowing an interval of possibl
 ## What if two notes share a harmonic?
 
 [Which string owns the unison?](studies/03b-overlap.md) separates two questions about an overlapping band. Which string has more power among the two modelled voices? Does one account for more power than everything left after subtracting it from the measured sound? Close to a tie, even a small measurement error can give different answers. The unison example shows how the association of each string with its decay rate could be as important to keep as the pitches themselves.
+
+## Can a slide tell us how long a note lasted?
+
+[Which string is still ringing?](studies/03o-ringing.md) keeps the pitch path, onset and end together. In a twelve-gesture example, eighteen signed readings and one energy preserve every fit. The duration can be certain while the pitch and both endpoints are still in doubt. The quietest place to check the slide may be before the upper note starts.
+
+[How far can a pitch bend hide the end of a note?](studies/03p-bend.md) brackets the first possible change in duration between 4.060 and 4.061 Hz of freedom in the upper partial. Near that limit, [one sample of the low D](listen.html#bend) can settle the duration. How much does a limit on bar speed help? Which other partials constrain the old string enough to rule out a false pick at a crossing?
+
+[What should we measure a second time?](studies/03q-reread.md) gives a way to check a new pitch curve against an old report. The part of the predicted sound missing from the report tells us how to weight the samples on a second pass. How many slides can share that reading?
+
+[How much of the slide must we keep?](studies/03r-buffer.md) gives a sharp answer for a held note with unknown phase. Waiting until the end costs 1,430 stored samples. At 65 ms the differences between two proposed starts already tell us which of [sixteen sums](listen.html#buffer) to begin. Can we still choose in time when the bar moves during the attack?
+
+[Was that another pick?](studies/03s-transfer.md) tests a prediction for each action and time. In a synthetic example the listener identifies every hammer-on and mistimes three quarters of them. A common tuning shift and a change in string separation can both matter. Can neighbouring partials constrain them soon enough when we also need to discover the slide?
 
 ## Which instant do we want to hear?
 

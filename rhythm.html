@@ -1,0 +1,220 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only (code). Original text CC BY 4.0. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which way round? · Gimme Something with a Beat</title>
+<style>
+:root{--paper:#fbf8f0;--ink:#102f34;--muted:#496264;--line:#cdd3c7;--a:#006959;--b:#a33d1a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:51rem;margin:auto;padding:clamp(1rem,4vw,2rem)}
+main a{color:var(--a);text-underline-offset:.18em}
+.eyebrow{font:650 .8rem/1.5 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--b)}
+h1,h2{font:normal clamp(2.45rem,7vw,4.8rem)/1.08 Georgia,serif;letter-spacing:-.035em;margin:.3rem 0 .65rem}
+h2{font-size:clamp(1.8rem,5vw,2.5rem)}
+p{margin:.45rem 0 .85rem}
+.options,.row,.step{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.row{justify-content:space-between;border-block:1px solid var(--line);padding:.8rem 0;margin:.9rem 0}
+main button{background:transparent;color:inherit;min-height:44px;border:1px solid #8b9d99;border-radius:.32rem;padding:.4rem .8rem;font:600 .96rem/1.2 system-ui,sans-serif;cursor:pointer}
+main button:hover{background:#e4ede6}
+main button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+:focus-visible{outline:3px solid #2768c5;outline-offset:3px}
+.rings,.forecast{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;text-align:center}
+figure{margin:0;color:var(--a)}
+figure+figure{color:var(--b)}
+svg.dial{display:block;width:100%;max-width:19rem;margin:0 auto}
+.dial text{fill:var(--muted);font:500 13px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;font-variant-numeric:tabular-nums}
+.dial .origin{font-weight:800;fill:var(--ink)}
+.dial .orbit{stroke:var(--line);fill:none}
+.dial .arc{stroke:currentColor;stroke-width:5;stroke-linecap:round;fill:none}
+.dial .shape{fill:currentColor;fill-opacity:.13;stroke:currentColor;stroke-width:2.5;stroke-linejoin:round}
+.dial .slot{stroke:currentColor;stroke-width:2;fill:var(--paper)}
+.dial .hit{fill:currentColor}
+.dial .target{fill:none;stroke:var(--ink);stroke-width:2.5}
+.dial .miss{stroke-dasharray:4 3}
+figcaption{font-size:.96rem}
+figcaption b{font:normal clamp(1.3rem,4.5vw,1.65rem)/1.2 Georgia,serif}
+figcaption span{display:block;color:var(--muted)}
+.step{justify-content:center;margin:.95rem 0 .45rem;gap:.9rem}
+.step button{font-size:1.3rem;min-width:46px}
+.step span{min-width:6.5em;text-align:center;font-variant-numeric:tabular-nums}
+#mask,.recent{font:600 1.22rem/1.5 ui-monospace,monospace;letter-spacing:.16em}
+#mask{display:block;letter-spacing:.09em;color:var(--ink)}
+#key{color:var(--muted);font-size:.92rem;text-align:center}
+#report{padding:.85rem 1rem;background:#e7ede6;border-left:4px solid var(--a);margin:1rem 0}
+section,footer{border-top:1px solid var(--line);padding:1.05rem 0;margin-top:1.4rem}
+section .row{border:none;margin:0;padding:0}
+label{font-weight:600}
+input[type=range]{width:100%;height:2.6rem;accent-color:var(--a);margin:0}
+.forecast{font-weight:650;margin:.4rem 0 .9rem;font-variant-numeric:tabular-nums}
+#left{color:var(--a)}
+#right{color:var(--b)}
+footer{font-size:.94rem}
+@media(max-width:540px){
+  body{font-size:16px}
+  .options{flex:auto}
+  main button{padding:.4rem .56rem}
+  .options button{flex:1}
+  .row{gap:.75rem}
+  .dial text{font-size:17px}
+  figcaption{font-size:.86rem}
+  .rings{margin-inline:-.6rem}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">Rhythm · 12 pulses</div>
+<h1>Which way round?</h1>
+<p>One loop runs forwards, the other backwards. Turn the same shape around both circles. How many times does it land entirely on hits?</p>
+<div class="row">
+  <div class="options" role="group" aria-label="Choose loops">
+    <button id="six" aria-pressed="true">Six hits</button>
+    <button id="three" aria-pressed="false">Three hits</button>
+  </div>
+  <div class="options" role="group" aria-label="Compare tests">
+    <button id="before" aria-pressed="true">Triangle</button>
+    <button id="after" aria-pressed="false">Fourth hit</button>
+  </div>
+</div>
+<noscript>Turn on JavaScript to count the shapes, or read the linked study below.</noscript>
+<div class="rings">
+  <figure>
+    <svg class="dial" viewBox="-122 -122 244 244" role="img"></svg>
+    <figcaption id="tallyA"></figcaption>
+  </figure>
+  <figure>
+    <svg class="dial" viewBox="-122 -122 244 244" role="img"></svg>
+    <figcaption id="tallyB"></figcaption>
+  </figure>
+</div>
+<div class="step">
+  <button id="back" aria-label="Previous pulse">←</button>
+  <span id="start" role="status" aria-atomic="true"></span>
+  <button id="next" aria-label="Next pulse">→</button>
+</div>
+<p id="key"><span id="mask"></span>Filled dots are hits. The arc spans the window. Each x requires a hit. Each ? allows a hit or a rest.</p>
+<p id="report" aria-live="polite"></p>
+<section>
+<h2>What comes next?</h2>
+<p>Suppose you lose your place. Here’s the end of a passage you just heard. Drag left to forget a few pulses or right to remember more. Each dot here means a rest.</p>
+<div class="row"><label for="length">Last <span id="width"></span></label><span id="history" class="recent"></span></div>
+<input id="length" type="range" min="1" max="11" value="5">
+<div class="forecast" aria-live="polite"><span id="left"></span><span id="right"></span></div>
+<p id="verdict" aria-live="polite"></p>
+</section>
+<footer><a href="studies/00a-rhythm.md">Read the study</a> · <a href="studies/00b-window.md">Why two thirds?</a> · <a href="studies/00c-switches.md">Turn a hit into a change</a> · <a href="rhythm.py">Check the counts</a></footer>
+</main>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const points = Array.from({length:12}, (_,i) => i);
+  const examples = [
+    {names:"AB", loops:["x...xx.xxx..","x...x..xxx.x"], first:7,
+     masks:["xxx??","xxx?x"], labels:["Triangle","Fourth hit"], end:5, recent:5,
+     summary:[
+       "Every triangle gives the same total on A and B, even with the full circle available. Add a fourth hit to test the direction.",
+       "One extra corner separates the loops. Starting at pulse 8, it falls on pulse 12. B has a hit there and A has a rest."
+     ]},
+    {names:"CD", loops:["x..x...x....","x....x...x.."], first:0,
+     masks:["x??x???","x??x???x"], labels:["7 pulses","8 pulses"], end:7, recent:10,
+     summary:[
+       "Here the gaps are 3, 4 and 5 steps. Seven pulses can hold at most two hits. Even the totals for every exact seven-pulse passage agree.",
+       "Eight pulses can hold three hits. Starting on pulse 1, the shape picks out gaps of 3 then 4 in C. D takes those gaps in reverse order."
+     ]}
+  ];
+  let example, extended, start;
+  const xy = (i,r) => [r*Math.sin(i*Math.PI/6), -r*Math.cos(i*Math.PI/6)];
+  const word = (loop,i,n) => (loop+loop).slice(i,i+n);
+  function draw(svg, loop, name, mask, selected) {
+    const targets = selected.map(i => (start+i)%12);
+    const arcStart = xy(start-.28, 95);
+    const arcEnd = xy(start+mask.length-.72, 95);
+    const corners = targets.map(i => xy(i,80).join(",")).join(" ");
+    let image = `<circle class="orbit" r="80"/>
+      <path class="arc" d="M${arcStart} A95 95 0 ${Number(mask.length>6)} 1 ${arcEnd}"/>
+      <polygon class="shape" points="${corners}"/>`;
+    for (const i of points) {
+      const [x,y] = xy(i,80);
+      const [tx,ty] = xy(i,110);
+      const hit = loop[i] === "x";
+      image += `<circle class="slot ${hit?'hit':''}" cx="${x}" cy="${y}" r="6.4"/>`;
+      if (targets.includes(i)) {
+        image += `<circle class="target ${hit?'':'miss'}" cx="${x}" cy="${y}" r="11.3"/>`;
+      }
+      image += `<text class="${i===start?'origin':''}" x="${tx}" y="${ty}">${i+1}</text>`;
+    }
+    svg.innerHTML = image;
+    const positions = points.filter(i => loop[i] === "x").map(i => i+1);
+    svg.setAttribute("aria-label", name + " hits on " + positions.join(", ") +
+      ". Testing pulses " + targets.map(i => i+1).join(", ") + ".");
+  }
+  function inspect(){
+    const mask = example.masks[extended];
+    const selected = points.filter(i => mask[i]==="x");
+    const results = [];
+    document.querySelectorAll("svg.dial").forEach((svg, j) => {
+      const loop = example.loops[j], name = example.names[j];
+      draw(svg,loop,name,mask,selected);
+      const matches = points.filter(i => selected.every(d => loop[(i+d)%12]==="x"));
+      const tally = matches.length + (matches.length===1?" match":" matches");
+      const here = matches.includes(start) ? "Fits here" : "Miss here";
+      byId(j?"tallyB":"tallyA").innerHTML = `<b>${name} · ${tally}</b><span>${here}</span>`;
+      results.push(name+" "+here.toLowerCase()+", "+tally+" in total.");
+    });
+    byId("start").textContent = "Start at "+(start+1);
+    byId("start").setAttribute("aria-label", "Start at "+(start+1)+". "+results.join(" "));
+    byId("mask").textContent = mask;
+  }
+  function forecast(){
+    const k = Number(byId("length").value);
+    const history = word(example.loops[0], (example.end+12-k)%12, k);
+    byId("width").textContent = k + (k===1 ? " pulse" : " pulses");
+    byId("history").textContent = history;
+    const forecasts = example.loops.map((loop,i) => {
+      const next = new Set(points.filter(t => word(loop,t,k)===history).map(t => loop[(t+k)%12]));
+      const verdict = next.size===0?"No match":next.size===2?"Hit or rest":next.has("x")?"Hit":"Rest";
+      byId(i?"right":"left").textContent = example.names[i]+" · "+verdict;
+      return next;
+    });
+    const answers = new Set([...forecasts[0], ...forecasts[1]]);
+    let message;
+    if (answers.size === 1) {
+      message = "This history alone settles the next pulse.";
+    } else if (forecasts.some(next => next.size === 2)) {
+      message = "This passage has two continuations even within a single loop. Remember more pulses to find your place.";
+    } else if (extended) {
+      message = "The two forecasts disagree. The count from the previous repeat tells you which one to use.";
+    } else {
+      message = "The earlier counts agree, but the next pulses differ. Keep more history or try the other shape.";
+    }
+    byId("verdict").textContent = message;
+  }
+  function choose(which, more){
+    if (example !== examples[which]) byId("length").value = examples[which].recent;
+    example = examples[which];
+    start = example.first;
+    extended = more;
+    ["six","three"].forEach((id,i) => byId(id).setAttribute("aria-pressed",which===i));
+    ["before","after"].forEach((id,i) => {
+      byId(id).setAttribute("aria-pressed",extended===i);
+      byId(id).textContent = example.labels[i];
+    });
+    byId("report").textContent = example.summary[extended];
+    inspect();
+    forecast();
+  }
+  byId("six").onclick = () => choose(0,0);
+  byId("three").onclick = () => choose(1,0);
+  byId("before").onclick = () => choose(examples.indexOf(example),0);
+  byId("after").onclick = () => choose(examples.indexOf(example),1);
+  byId("back").onclick = () => {start=(start+11)%12;inspect()};
+  byId("next").onclick = () => {start=(start+1)%12;inspect()};
+  byId("length").oninput = forecast;
+  choose(0,0);
+})();
+</script>
+</body>
+</html>

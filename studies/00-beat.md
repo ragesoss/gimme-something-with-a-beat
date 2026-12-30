@@ -70,4 +70,4 @@ This distinguishes the waveforms. It does not identify how many times a particul
 - How much phase uncertainty can the signed comparison handle? Try a detuned carrier or a small error in the half-second lag.
 - In an ambiguous chord, when does a reliable beat rule out a proposed attack? Separate a physical impossibility from a stylistic preference. A pianist can play off the beat.
 
-[Next · Three strings and a missing fundamental](01-strings.md) · [Index](../README.md)
+[Next · Does a rhythm have an arrow of time?](00a-rhythm.md) · [Index](../README.md)

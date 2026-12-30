@@ -10,6 +10,8 @@ A bass note comes back louder. Was it struck again? A string goes quiet. When di
 
 Protonk’s [Seven Beats](https://protonk.github.io/Dovetail/) reaches the question from the other side. A score puts a hidden choice into the distance between two bass notes. In [our response](studies/06a-one-more-bar.md) the drummer can slip by a beat without telling us. A repeat can leave the question open indefinitely. Give one player a different part and three bass positions identify both decisions and both delays in all **112** possible histories.
 
+For a repeating [binary rhythm](studies/00a-rhythm.md), the drummer can forget the bar line and count shapes of up to four hits anywhere in the loop. At length $n\ge 6$, a span of $\lfloor 2n/3\rfloor$ consecutive pulses suffices for those shapes. [One pulse less can fail](studies/00b-window.md) even if we keep counts of every exact passage. Once we know the rhythm, [finding our place again](rhythm.html) can take as many as $n-1$ recent pulses.
+
 ## Three results worth trying
 
 | Question | What worked | Where it fails |
@@ -25,6 +27,10 @@ These are different questions and instruments. In the bridge study a measurement
 First touch, midpoint of a rise in loss rate, full damping and the last audible sound can all occur at different times. In the [linear rise model](studies/03h-duration.md#where-is-the-information-about-duration), the step and a gradual press centred at the same instant accumulate exactly the same extra loss after the rise. Listening longer to that tail alone cannot recover duration. An earlier reading can constrain the unknown vibration and make a small difference inside the rise decisive.
 
 On the [coupled bridge](studies/02k-late-pair.md), a pair of late readings can determine a **strength range** and a **timing window** for forty synthetic performances. Move just one sample and a different strength can explain both readings. Even here the result depends on the family of strikes, the given coarse report and how precisely we read.
+
+On a [dobro with two overlapping partials](studies/03p-bend.md), allowing a bend of 4.061 Hz admits a 180 ms note alongside a 150 ms one. [One more sample](listen.html#bend) before either note can start settles the duration. When a new slide comes to mind after we have summarised the recording, [the missing part of its predicted sound](studies/03q-reread.md) gives the weights for another reading.
+
+In a [second dobro example](studies/03r-buffer.md), waiting until 210 ms to choose a reading requires the last 1,430 samples. Choosing from [sixteen possibilities at 65 ms](listen.html#buffer) needs no replay. The [multi-partial experiment](studies/03s-transfer.md) tests a separate practical question. Can the listener tell when a hammer-on happened if the two strings have drifted together?
 
 ## What is it worth to go back?
 

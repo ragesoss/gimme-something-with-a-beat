@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Turn the checked-in essays and two offline players into a GitHub Pages site."""
+"""Turn the checked-in essays and offline exercises into a GitHub Pages site."""
 
 from html import escape, unescape
 from html.parser import HTMLParser
@@ -23,6 +23,7 @@ GUIDES = {"RESULTS": "Results", "NOTEBOOK": "Notebook", "PROBES": "Compare readi
 STUDIES = sorted((ROOT/"studies").glob("*.md"))
 TITLES = {p: re.sub(r"^# (?:\d+ · )?", "", p.read_text().splitlines()[0]) for p in STUDIES}
 FALLBACK = {"02h": "variation", "03m": "nine", "03n": "eight", "05b": "t20"}
+EXERCISES = ("one-more-bar.html", "rhythm.html")
 
 
 def number(path):
@@ -109,8 +110,9 @@ def links(text, base):
 
 def player_link(path):
     source = path.read_text()
-    if "one-more-bar.html" in source:
-        return "one-more-bar.html"
+    for name in EXERCISES:
+        if name in source:
+            return name
     anchors = re.findall(r"listen\.html#([\w-]+)", source)
     clips = re.findall(r"audio/([\w-]+\.wav)", source)
     dest = FALLBACK.get(number(path)) or next(iter(anchors), None)
@@ -176,7 +178,7 @@ def library():
 
 
 def players():
-    for name in ["listen.html", "one-more-bar.html"]:
+    for name in ("listen.html", *EXERCISES):
         text = links((ROOT/name).read_text(), ROOT)
         text = text.replace("</head>", assets("")+"</head>") if "</head>" in text else text.replace(
             "<main>", assets("")+'<body><main>')

@@ -2,6 +2,12 @@
 
 These are starting points and antecedents. The elementary examples here make no claim of priority.
 
+## Shapes on a musical circle
+
+- [Mandereau, Ghisi, Amiot, Andreatta and Agon, *Discrete phase retrieval in musical structures*](https://doi.org/10.1080/17459737.2011.608820). Compare the triangles in Figure 2 with [the drummer's counts](studies/00a-rhythm.md). Check whether a given comparison allows reflection. Keeping the direction of time matters for the next attack.
+- [Keleti and Kolountzakis, *On the determination of sets by their triple correlation in finite cyclic groups*](https://arxiv.org/abs/math/0603415). Corollary 1.1 classifies the lengths at which triples always suffice when the listener has every offset.
+- [Babanskyy, *Binary Reconstruction from the Fourth Deck*](https://hexagonmath.org/2610.00616v1) and [Five-Spots, *Binary and three-valued reconstruction from higher autocorrelations on finite abelian groups*](https://aixiv.online/pdf/2612.12749). Two recent manuscripts on the global step of [the window proof](studies/00b-window.md#from-all-four-hit-counts-to-a-rotation). Our question limits how far apart the required hits can lie.
+
 ## Hearing a piano
 
 - [Weinreich, *The coupled motion of piano strings*, section on mistuning](https://www.speech.kth.se/music/5_lectures/weinreic/mistuned.html). Why a resonance of a coupled pair need not belong to either string by itself. Compare the lossless model in [Study 2](studies/02-bridge.md).
@@ -29,6 +35,8 @@ These are starting points and antecedents. The elementary examples here make no 
 - [Higham, *Eigenvalue Inequalities for Hermitian Matrices*](https://nhigham.com/2021/03/09/eigenvalue-inequalities-for-hermitian-matrices/). Weyl monotonicity explains why one changed spring can impose a total allowance on the movement of several resonances.
 
 ## Why these little puzzles?
+
+[Which count spills the water?](https://github.com/ragesoss/gimme-something-with-a-beat/blob/main/research/protonk-2026-12-30.md) The 30 December review follows a pair of drum strokes through a pool simulation and tests three ideas for listening and playing.
 
 Protonk's research repositories suggested a way to write about these problems. Let the reader try a decision before revealing what the observations have hidden.
 

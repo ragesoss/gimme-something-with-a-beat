@@ -12,6 +12,8 @@ Even a piano left to ring can keep time. Two steady tones at 439 and 441 Hz swel
 
 [**One more bar**](studies/06a-one-more-bar.md) Our response to Protonk’s [Seven Beats](https://protonk.github.io/Dovetail/). The drummer can be a beat late and keep it a secret. [Choose what to ask Bob to play.](one-more-bar.html)
 
+[**Does a rhythm have an arrow of time?**](studies/00a-rhythm.md) A hit, three rests, a hit. What comes next? Two loops agree on every triangle of hits and give opposite replies. [Turn a fourth point around the circle](rhythm.html) · [Why a window of two thirds suffices](studies/00b-window.md)
+
 ## Can you recover the piano’s tuning from the album?
 
 Imagine an entire album made on one piano. The player strikes different keys in every piece. Sometimes we know the notes, often we don't. Could we recover the tuning of each string, including the three strings struck by a single hammer? Would that help us hear a disputed note in another piece?
@@ -91,6 +93,16 @@ The [notebook](NOTEBOOK.md) connects the six problems and sets out the larger in
 
 [Six more after two](studies/03n-eight.md) Use eight readings to match the error bound of 26 chosen in advance. [Try ten pairs](listen.html#eight) that can all give exactly the same two opening replies.
 
+[Which string is still ringing?](studies/03o-ringing.md) A held note and a slide can both explain a shared harmonic. Their starts and ends disagree, yet the duration is certain. [Choose four windows](listen.html#ringing) to protect the pitch and timing together.
+
+[How far can a pitch bend hide the end of a note?](studies/03p-bend.md) Find the first bend that can turn a 150 ms note into a 180 ms one. [Move one sample](listen.html#bend) of the lower string to tell the durations apart.
+
+[What should we measure a second time?](studies/03q-reread.md) Two recordings agree on all nineteen numbers we kept. Use a proposed slide to choose one new reading that gives opposite answers.
+
+[How much of the slide must we keep?](studies/03r-buffer.md) Choosing a reading at the end takes 1,430 stored samples. [Turn the phase](listen.html#buffer) and see how choosing at 65 ms can save the whole buffer.
+
+[Was that another pick?](studies/03s-transfer.md) A one-cent tuning error can hide the timing of a hammer-on. Compare a continuing slide, a hammer and a new pick on either string across several possible times.
+
 [Forty samples and a disputed note](studies/05a-transfer.md) Use 36 readings on other music to locate the four resonances. Find how far the tuning can move before a fresh tone becomes optional in the remaining four readings. Then give a second listener [every possible frequency for each resonance](studies/05b-joint.md) and see what disappears when the lists travel separately.
 
 ## Listen and reproduce
@@ -104,7 +116,9 @@ python3 examples.py
 python3 -m unittest discover -s tests -v
 ```
 
-The first command prints the six calculations. The second checks the examples, including the sounds. Neither plays audio. To regenerate the WAV files and SVG figures in place, run `python3 render.py`. The examples, tests and sound generation use the Python standard library. Building the [web edition](website/README.md) also uses Pandoc.
+The first command prints the six calculations. The second checks the examples, including the sounds. Neither plays audio. To regenerate the WAV files and SVG figures in place, run `python3 render.py`. These commands use the Python standard library. Building the [web edition](website/README.md) also uses Pandoc.
+
+Run `python3 buffer.py` for the live and stored listeners and `python3 buffer_bounds.py` to check their mathematical limits. The separate [slide and pick experiment](research/slide_transfer.py) and its checks in `research/` use NumPy.
 
 ## Come play
 

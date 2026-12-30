@@ -66,6 +66,42 @@ select{font:inherit;color:var(--ink);background:white;border:1px solid #899995;p
 #nine button[aria-pressed=true]{background:#006a65;color:white}
 #nine button[aria-pressed=true]::before{content:"✓ "}
 #nine button[aria-pressed=false]::before{content:"＋";font-size:.9em}
+#ringing,#bend{max-width:42rem;font-variant-numeric:tabular-nums}
+#ringing button,#bend button{border:1px solid #708682;border-radius:4px;background:white;color:var(--ink);font:inherit;cursor:pointer;padding:.45rem .65rem}
+#ringing button[aria-pressed=true]{background:#006a65;color:white;border-color:#006a65;font-weight:bold}
+#ringPlot{display:block;background:#f0ede3;width:100%;margin-top:1rem}
+#ringPlot line{stroke:#006a65;stroke-width:9;stroke-linecap:round}
+#ringPlot line+line{stroke:var(--rust);stroke-width:5;stroke-dasharray:9 9}
+#ringPlot text{font:bold 19px system-ui;fill:var(--ink)}
+#ringWindows{display:grid;grid-template-columns:repeat(8,1fr);gap:2px}
+#ringWindows button{padding:.55rem 0;font-size:clamp(.85rem,3vw,1rem)}
+#ringScores{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.4rem .7rem;margin-top:1rem}
+#ringScores div{background:#e1e3d9;height:.8rem}
+#ringScores i{display:block;height:100%;background:#006a65}
+#ringScores div:nth-of-type(2) i{background:var(--rust)}
+#ringScores[hidden]{display:none}
+#ringResult{display:block;margin-top:.65rem}
+#bendPlot{display:block;width:100%;background:#f0ede3;cursor:crosshair;margin-top:1rem}
+#bend .frameActions{display:grid;grid-template-columns:auto 1fr auto;align-items:center;text-align:center;gap:.5rem}
+#bend .frameActions button{width:2.8rem;font-weight:bold}
+#bend button:disabled{opacity:.4;cursor:default}
+#bendIndex{margin:0;height:2rem}
+#bendTime span{white-space:nowrap}
+#bendTime span+span::before{content:" · "}
+@media(max-width:440px){#bendTime span{display:block}#bendTime span+span::before{content:""}}
+#bendResult{display:block;border-left:4px solid #006a65;padding:.3em .7em}
+#bendValues{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;margin-top:.5rem}
+#bendValues span:first-child{color:#006a65}
+#bendValues span:last-child{color:var(--rust)}
+#buffer{max-width:42rem;font-variant-numeric:tabular-nums}
+#phaseFan{display:block;width:min(100%,32rem);margin:1rem auto;cursor:crosshair}
+#buffer output{display:block;margin:.5rem 0}
+#buffer button{font:inherit;color:white;background:#006a65;padding:.45rem .7rem;border:0;border-radius:4px;cursor:pointer}
+#buffer .frameActions{align-items:center}
+#bufferAngle{margin:0;height:2rem}
+#bufferUse{height:.85rem;background:#e0e1d7;position:relative}
+#bufferUse::after{content:"";position:absolute;left:80%;width:2px;background:var(--ink);top:-.3rem;bottom:-.3rem}
+#bufferBar{height:100%;background:#006a65}
 #nine .frameActions button{background:var(--ink);color:white}
 #sixScore{color:var(--rust);display:block;margin-top:1rem}
 #nine table,#eight table{border-collapse:collapse;width:100%;text-align:right}
@@ -648,6 +684,80 @@ footer{font-size:.9rem;color:var(--muted)}
 <label><input type="checkbox" id="outsideOnly"> Use just frame 23180 after the two replies</label>
 <p>This tests ten pairs. Separating them all leaves other presses to check.</p>
 <p><a href="studies/03n-eight.md">Why two more frames always miss a pair</a></p>
+</details>
+<details id="ringing"><summary>Which four windows catch both a slide and its boundaries?</summary>
+<p>D3 keeps ringing. A second note can rise, hold or fall across the same band. It starts at 30 or 60 ms and stops at 180 or 210 ms. Choose four stretches of 30 ms to tell all twelve notes apart.</p>
+<label for="ringTuning">At 120 ms the upper partial is</label>
+<select id="ringTuning"><option value="1">one cent sharp</option><option value="0">in unison</option></select>
+<div class="frameActions" id="ringBest">
+<button type="button">Best for pitch</button>
+<button type="button">Best for timing</button>
+<button type="button">Best for both</button>
+</div>
+<p>Choose a shaded window to remove it, then add one by its start time in milliseconds. Each row shows two pitch paths that are hardest to tell apart. The horizontal dotted line is D6.</p>
+<svg id="ringPlot" viewBox="0 0 640 310" aria-hidden="true">
+<g fill="#c6dfd8" id="ringShading"></g>
+<path d="M0 77H640M0 233H640" stroke="#697973" stroke-dasharray="3 5"/>
+<path d="M0 155H640" stroke="#faf6ed" stroke-width="5"/>
+<text x="7" y="28">Pitch</text><text x="7" y="184">Timing</text>
+<g id="ringPairs">
+<g><line/><line/></g>
+<g transform="translate(0 156)"><line/><line/></g>
+</g>
+</svg>
+<div id="ringWindows" role="group" aria-label="Window starts in milliseconds"></div>
+<div id="ringScores">
+<span>Pitch</span><div><i></i></div><strong></strong>
+<span>Timing</span><div><i></i></div><strong></strong>
+</div>
+<output id="ringResult" aria-live="polite"></output>
+<p>Higher is better. Each bar gives the first error that can hide a difference, in RMS units for a note with unit initial amplitude. The smaller number limits both answers together. Try changing the tuning without moving the windows.</p>
+<p><a href="studies/03o-ringing.md">How can we know the duration while both endpoints are uncertain?</a></p>
+</details>
+<details id="bend"><summary>Can one sample of the low D settle the duration?</summary>
+<p>Four windows of a synthetic passage admit a 150 ms note and a 180 ms note if the upper partial can bend by 4.061 Hz. Choose one extra sample where only the low D rings.</p>
+<label for="bendSide">Look</label>
+<select id="bendSide"><option value="29">before the upper note</option><option value="5096">after the upper note</option></select>
+<svg id="bendPlot" viewBox="0 0 608 260" aria-hidden="true">
+<path d="M0 130H608" stroke="#9fa29a"/>
+<path id="bendMark" stroke="#142d32" stroke-width="2"/>
+<polyline id="bendObserved" fill="none" stroke="#006a65" stroke-width="5"/>
+<polyline id="bendRival" fill="none" stroke="#994526" stroke-width="5" stroke-dasharray="10 7"/>
+<circle id="bendPoint" r="10" fill="#faf6ed" stroke="#006a65" stroke-width="4"/>
+<circle id="bendGuess" r="6" fill="#994526" stroke="#faf6ed" stroke-width="2"/>
+</svg>
+<div id="bendValues"><span>Solid · Observed <strong></strong></span><span>Dashed · 180 ms fit <strong></strong></span></div>
+<div class="frameActions">
+<button type="button" id="bendBack" aria-label="Previous sample">←</button>
+<label for="bendIndex" id="bendTime"><span>Sample</span><span></span></label>
+<button type="button" id="bendNext" aria-label="Next sample">→</button>
+</div>
+<input type="range" id="bendIndex" min="-9" max="9" step="1" value="0" aria-label="Extra sample">
+<output id="bendResult" for="bendSide bendIndex" aria-live="polite"></output>
+<p>Move one sample from the centre, about 42 microseconds. The curves show the measured vibration and the prediction of one longer note. The verdict checks every allowed bend with the same total error budget.</p>
+<p><a href="studies/03p-bend.md">Why does the other string give the game away?</a></p>
+</details>
+<details id="buffer"><summary>Can we choose what to measure before the slide ends?</summary>
+<p>At 65 ms the listener knows the direction of the held note in a plane of two phase readings. The dot shows that direction. Each spoke stands for a way to weight the samples still to come. Choose the closest one.</p>
+<div class="frameActions">
+<label for="bufferCount">Choices</label>
+<select id="bufferCount"><option>1</option><option>8</option><option>15</option><option selected>16</option><option>32</option></select>
+<button id="bufferMid" type="button">Halfway between</button>
+</div>
+<svg id="phaseFan" viewBox="0 0 480 255" aria-hidden="true">
+<path d="M20 235a220 220 0 0 1 440 0Z" fill="#f0ede3" stroke="#b1aea3" stroke-width="2"/>
+<path id="fanLines" stroke="#98a6a0" stroke-width="2"/>
+<path id="fanChoice" stroke="#006a65" stroke-width="6" stroke-linecap="round"/>
+<path id="fanPitch" stroke="#994526" stroke-width="3" stroke-dasharray="6 5"/>
+<circle id="fanDot" r="9" fill="#994526" stroke="#faf6ed" stroke-width="2"/>
+<circle cx="240" cy="235" r="6" fill="#142d32"/>
+</svg>
+<label for="bufferAngle">Phase direction <span id="bufferDegrees"></span></label>
+<input id="bufferAngle" type="range" min="0" max="180" step="0.001" value="84.375">
+<div id="bufferUse" aria-hidden="true"><div id="bufferBar"></div></div>
+<output id="bufferResult" for="bufferAngle bufferCount" aria-live="polite"></output>
+<p>The mark is the allowed error in the squared score. Try the halfway point with 15 choices, then 16. One line works in both directions, so a half turn covers every possibility.</p>
+<p><a href="studies/03r-buffer.md">How can four bits save 1,430 samples?</a></p>
 </details></section>
 <section><b>04 &nbsp; / &nbsp; Drift</b><h2>Join the two intervals</h2><p>Listen for the first dip in each pair. The third pair brings together the two outer pitches.</p>
 <div class="row"><label for="t13">One cent, one cent, two cents</label><audio id="t13" controls preload="metadata" src="audio/04-path.wav"></audio></div></section>
@@ -678,6 +788,7 @@ footer{font-size:.9rem;color:var(--muted)}
 <script src="nine_rivals.js"></script>
 <script src="eight_scores.js"></script>
 <script src="eight_rivals.js"></script>
+<script src="ringing_scores.js"></script>
 <script>
 // Clip 5. The full strength interval is checked in damped.py.
 const lookback = document.getElementById('lookback');
@@ -839,7 +950,7 @@ law.addEventListener('change', showContact);
 guess.addEventListener('input', showContact);
 showContact();
 function revealStudy() {
-  if (['#fading', '#phase', '#detuning', '#joint', '#calibration', '#duration', '#variation', '#adaptive', '#fixed', '#minimum', '#choose', '#nine', '#eight', '#sparse', '#precision', '#late', '#rewind', '#forward'].includes(location.hash)) {
+  if (['#fading', '#phase', '#detuning', '#joint', '#calibration', '#duration', '#variation', '#adaptive', '#fixed', '#minimum', '#choose', '#nine', '#eight', '#ringing', '#bend', '#buffer', '#sparse', '#precision', '#late', '#rewind', '#forward'].includes(location.hash)) {
     document.getElementById(location.hash.slice(1)).open = true;
   }
 }
@@ -1767,6 +1878,174 @@ further.forEach((el, j) => {
 });
 outsideOnly.addEventListener('change', scoreEight);
 scoreEight();
+// Study 3o. The two paths share their pitch at 120 ms. Show their full
+// duration along the time axis, including the unsampled stretches.
+{
+  const get = id => document.getElementById(id);
+  const tuning = get('ringTuning'), result = get('ringResult');
+  const windows = get('ringWindows'), scores = get('ringScores');
+  const table = () => ringingScores[tuning.value];
+  const joint = row => Math.min(row[1],row[2]);
+  function draw(line,[rate,start,end]) {
+    const shift = 440*2**(17/12)*(2**(Number(tuning.value)/1200)-1);
+    const height = ms => 77-4*(shift+rate*(ms-120)/1000);
+    line.setAttribute('x1',start*8/3);
+    line.setAttribute('x2',end*8/3);
+    line.setAttribute('y1',height(start));
+    line.setAttribute('y2',height(end));
+    const motion = rate ? (rate>0 ? 'rising' : 'falling') : 'held';
+    return motion+' from '+start+' to '+end+' ms';
+  }
+  function display() {
+    const selected = [...windows.children].filter(b => b.getAttribute('aria-pressed')==='true')
+      .map(b => Number(b.value));
+    get('ringShading').innerHTML = selected.map(t =>
+      '<rect x="'+t*8/3+'" width="80" height="310"/>').join('');
+    scores.hidden = selected.length!==4;
+    get('ringPairs').style.display = scores.hidden ? 'none' : '';
+    if (scores.hidden) {
+      result.value = selected.length+' of 4 windows selected. Choose another start time.';
+      return;
+    }
+    const row = table().find(r => r[0].every(t => selected.includes(t)));
+    scores.querySelectorAll('strong').forEach((el,i) => {
+      el.textContent = row[i+1].toFixed(4);
+      el.previousElementSibling.firstElementChild.style.width = row[i+1]/.12*100+'%';
+    });
+    const better = table().filter(r => joint(r)>joint(row)).length;
+    const rank = better===0 ? 'Best of 70.' : better+' of 70 choices do better.';
+    const paths = [...get('ringPairs').querySelectorAll('line')].map((line,i) => draw(line,row[i+3]));
+    const i = row[1]<row[2] ? 0 : 2;
+    const limit = row[1]===row[2] ? 'Both limits coincide.' :
+      (i===0 ? 'Pitch' : 'Timing')+' is harder to tell.';
+    result.value = rank+' '+limit+' The solid line is '+paths[i]+', the dashed one '+paths[i+1]+'.';
+  }
+  for (let t=0; t<240; t+=30) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = b.value = t;
+    b.setAttribute('aria-label',t+' to '+(t+30)+' milliseconds');
+    b.onclick = () => {
+      const active = b.getAttribute('aria-pressed')==='true';
+      if (!active && windows.querySelectorAll('[aria-pressed=true]').length===4) {
+        result.value = 'Remove a selected window first.';
+        return;
+      }
+      b.setAttribute('aria-pressed',String(!active));
+      display();
+    };
+    windows.append(b);
+  }
+  function best(i) {
+    const value = row => i===2 ? joint(row) : row[i+1];
+    const plan = table().reduce((a,b) => value(b)>value(a) ? b : a)[0];
+    for (const b of windows.children) b.setAttribute('aria-pressed',String(plan.includes(Number(b.value))));
+    display();
+  }
+  [...get('ringBest').children].forEach((b,i) => b.onclick = () => best(i));
+  tuning.onchange = display;
+  best(2);
+}
+// Study 3p. Only the old partial remains at these samples. The two
+// neighbourhoods are small enough to check exhaustively in test_bend.py.
+{
+  const get = id => document.getElementById(id);
+  const side = get('bendSide'), index = get('bendIndex'), plot = get('bendPlot');
+  const back = get('bendBack'), next = get('bendNext'), result = get('bendResult');
+  const values = get('bendValues').querySelectorAll('strong');
+  const [frame, time] = get('bendTime').children;
+  const x = offset => 304+32*offset, y = sample => 130-100*sample;
+  function samples(n) {
+    const t = n/24000, angle = 2*Math.PI*440*2**(17/12)*(t-.120);
+    const c = Math.exp(-t)*Math.cos(angle), s = Math.exp(-t)*Math.sin(angle);
+    return [c, 1.1076328376*c + .4161261058*s];
+  }
+  function select(offset) {
+    offset = Math.max(-9, Math.min(9, offset));
+    index.value = offset;
+    const n = Number(side.value)+offset;
+    frame.textContent = 'Sample '+n;
+    time.textContent = (n/24).toFixed(4)+' ms';
+    index.setAttribute('aria-valuetext', frame.textContent+' · '+time.textContent);
+    back.disabled = offset === -9;
+    next.disabled = offset === 9;
+    const pair = samples(n);
+    get('bendMark').setAttribute('d','M'+x(offset)+' 0V260');
+    ['bendPoint','bendGuess'].forEach((id,i) => {
+      get(id).setAttribute('cx', x(offset));
+      get(id).setAttribute('cy', y(pair[i]));
+      values[i].textContent = pair[i].toFixed(4);
+    });
+    const difference = Math.abs(pair[0]-pair[1]).toFixed(5);
+    // The centres admit the explicit witness. The other 36 have covers
+    // excluding all long paths. Difference alone cannot prove exclusion.
+    result.value = (offset===0 ? 'Both 150 and 180 ms still fit.' : 'Only 150 ms fits.')+
+      ' The two curves differ by '+difference+'.';
+  }
+  function draw() {
+    const offsets = Array.from({length:19}, (_,i) => i-9);
+    ['bendObserved','bendRival'].forEach((id,i) => {
+      const points = offsets.map(d => x(d)+','+y(samples(Number(side.value)+d)[i]));
+      get(id).setAttribute('points', points.join(' '));
+    });
+    select(Number(index.value));
+  }
+  side.onchange = draw;
+  index.oninput = () => select(Number(index.value));
+  back.onclick = () => select(Number(index.value)-1);
+  next.onclick = () => select(Number(index.value)+1);
+  plot.onclick = event => {
+    const box = plot.getBoundingClientRect();
+    select(Math.round(18*((event.clientX-box.left)/box.width-.5)*608/576));
+  };
+  draw();
+}
+// Study 3r. Project onto the nearest of equally spaced phase lines.
+{
+  const get = id => document.getElementById(id);
+  const slider = get('bufferAngle'), count = get('bufferCount'), plot = get('phaseFan');
+  function point(degrees) {
+    const theta = degrees*Math.PI/180;
+    return [240+220*Math.cos(theta),235-220*Math.sin(theta)];
+  }
+  const spoke = d => 'M240 235L'+point(d).join(' ');
+  function update() {
+    const step = 180/Number(count.value), d = Number(slider.value);
+    const nearest = step*Math.round(d/step), miss = Math.abs(d-nearest);
+    const loss = Math.hypot(.00068,.15406*Math.sin(miss*Math.PI/180));
+    const fraction = (2*.241*.003*loss+.015*.003**2)/.000022;
+    get('fanChoice').setAttribute('d',spoke(nearest));
+    get('fanPitch').setAttribute('d',spoke(d));
+    get('fanDot').setAttribute('cx',point(d)[0]);
+    get('fanDot').setAttribute('cy',point(d)[1]);
+    get('bufferDegrees').textContent = d.toFixed(3)+'°';
+    slider.setAttribute('aria-valuetext',d.toFixed(3)+' degrees');
+    get('bufferBar').style.width = Math.min(100,80*fraction)+'%';
+    get('bufferBar').style.background = fraction<1 ? '#006a65' : '#994526';
+    get('bufferResult').value = miss.toFixed(3)+'° from the closest line. The bound uses '+
+      (100*fraction).toFixed(2)+'% of the margin. '+
+      (fraction<1 ? 'The decision is guaranteed.' : 'This bound leaves the decision open.');
+  }
+  function choose() {
+    const n = Number(count.value);
+    get('fanLines').setAttribute('d',Array.from({length:n+1},(_,i)=>spoke(i*180/n)).join(''));
+    update();
+  }
+  function halfway() {
+    const n = Number(count.value);
+    slider.value = (Math.ceil(n/2)-.5)*180/n;
+    update();
+  }
+  plot.onclick = event => {
+    const p = new DOMPoint(event.clientX,event.clientY).matrixTransform(plot.getScreenCTM().inverse());
+    slider.value = Math.atan2(Math.max(0,235-p.y),p.x-240)*180/Math.PI;
+    update();
+  };
+  slider.oninput = update;
+  count.onchange = choose;
+  get('bufferMid').onclick = halfway;
+  choose();
+}
 document.addEventListener('play', event => {
   for (const player of document.querySelectorAll('audio')) {
     if (player !== event.target) player.pause();
