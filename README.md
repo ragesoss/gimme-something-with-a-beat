@@ -14,6 +14,12 @@ Even a piano left to ring can keep time. Two steady tones at 439 and 441 Hz swel
 
 [**Does a rhythm have an arrow of time?**](studies/00a-rhythm.md) A hit, three rests, a hit. What comes next? Two loops agree on every triangle of hits and give opposite replies. [Turn a fourth point around the circle](rhythm.html) · [Why a window of two thirds suffices](studies/00b-window.md)
 
+[**Two pairs on a folded circle**](studies/00d-pairs.md) If we already know the triangle counts, the fourth hit can be much closer. The difference between two rhythms can have a symmetry that neither rhythm has. [What if that symmetry fails?](studies/00e-delays.md)
+
+[**Two stretches and a switch**](studies/00f-parity.md) Each attack flips a light. Can we recover a rhythm by counting how often the light ends up on? [Turn the arcs](rhythm.html#parity) · [Why an even rhythm saves a pulse](studies/00g-halves.md)
+
+[**Back in the pocket**](pocket.html) You’ve lost the downbeat. Follow a bluegrass upstroke, a dobro slide, an early bossa chord or the kick in seven. How soon can you call the next attack? [Four exercises from Ugly Duckling and Mode Collapse](studies/00h-pocket.md)
+
 ## Can you recover the piano’s tuning from the album?
 
 Imagine an entire album made on one piano. The player strikes different keys in every piece. Sometimes we know the notes, often we don't. Could we recover the tuning of each string, including the three strings struck by a single hammer? Would that help us hear a disputed note in another piece?

@@ -62,6 +62,14 @@ In [the three-string calculation](studies/02a-three-strings.md#two-bands-one-ham
 
 [One more bar](studies/06a-one-more-bar.md) returns to the drummer after Protonk’s [Seven Beats](https://protonk.github.io/Dovetail/). A shared count can settle two players’ decisions. Two unknown one-beat delays still permit full recovery with a different request for the third bar. What other requests work if the players can remember only their own decisions? What if the drummer can be early as well as late?
 
+[Two pairs on a folded circle](studies/00d-pairs.md) gives the exact four-hit width for all powers of two from 16 on. At 24 pulses, two pairs escape both the half-turn rule and reduction to a shorter loop. [A delayed copy](studies/00e-delays.md) handles these and every even length from 12 on whose odd part is prime. The first lengths left after the finite checks are 36 and 42.
+
+[Two stretches and a switch](studies/00f-parity.md) recovers a whole loop by counting how often a light ends up on. For the two six-hit loops, [one count across several bars](studies/00f-parity.md#what-the-drummer-could-keep) tolerates any mixture of missed and extra hits as long as there are fewer errors than bars. Which other pairs have a single count this good?
+
+[Why an even rhythm saves a pulse](studies/00g-halves.md) uses the fact that the parity of half a bar repeats after a half-turn when both the loop length and attack count are even. For the [Changes pair](rhythm.html#halves), one seven-pulse test accumulated over a complete repeat saves four pulses of fresh listening. How many of the possible tests does a listener need if the aim is just to predict the next attack?
+
+[Back in the pocket](studies/00h-pocket.md) takes those counts to four instrumental parts. In the [bossa](pocket.html#bossa), three tallies spanning at most six eighths identify the guitar pattern despite a missed or extra attack. In [seven](pocket.html#seven), knowing the part saves no time, while following the kick live saves two eighths. Given several voices, which ones are worth keeping separate to predict the next pick?
+
 ## The moment before a note
 
 [Three strikes in an unknown room](studies/02b-room.md) use a single shared constraint. In the model the bridge starts stationary on every isolated note, so the signed amplitudes of its modes sum to zero. A passage under the pedal challenges this premise. At a fresh strike the bridge can already be moving. Continuity gives the same constraint on the *change* in its motion. The synthetic example remembers four complex amplitudes and a clock from the previous sound. How much room is left for timing error before that memory invents a strike?

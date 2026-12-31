@@ -31,8 +31,10 @@ Write $W(n)$ for the least sufficient width of the four-hit shapes, taking it to
 | 24 | 99 | 9 |
 | 26 | 134 | 9 |
 | 28 | 296 | 10 |
+| 30 | 642 | 11 |
+| 32 | 1,148 | 11 |
 
-These are finite exhaustive results. [The program](../rhythm.py) first partitions all loops by the counts through triples. It then discards a tied pair as soon as one four-hit count distinguishes it. The last pair to go sets the width. Run `python3 rhythm.py --triples-first --through 24`, or extend to 28 for a much larger enumeration.
+These are finite exhaustive results. [The program](../rhythm.py) first partitions all loops by the counts through triples. It then discards a tied pair as soon as one four-hit count distinguishes it. The last pair to go sets the width. Run `python3 rhythm.py --triples-first --through 24` or use the [faster enumeration through 32](00d-pairs.md#reproduce-the-counts).
 
 **Conjecture.** For every even $n\ge12$,
 
@@ -40,7 +42,7 @@ $$
 W(n)=\lfloor n/3\rfloor+1.
 $$
 
-Here is a proof of the lower bound, including a single count that works at exactly this width for the examples we construct.
+Here is a proof of the lower bound, including a single count that works at exactly this width for the examples we construct. [Two pairs on a folded circle](00d-pairs.md) proves the matching upper bound for the entire opposite-pair family and for every power of two in range. [A delayed copy of the loop](00e-delays.md) extends it to lengths in range of the form $2^r p$ with $r\ge1$ and $p$ an odd prime.
 
 ## Three changes force the width
 
@@ -89,6 +91,6 @@ For unrestricted loops the moving-corner argument gives an upper bound near $5n/
 
 For a musical test, have one percussionist follow the change instructions and a second play the resulting hits directly. Record both as binary onset streams. How much earlier can a listener recognise the reversal if it knows which part gives the instructions?
 
-*Developed with OpenAI Codex. The conjectured upper bound is open in this study. [Independent string tests](../tests/test_rhythm.py) check the construction and its one-count difference for even lengths from 12 through 120.*
+*Developed with OpenAI Codex. The general upper bound remains open here. [Independent string tests](../tests/test_rhythm.py) check the construction and its one-count difference for even lengths from 12 through 120.*
 
-[Why two thirds of a circle?](00b-window.md) · [Next · Three strings and a missing fundamental](01-strings.md) · [Index](../README.md)
+[Why two thirds of a circle?](00b-window.md) · [Next · Two pairs on a folded circle](00d-pairs.md) · [Index](../README.md)

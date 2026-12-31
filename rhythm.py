@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Study 0a. Exact hit counts on an unmarked circle and next-pulse forecasts."""
+"""Rhythm studies. Count hits or switch flips on a circle and forecast the next pulse."""
 
 import argparse
 from collections import defaultdict
@@ -32,6 +32,17 @@ def switch_pair(n):
             yield "x" if hit else "."
 
     return tuple("".join(follow(s)) for s in sparse_pair(n // 2))
+
+
+def change_pair(n):
+    """Hard even-hit examples. Attack at every change of the three-hit pattern."""
+    if n < 6 or n % 2:
+        raise ValueError("choose an even length of at least six")
+    if n == 6:
+        # At six the two three-hit patterns are complements up to rotation.
+        return "...x.x", "..x..x"
+    return tuple("".join("x" if a != b else "." for a, b in zip(s, s[1:] + s[:1]))
+                 for s in sparse_pair(n))
 
 
 def continuations(loop, length):
@@ -94,23 +105,40 @@ def shapes(width, order):
             yield (0, *inner, width - 1)
 
 
-def partitions(n, order=4):
-    """Yield (width, number of distinct reports, still ambiguous groups).
+def parity_count(word, n, offsets):
+    """How many cyclic starts give an odd number of hits among the offsets?"""
+    twice = word | (word << n)
+    starts = 0
+    for offset in offsets:
+        starts ^= twice >> offset
+    return (starts & ((1 << n) - 1)).bit_count()
 
-    Split groups on one count at a time. A singleton never needs another
-    comparison. Stop as soon as every loop is identified.
-    """
+
+def intervals(width):
+    """One or two runs of selected pulses, using both ends of the window."""
+    yield tuple(range(width))
+    for stop, start in combinations(range(1, width), 2):
+        yield (*range(stop), *range(start, width))
+
+
+def partitions(n, order=4):
+    """Yield (width, number of distinct reports, still ambiguous groups)."""
     if not 1 <= order <= 4:
         raise ValueError("choose a shape order from one through four")
+    return _partitions(n, lambda width: shapes(width, order), count)
+
+
+def _partitions(n, masks, measure):
+    """Refine remaining ties one count at a time. Singletons stay separate."""
     groups = [list(necklaces(n))]
     reports = 1
     for width in range(1, n + 1):
-        for shape in shapes(width, order):
+        for shape in masks(width):
             remaining = []
             for group in groups:
                 buckets = defaultdict(list)
                 for word in group:
-                    buckets[count(word, n, shape)].append(word)
+                    buckets[measure(word, n, shape)].append(word)
                 reports += len(buckets) - 1
                 remaining.extend(v for v in buckets.values() if len(v) > 1)
             groups = remaining
@@ -121,6 +149,23 @@ def partitions(n, order=4):
             return
 
 
+def parity_partitions(n):
+    """Refine rotation classes by tallies on one or two stretches."""
+    return _partitions(n, intervals, parity_count)
+
+
+def parity_widths(n):
+    """First sufficient widths for even and odd hit totals, respectively."""
+    result = [None, None]
+    for width, _, groups in parity_partitions(n):
+        # Width one gives the hit count, so each tie has a common parity.
+        tied = {group[0].bit_count() % 2 for group in groups}
+        for bit in (0, 1):
+            if bit not in tied and result[bit] is None:
+                result[bit] = width
+    return tuple(result)
+
+
 def all_offsets(n, order):
     """Return the final report count and ties without a window restriction."""
     for width, reports, groups in partitions(n, order):
@@ -128,31 +173,42 @@ def all_offsets(n, order):
             return reports, groups
 
 
-def fourth_width(n):
-    """First give the listener all triples. Return tied pairs and extra reach."""
-    _, groups = all_offsets(n, 3)
-    pairs = [p for group in groups for p in combinations(group, 2)]
-    initial = len(pairs)
-    if not initial:
-        return 0, 0
+def separating_shape(n, x, y):
+    """A shortest four-hit shape distinguishing two loops tied through triples."""
     for width in range(4, n + 1):
         for a, b in combinations(range(1, width - 1), 2):
             shape = (0, a, b, width - 1)
-            pairs = [(x, y) for x, y in pairs if count(x, n, shape) == count(y, n, shape)]
-            if not pairs:
-                return initial, width
+            if count(x, n, shape) != count(y, n, shape):
+                return shape
     raise RuntimeError(f"unresolved at {n} pulses")
+
+
+def fourth_width(n):
+    """First give the listener all triples. Return tied pairs and extra reach."""
+    _, groups = all_offsets(n, 3)
+    widths = [separating_shape(n, x, y)[-1] + 1
+              for group in groups for x, y in combinations(group, 2)]
+    return len(widths), max(widths, default=0)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--through", type=int, default=16,
                         help="last length to enumerate, with exponential cost")
-    parser.add_argument("--triples-first", action="store_true",
-                        help="give all triples, then vary only the four-hit width")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--triples-first", action="store_true",
+                      help="give all triples, then vary only the four-hit width")
+    mode.add_argument("--parity", action="store_true",
+                      help="count odd totals in one or two intervals instead")
     args = parser.parse_args()
     if args.through < 6:
         parser.error("choose at least six pulses")
+    if args.parity:
+        print(" n   even hits   odd hits   floor(2n/3)")
+        for n in range(6, args.through + 1):
+            even, odd = parity_widths(n)
+            print(f"{n:2} {even:11} {odd:10} {2*n//3:13}", flush=True)
+        return
     if args.triples_first:
         print(" n    tied pairs    four-hit width (0 if unnecessary)")
         for n in range(6, args.through + 1):

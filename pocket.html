@@ -1,0 +1,325 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only (code). Original text CC BY 4.0. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Back in the pocket · Gimme Something with a Beat</title>
+<style>
+:root{--paper:#fbf8f0;--ink:#102f34;--faint:#496263;--edge:#d1d7cc;--pine:#006959;--rust:#993f24;--aqua:#88e0c3;--sun:#ffc578}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:61rem;margin:auto;padding:clamp(1rem,3vw,2rem) clamp(1rem,4vw,2.5rem) 3rem}
+main :is(h1,h2,h3){font:400 clamp(1.75rem,4vw,2.35rem)/1.1 Georgia,serif;letter-spacing:-.035em;margin:.3rem 0 .6rem}
+main h1{font-size:clamp(2.6rem,7vw,4.65rem)}
+main p{margin:.45rem 0 .8rem}
+main a{color:var(--pine);text-underline-offset:.18em}
+main button{color:inherit;cursor:pointer;font:650 .94rem/1.3 system-ui,sans-serif;padding:.5rem .83rem;border:1px solid #92a6a1;background:none;border-radius:6px;min-height:44px}
+main button:hover{background:#e1ede6}
+main button:disabled{opacity:.55;cursor:default}
+main :focus-visible{outline:3px solid #2584d1;outline-offset:3px}
+main input{margin:0;accent-color:var(--pine);cursor:pointer}
+main input[type=checkbox]{width:1.16rem;height:1.16rem;flex:none}
+main input[type=range]{flex:1;min-width:4rem;height:2.3rem}
+main label{cursor:pointer;font-size:.95rem;font-weight:600;display:flex;gap:.52rem;align-items:center;min-height:42px}
+main output{font-weight:650;font-variant-numeric:tabular-nums}
+.kicker{font:700 .76rem/1.4 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.125em;color:var(--pine)}
+.intro{font:clamp(1.12rem,2.6vw,1.39rem)/1.4 Georgia,serif;margin-bottom:1.4rem;max-width:37em}
+.sets{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:1rem 0 .66rem}
+.sets button{background:#fffdf7;position:relative;display:grid;gap:.18rem;text-align:left;font-weight:650;line-height:1.4}
+.sets small{font-weight:550;color:var(--faint);font-size:.75rem}
+.sets button:hover{border-color:var(--pine)}
+.sets button[aria-pressed=true]{color:var(--paper);background:var(--pine);border-color:var(--pine)}
+.sets button[aria-pressed=true] small{color:#cff5e3}
+.sets button[aria-pressed=true]::after{content:"";width:.55rem;height:.55rem;background:var(--pine);position:absolute;left:48%;bottom:-.28rem;transform:rotate(45deg)}
+.box{background:var(--ink);color:var(--paper);border-radius:10px;padding:clamp(.88rem,3vw,1.65rem);--rail:2.1rem}
+.box .kicker{letter-spacing:.08em;color:#acd8cd}
+#chart{text-transform:none}
+.flex,.spread-row,.bar-controls,.stepper{display:flex;gap:.5rem .85rem;align-items:center;flex-wrap:wrap}
+.spread-row{justify-content:space-between}
+.box p{margin:.75rem 0;max-width:48em}
+.box button{border-color:#70938f}
+.box :focus-visible{outline-color:#a1d1ff}
+.box button:hover{background:#305558}
+.box input{accent-color:var(--sun)}
+.box .flex{gap:.25rem .95rem}
+.bar-controls{margin-top:1rem;padding-top:1rem;border-top:1px solid #466365;justify-content:space-between}
+#toggle{background:var(--sun);border:none;color:var(--ink);min-width:6rem}
+#toggle:hover{background:#ffddaa}
+#silence{position:fixed;bottom:1rem;right:1rem;z-index:20;color:var(--ink);background:var(--sun);border:1px solid var(--ink);box-shadow:0 4px 12px #102f3426}
+#choose{display:flex;gap:.22rem}
+#choose button{min-width:2.75rem;padding-inline:.57rem}
+#choose [aria-pressed=true]{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+#score{font-variant-numeric:tabular-nums;position:relative}
+.part,.gauge{display:grid;align-items:center;grid-template-columns:var(--rail) repeat(var(--n),minmax(0,1fr));position:relative}
+.part{color:var(--aqua);height:2.72rem}
+.part.b{color:var(--sun)}
+.part b{font:bold 1.25rem Georgia,serif}
+.part i,.shadow i{height:100%;display:grid;place-items:center;background:#ffffff06;border-left:1px solid #ffffff17}
+.part i.beat,.shadow i.beat{border-color:#ffffff40}
+.part i.divider,.shadow i.divider{border-color:#c5ded5;border-left-width:2px}
+.part i:nth-child(even){background:#ffffff0c}
+.part i::before,.demo i::before{content:"";display:block;width:6px;aspect-ratio:1;border-radius:50%;background:currentColor;opacity:.42}
+.part i.attack::before{width:min(66%,1.4rem);opacity:1}
+.part i.lift::before{width:min(46%,.88rem);background:none;border:2px solid}
+.part i.new::after{content:"";position:absolute;height:2.45rem;border-block:2px solid currentColor;width:calc((100% - var(--rail))/var(--n) * .87)}
+.part.current b{text-decoration:underline;text-underline-offset:.23rem}
+.part i.now{background:var(--paper);color:var(--ink)}
+.gauge{font:600 .78rem/1.3 system-ui,sans-serif;color:#b4cfc7;text-align:center;margin-bottom:.32rem}
+.gauge span{white-space:nowrap}
+.gauge .mainbeat{color:white}
+.shadow{height:1.56rem;color:#c5ded5}
+.shadow b{font:1.1rem/1 system-ui}
+.shadow i.attack::before{width:min(41%,.51rem);border-radius:1px;transform:rotate(45deg)}
+.shadow i:not(.attack)::before{opacity:0}
+.key-line,.hint,.score-note{font-size:.9rem;color:var(--faint);line-height:1.5}
+.key-line{color:#c5ded5;margin-top:.72rem}
+.key-line strong{color:white}
+.box .score-note{color:#c5ded5;margin: .55rem 0 0}
+#strings{border-top:1px solid #466365;margin-top:.85rem}
+#strings summary{cursor:pointer;font-size:.96rem;font-weight:650;padding:.85rem 0 .15rem}
+#traces{padding-top:.5rem}
+.trace{display:grid;grid-template-columns:var(--rail) 1fr;align-items:center;color:var(--aqua);font:700 1.1rem Georgia,serif}
+.trace+.trace{color:var(--sun);margin-top:.4rem}
+.trace svg{display:block;width:100%;height:4.75rem;background:#0a2429;border-radius:4px}
+.trace path{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.trace path.tick{stroke:#b3d2c9;opacity:.19}
+.trace path.major{opacity:.44}
+.trace path.string{stroke-width:2.1;opacity:.84}
+.trace path.pick{stroke-width:6.5}
+.trace path.needle{stroke:#fff;stroke-width:1.8;opacity:0}
+.trace.audible path.needle{opacity:.95}
+.lab,.recover{margin:2rem 0 1.5rem}
+.lab h2,.recover h2{margin-bottom:.6rem}
+.lab-layout{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1.14fr);gap:1.55rem;align-items:start}
+.controls{padding-top:.28rem}
+.options{display:flex;gap:.3rem;padding:.3rem;border-radius:7px;background:#e7e9de}
+.options button{flex:1;border:1px solid transparent;padding:.35rem .46rem;font-size:.9rem;line-height:1.22}
+.options [aria-pressed=true]{background:var(--ink);color:white}
+#finding{min-height:4.55em}
+.ranger{display:flex;gap:.85rem;align-items:center;margin:.12rem 0;font-variant-numeric:tabular-nums}
+.ranger label{min-width:5.1rem;justify-content:space-between}
+.ranger output{color:var(--pine);min-width:1.25em}
+#shape{letter-spacing:.1em;font:bold 1.1rem monospace;color:var(--pine)}
+.field{background:#fffef9;padding:1rem 1.12rem;border:1px solid var(--edge);border-radius:9px;--rail:1.55rem;--end:3.15rem}
+.field .spread-row{gap:.45rem}
+.stepper{gap:.5rem}
+.stepper button{padding:.4rem;font-size:1.2rem;width:2.8rem}
+.stepper output{min-width:4.8rem;text-align:center}
+#count-grid{margin-top:.25rem}
+#count-grid .part{height:2.18rem;grid-template-columns:var(--rail) repeat(var(--n),minmax(0,1fr)) var(--end);color:var(--pine)}
+#count-grid .part.b{color:var(--rust)}
+#count-grid .part i{background:#f0f2ec;border:1px solid white}
+#count-grid .part i.pick{background:#c3e9dc}
+#count-grid .part.b i.pick{background:#f9d8bb}
+#count-grid .part i.attack::before{width:min(75%,.84rem)}
+#count-grid .part:not(.totals) i:not(.attack)::before{width:4px}
+#count-grid .part span{font:650 .8rem/1.25 system-ui;text-align:right}
+#count-grid .part i.begin{box-shadow:inset 0 3px 0 currentColor}
+#count-grid .totals{height:1.75rem}
+#count-grid .totals i{background:none;border:0}
+#count-grid .totals i::before{width:min(.64rem,70%);border:1px solid;opacity:.7;background:none}
+#count-grid .totals i.odd::before{opacity:1;background:currentColor}
+#count-grid .totals i.here{box-shadow:inset 0 -2px currentColor}
+#count-grid .totals strong{font:700 1.15rem Georgia,serif;text-align:right}
+.field p:last-child{margin-bottom:0}
+.verdict{font:1.32rem/1.26 Georgia,serif;letter-spacing:-.015em}
+.recover{padding-top:1.6rem;border-top:1px solid var(--edge)}
+#saving{font:normal clamp(1.2rem,2.8vw,1.55rem)/1.38 Georgia,serif}
+#saving strong{color:var(--pine)}
+#history-range{flex:1 1 15rem;max-width:28rem}
+#histories{display:grid;gap:.48rem;margin-block:.55rem .9rem}
+#heard{margin-bottom:.8rem}
+#heard span{flex:1 1 15rem}
+.example{display:flex;gap:.75rem;align-items:center;color:var(--pine)}
+.example.b{color:var(--rust)}
+.example button{color:var(--ink);width:6.3rem;flex:none;padding:.5rem}
+.example button[aria-pressed=true]{background:var(--ink);color:white}
+.demo{display:flex;align-items:center;gap:2px;flex:1;background:#e0eae1;border-radius:5px;padding:0 .25rem;min-height:44px}
+.b .demo{background:#f5e5d6}
+.demo i{flex:1;display:grid;place-items:center}
+.demo i.attack::before{width:min(77%,.98rem);opacity:1}
+.demo i:not(.attack)::before{width:4px}
+.demo i.playing{box-shadow:0 4px 0 -1px currentColor;padding-block:.4rem}
+.example output.playing{text-decoration:underline;text-underline-offset:.32em}
+.demo.guide i{grid-template-rows:24px 11px}
+.demo.guide i.mark::after{content:"";width:6px;height:6px;transform:rotate(45deg);background:currentColor}
+.example output{width:6.6rem;font-size:.98rem}
+#explain{margin:1rem 0 .5rem}
+#mistakes{border-top:1px solid var(--edge);padding:1.6rem 0 1rem}
+#mistakes .flex{gap:.35rem 2rem;margin-bottom:.9rem}
+#mistakes .ranger{flex:1 1 16rem}
+#mistakes .ranger label{min-width:8.55rem}
+#mistakes table{width:100%;border-collapse:collapse;font-size:.95rem;text-align:left;font-variant-numeric:tabular-nums}
+#mistakes :is(td,th){border-bottom:1px solid var(--edge);padding:.36rem .15rem}
+#mistakes .resolved{color:var(--pine);font-weight:700}
+main footer{border-top:1px solid var(--edge);padding:1.3rem 0 .5rem;color:var(--faint);font-size:.93rem}
+@media(max-width:755px){
+  .lab-layout{grid-template-columns:1fr;gap:.4rem}
+  #finding{min-height:0}
+  .bar-controls{gap:.18rem .7rem}
+  .box{--rail:1.5rem}
+  .bar-controls .flex{gap:.3rem .68rem}
+  .sets button{padding:.48rem .65rem}
+  .box .score-note{margin-top:.05rem}
+}
+@media(max-width:560px){
+  .sets{grid-template-columns:repeat(2,1fr);gap:.36rem}
+  .sets button[aria-pressed=true]::after{display:none}
+  main{padding-inline:.88rem;font-size:1rem}
+  .box{--rail:1.18rem}
+  .part{height:2.25rem}
+  .shadow{height:1.48rem}
+  .part b{font-size:1.05rem}
+  .gauge{font-size:.71rem}
+  .part i.new::after{height:2.1rem}
+  .part i:not(.attack)::before{width:4px}
+  .part i.lift::before{width:57%;border-width:1.5px}
+  .field{padding:.8rem;--rail:1.15rem;--end:3rem}
+  .key-line,.hint,.score-note{font-size:.85rem}
+  #choose button{padding-inline:.43rem;min-width:2.55rem;font-size:.87rem}
+  #toggle{min-width:5.2rem;padding:.36rem .5rem}
+  .stepper{gap:.28rem}
+  .stepper output{min-width:4.3rem}
+  .example{gap:.4rem;display:grid;grid-template-columns:1fr 1fr}
+  .example button{grid-area:2/1}
+  .example output{grid-area:2/2;text-align:right;justify-self:end}
+  .example .demo{grid-area:1/1/2/3}
+  #histories{gap:.9rem}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">Rhythm &nbsp; / &nbsp; Listening study 0h</div>
+<h1>Back in the pocket</h1>
+<p class="intro">You know the band is repeating one of two phrases. You’ve lost your place. How soon can you tell whether the next note gets picked?</p>
+</header>
+<noscript>Enable JavaScript for the synthesizer and pulse counts, or <a href="studies/00h-pocket.md">read the four examples</a>.</noscript>
+<div class="sets" role="group" aria-label="Choose a band and phrase">
+  <button id="bluegrass">Bluegrass guitar<small>Ugly Duckling · 4/4</small></button>
+  <button id="dobro">Dobro waltz<small>Ugly Duckling · 3/4</small></button>
+  <button id="bossa">Bossa nova<small>Mode Collapse · 4/4</small></button>
+  <button id="seven">Math rock<small>Mode Collapse · 7/8</small></button>
+</div>
+<section class="box" aria-label="Listen to the two takes">
+  <div class="spread-row kicker"><span id="chart"></span><span id="tempo"></span></div>
+  <p id="cue"></p>
+  <div id="score"></div>
+  <div class="key-line" id="legend"></div>
+  <div class="bar-controls">
+    <div class="flex">
+      <button id="toggle">▶ Play</button>
+      <div id="choose" role="group" aria-label="Loop order">
+        <button data-order="a" aria-pressed="false">A</button>
+        <button data-order="b" aria-pressed="false">B</button>
+        <button data-order="ab" aria-pressed="true">A then B</button>
+      </div>
+    </div>
+    <div class="flex">
+      <label><input id="solo" type="checkbox"><span id="alone">Guitar alone</span></label>
+      <label><input id="grid" type="checkbox">Snap to grid</label>
+    </div>
+  </div>
+  <div class="score-note" id="timing"></div>
+  <details id="strings">
+    <summary>Trace the pitches and the picks</summary>
+    <div id="traces"></div>
+    <div class="score-note" id="trace-note"></div>
+  </details>
+  <div id="problem" role="alert"></div>
+</section>
+<button hidden id="silence">■ Stop loop</button>
+<section class="lab">
+  <div class="kicker">01 &nbsp; / &nbsp; One complete repeat</div>
+  <h2>Can one count tell the takes apart?</h2>
+  <p>Choose which attacks to count. Start with a light off. Each attack in a shaded stretch flips it. Try every starting pulse and count how often the light ends up on.</p>
+  <div class="lab-layout">
+    <div class="controls">
+      <div class="options" role="group" aria-label="What to count">
+        <button id="regular"></button><button id="alternate"></button>
+      </div>
+      <p id="finding"></p>
+      <div class="ranger">
+        <label for="width">Reach <output id="reach" for="width"></output></label>
+        <input id="width" type="range" min="1">
+      </div>
+      <div class="spread-row">
+        <label><input id="single" type="checkbox">One stretch only</label>
+        <button id="first">First split</button>
+      </div>
+      <p class="hint" id="best"></p>
+    </div>
+    <div class="field">
+      <div class="spread-row">
+        <div id="shape"></div>
+        <div class="stepper">
+          <button id="prev" aria-label="Previous start">←</button>
+          <output id="start"></output>
+          <button id="next" aria-label="Next start">→</button>
+        </div>
+      </div>
+      <p class="hint">Count the shaded pulses. Skip each <b>?</b>. An odd total turns the light on.</p>
+      <div id="count-grid"></div>
+      <p class="verdict" id="split" aria-live="polite"></p>
+      <p class="hint">Each small circle is one possible start. Filled circles count towards the tally. The underline follows the arrows.</p>
+    </div>
+  </div>
+</section>
+<section class="recover">
+  <div class="kicker">02 &nbsp; / &nbsp; Coming back in</div>
+  <h2>What happens on the next eighth?</h2>
+  <p id="saving" aria-live="polite"></p>
+  <p>Imagine A repeating by itself, or B repeating by itself. Keep just the tally above from a previous repeat. Now listen for fresh attacks in the featured part, starting anywhere. The clips take you to a particularly hard place.</p>
+  <div class="flex" id="heard">
+    <label><input id="clicks" type="checkbox">Hear just the dots</label>
+    <span class="hint">Replace the band in these clips with low taps for attacks and high ticks for any extra part you track. Only the low tap can play on the last pulse.</span>
+  </div>
+  <div class="spread-row">
+    <div class="ranger" id="history-range">
+      <label for="recent">Recent <output id="length" for="recent"></output></label>
+      <input id="recent" type="range" min="1">
+    </div>
+    <label><input type="checkbox" id="extra"><span id="track"></span></label>
+  </div>
+  <div id="histories">
+    <div class="example"><button id="hear-a" aria-pressed="false">▶ Hear A</button><div class="demo"></div><output></output></div>
+    <div class="example b"><button id="hear-b" aria-pressed="false">▶ Hear B</button><div class="demo"></div><output></output></div>
+  </div>
+  <p id="explain" aria-live="polite"></p>
+  <p class="hint">Each clip includes the next pulse. Large dots are attacks. A small dot can still carry a ringing note or a slide. The forecast uses the stored tally and the recent dots, plus the diamonds if enabled. Your ears also get pitch, dynamics and any backing you leave in.</p>
+</section>
+<section id="mistakes" hidden>
+  <div class="kicker">03 &nbsp; / &nbsp; Bossa nova</div>
+  <h2>What if you miss a chord?</h2>
+  <p>Give the listener one mistake per take in the previous repeat. Move a slider to erase a guitar attack or add a false one. Zero gives a clean reading. The band keeps playing the original score.</p>
+  <div class="flex">
+    <div class="ranger">
+      <label for="error-a">A <output for="error-a" id="change-a"></output></label>
+      <input id="error-a" type="range" min="0" max="16" value="6">
+    </div>
+    <div class="ranger">
+      <label for="error-b">B <output for="error-b" id="change-b"></output></label>
+      <input id="error-b" type="range" min="0" max="16" value="10">
+    </div>
+  </div>
+  <table aria-label="Odd counts after the listening mistakes">
+    <thead><tr><th>Shape</th><th>A</th><th>B</th><th>Result</th></tr></thead>
+    <tbody id="errors"></tbody>
+  </table>
+  <p id="collision" aria-live="polite"></p>
+  <button id="hard">Try the hardest pair</button>
+  <p class="hint">There are 17 possible readings of each take, including the clean one. All three tallies together separate every one of the 289 comparisons. The other two experiments above use clean readings.</p>
+</section>
+<footer>
+  <p>Synthetic instruments, scored in eighth notes. The counts use the score directly. Switching what you count leaves the audio alone.</p>
+  <a href="studies/00h-pocket.md">Read the four examples</a> · <a href="rhythm.html#halves">Turn the two halves</a> · <a href="studies/00g-halves.md">See the proof</a>
+</footer>
+</main>
+<script src="pocket_scores.js"></script>
+<script src="pocket_math.js"></script>
+<script src="pocket_audio.js"></script>
+<script src="pocket.js"></script>
+</body>
+</html>

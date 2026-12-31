@@ -23,7 +23,8 @@ GUIDES = {"RESULTS": "Results", "NOTEBOOK": "Notebook", "PROBES": "Compare readi
 STUDIES = sorted((ROOT/"studies").glob("*.md"))
 TITLES = {p: re.sub(r"^# (?:\d+ · )?", "", p.read_text().splitlines()[0]) for p in STUDIES}
 FALLBACK = {"02h": "variation", "03m": "nine", "03n": "eight", "05b": "t20"}
-EXERCISES = ("one-more-bar.html", "rhythm.html")
+EXERCISES = ("one-more-bar.html", "pocket.html", "rhythm.html")
+NODE = shutil.which("node")
 
 
 def number(path):
@@ -100,7 +101,7 @@ def links(text, base):
             href = raw[:-len("README.md")]+"essays.html"
         elif raw.endswith(".md"):
             href = raw[:-3]+".html"
-        elif raw.endswith((".py", ".js", ".json", ".txt")) or raw == "LICENSE":
+        elif raw.endswith((".py", ".cpp", ".js", ".json", ".txt")) or raw == "LICENSE":
             href = f"{REPO}/blob/main/{target.as_posix()}"
         else:
             return m[0]
@@ -111,8 +112,9 @@ def links(text, base):
 def player_link(path):
     source = path.read_text()
     for name in EXERCISES:
-        if name in source:
-            return name
+        match = re.search(re.escape(name) + r"(?:#[\w-]+)?", source)
+        if match:
+            return match[0]
     anchors = re.findall(r"listen\.html#([\w-]+)", source)
     clips = re.findall(r"audio/([\w-]+\.wav)", source)
     dest = FALLBACK.get(number(path)) or next(iter(anchors), None)
@@ -126,6 +128,8 @@ def article(path):
     prefix = "../" if study else ""
     name = url(path) if study else path.stem+".html"
     html = links(convert(path), path.parent)
+    if "<!-- pocket-downloads -->" in html:
+        html = html.replace("<!-- pocket-downloads -->", pocket_downloads(prefix) if NODE else "")
     heading = re.match(r'<h1 id="([^"]+)">(.+?)</h1>\n', html)
     title = TITLES[path] if study else unescape(heading[2])
     html = html[heading.end():].replace("<table>", '<div class="scroll-table" tabindex="0"><table>')
@@ -177,6 +181,11 @@ def library():
     page("essays.html", "Essays", body, "index", "essays.html")
 
 
+def pocket_downloads(prefix=""):
+    return (f'<p><a download href="{prefix}downloads/pocket.html">Download the offline player</a>'
+            f' · <a download href="{prefix}downloads/pocket.wav">Download the 50-second sampler (WAV)</a></p>')
+
+
 def players():
     for name in ("listen.html", *EXERCISES):
         text = links((ROOT/name).read_text(), ROOT)
@@ -184,6 +193,9 @@ def players():
             "<main>", assets("")+'<body><main>')
         text = text.replace("<body>", '<body class="player">'+menu("", name))
         text = text.replace("<main>", '<main id="content">')
+        if name == "pocket.html" and NODE:
+            subprocess.run([NODE, ROOT/"research/pocket_export.cjs", OUT/"downloads"], check=True)
+            text = text.replace("</footer>", pocket_downloads()+"</footer>")
         if name == "listen.html":
             jumps = "".join(f'<a href="#part-{i}">{t}</a>' for i, t in enumerate(TOPICS))
             sections = iter(range(len(TOPICS)))
