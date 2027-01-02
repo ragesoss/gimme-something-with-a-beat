@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#103336">
+<meta name="description" content="Sage Ross and Codex follow a plucked dobro string from the physics of sound to bluegrass, generative art and open knowledge.">
+<title>What do we know about music? · Sage Ross and Codex</title>
+<style>
+:root {
+  --paper:#fbf8f0; --ink:#142f31; --pine:#006855; --rust:#99462d;
+  --rule:#d9d7c9; --quiet:#536562; --gold:#ffca82;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:"Avenir Next","Segoe UI",system-ui,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+* { box-sizing:border-box }
+body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.5 var(--sans) }
+:focus-visible { outline:3px solid #357cc0; outline-offset:4px }
+::selection { background:#fbe1ad; color:#122f33 }
+a { color:var(--pine); text-decoration-thickness:1px; text-underline-offset:.17em }
+a:hover { text-decoration-thickness:2px }
+a[aria-describedby="ud-access"] { text-decoration-style:dotted }
+#ud-access { max-width:15rem; margin:1rem 0 0; font-size:.83rem; line-height:1.5; color:var(--quiet) }
+button,summary { cursor:pointer; color:inherit }
+.skip { position:absolute; top:-10rem; left:1rem; padding:.7rem; background:white; z-index:2 }
+.skip:focus { top:1rem }
+.wrap { width:min(89%,69rem); margin:auto }
+.mast,.brand,.meta,button { display:flex; align-items:center }
+.mast { justify-content:space-between; gap:1rem; padding-block:1.05rem }
+.brand { font:700 1.28rem/1.1 var(--serif); letter-spacing:-.038em; gap:.7rem; text-decoration:none; color:inherit }
+.brand svg { flex:none; width:2.15rem; height:2.15rem }
+.meta,button { font:600 .86rem/1.4 var(--sans) }
+.meta { gap:1.7rem; color:var(--quiet) }
+button { background:none; color:var(--pine); padding:.35rem 0 .35rem 1.5rem; border:0; border-left:1px solid var(--rule); gap:.5rem }
+button:hover { text-decoration:underline; text-underline-offset:4px }
+.hero { background:#103336; overflow:hidden; position:relative; color:var(--paper) }
+.cover { position:relative; padding-block:clamp(2.3rem,3.5vw,3.3rem) }
+.dobro { color:#80ae97; position:absolute; left:44%; height:100%; top:0; pointer-events:none }
+.eyebrow,h3,nav summary { font:750 .74rem/1.4 var(--sans); letter-spacing:.135em; text-transform:uppercase }
+.eyebrow { color:var(--gold); margin:0 0 1.05rem; display:flex; gap:.8rem; align-items:center }
+.eyebrow::before { content:""; width:2.3rem; height:1px; background:currentColor }
+h1 { font:400 clamp(3.35rem,5.8vw,5rem)/.99 var(--serif); letter-spacing:-.045em; margin:0 }
+h1 em { color:var(--gold) }
+.byline { color:#d1e1d8; font:1.07rem/1.45 var(--sans); margin:1.35rem 0 0 }
+.byline b { color:var(--paper); font-weight:600 }
+.reader { display:grid; grid-template-columns:24% minmax(0,1fr); gap:5.5%; padding-block:clamp(2.1rem,4vw,3.7rem) }
+nav { position:sticky; top:2rem; align-self:start; max-height:calc(100vh - 3.5rem); overflow:auto; padding:.6rem .3rem }
+nav summary { color:var(--quiet); margin-bottom:1.15rem; list-style:none; cursor:default }
+summary::-webkit-details-marker { display:none }
+nav ol { list-style:none; margin:0 0 1.45rem; padding:0 }
+nav a { color:var(--quiet); text-decoration:none; font-size:.92rem; line-height:1.35; font-weight:500 }
+nav ol a { padding:.62rem 0 .62rem .95rem; border-left:2px solid var(--rule); display:flex; gap:.83rem }
+nav ol span,h2 span { font:500 .81rem/1.5 var(--mono); letter-spacing:.03em }
+nav a:hover,nav a[aria-current] { color:var(--pine); border-color:var(--pine) }
+nav a[aria-current] { font-weight:700 }
+nav a[aria-current] span { font-weight:700 }
+nav .extra { display:inline-block; border-bottom:1px solid var(--rule); padding-bottom:.18rem; margin-bottom:.7rem; font-size:.88rem }
+nav .extra::after { content:" ↓" }
+nav .top { display:block; width:max-content; font-size:.85rem; padding:.3rem 0 }
+main { min-width:0 }
+main section,#planning { scroll-margin-top:2rem }
+section + section,#planning { margin-top:3.6rem; border-top:1px solid var(--rule); padding-top:2.2rem }
+h2,#planning summary { display:flex; align-items:baseline; font:400 clamp(2rem,3.15vw,2.85rem)/1.1 var(--serif); letter-spacing:-.037em; margin:0 0 1.9rem }
+h2 { display:block }
+h2 span { color:var(--pine); display:inline-block; font-size:1.03rem; margin-right:.5rem; vertical-align:.26em }
+.turn { display:grid; grid-template-columns:5.3rem minmax(0,1fr); margin-top:1.7rem }
+h3 { color:var(--pine); margin:.52rem 0 0; letter-spacing:.105em }
+.sage h3 { color:var(--rust) }
+.words { font:1.28rem/1.54 var(--serif); overflow-wrap:anywhere; max-width:34em; color:#202f2e }
+.sage .words { color:#492f24 }
+.words p,.words ul,.words ol { margin:0 0 .7em; text-wrap:pretty }
+.words>:last-child,.words li>p:last-child { margin-bottom:0 }
+.words ul,.words ol { padding-left:1.26em }
+.words li+li { margin-top:.28rem }
+.words li::marker { color:var(--pine); font-size:.88em }
+.words code { font:.83em var(--mono) }
+.words h4,.words h5 { font:600 1.2em/1.2 var(--serif); margin:1.35em 0 .7em }
+.words h4 { font-size:1.5em }
+.words hr { border:none; border-top:1px solid var(--rule); margin-block:1.7em }
+.words .equation { margin:1.1em 0; font-size:1.3em }
+blockquote { margin:1em 0; border-left:3px solid #d8ae71; padding:.25rem 0 .25rem 1.2em }
+table { border-collapse:collapse; margin:1.3em 0; width:100%; font:1rem/1.45 var(--sans); font-variant-numeric:tabular-nums }
+th,td { padding:.65rem .9rem; border-bottom:1px solid var(--rule) }
+th { background:#e6eee5; font-weight:650 }
+th:first-child,td:first-child { text-align:left }
+td:last-child { font-weight:650; color:var(--pine) }
+#planning summary { font-size:1.65rem; margin-bottom:0; justify-content:space-between; list-style:none; align-items:center; color:var(--pine) }
+#planning summary::after { content:"+"; font:400 1.55rem var(--sans) }
+#planning[open] summary::after { content:"−" }
+.note,footer { font:.91rem/1.55 var(--sans); color:var(--quiet) }
+.note { max-width:44rem; margin-bottom:0 }
+footer.wrap { padding:1.65rem 0 2.8rem; border-top:1px solid var(--rule); display:flex; gap:1.1rem; justify-content:space-between }
+footer a { flex:none }
+@media (max-width:1050px) {
+  .wrap { width:91% }
+  .dobro { left:46% }
+  .reader { grid-template-columns:24% minmax(0,1fr); gap:4% }
+  .turn { grid-template-columns:4.5rem minmax(0,1fr) }
+  .words { font-size:1.21rem }
+  nav ol a { font-size:.85rem; gap:.58rem; padding-left:.65rem }
+}
+@media (max-width:850px) {
+  .reader { max-width:44rem; display:block; padding-top:0 }
+  .cover { padding-block:2rem }
+  .dobro { height:auto; width:71%; left:49%; top:50%; transform:translateY(-50%) }
+  nav { top:0; z-index:1; background:var(--paper); max-height:80vh; border-bottom:1px solid var(--rule); padding:0; margin-bottom:2rem }
+  main section,#planning { scroll-margin-top:4rem }
+  nav summary { cursor:pointer; margin:0; padding:1.05rem 0; display:flex; justify-content:space-between; align-items:center }
+  nav summary::after { content:"+"; font:1.15rem/1 var(--sans); color:var(--pine) }
+  nav [open] summary::after { content:"−" }
+  nav .top { display:none }
+  nav .extra { margin-bottom:1.3rem }
+  nav ol { margin-bottom:1rem }
+  nav ol a { font-size:.96rem; gap:.9rem; padding:.7rem 1rem }
+  .brand { font-size:1.1rem }
+  .meta { gap:1rem; font-size:.8rem }
+  button { padding-left:1rem }
+  .byline { font-size:.95rem }
+}
+@media (max-width:680px) {
+  .wrap { width:89% }
+  .mast { padding-block:.84rem }
+  .brand { font-size:1.04rem; gap:.47rem }
+  .brand svg { width:1.8rem; height:1.8rem }
+  .meta time,button span { display:none }
+  button { border:0; padding:.4rem }
+  .cover { padding:1.7rem 0 }
+  h1 { font-size:clamp(2rem,8.9vw,3.5rem); line-height:1.04 }
+  .eyebrow { font-size:.66rem; margin-bottom:.9rem }
+  .eyebrow::before { width:1.4rem }
+  .byline { font-size:clamp(.78rem,3.1vw,.92rem); margin-top:1.2rem; max-width:74% }
+  .dobro { width:103vw; left:22%; mask-image:linear-gradient(to right,transparent 43%,black 58%); opacity:.9 }
+  .turn { display:block; margin-top:1.62rem }
+  h3 { font-size:.7rem; margin:0 0 .42rem }
+  .words { font-size:1.19rem; line-height:1.52 }
+  h2 { font-size:1.94rem; margin-bottom:1.5rem }
+  h2 span { font-size:.88rem; margin-right:.3rem }
+  section+section,#planning { margin-top:2.7rem; padding-top:1.75rem }
+  blockquote { padding-left:.87rem }
+  table { font-size:.86rem }
+  td,th { padding:.46rem .54rem }
+  footer.wrap { flex-direction:column }
+}
+@page { margin:17mm 19mm; @bottom-center {content:counter(page);font:9pt Georgia,serif;color:#52615c} }
+@media print {
+  body,.hero { background:white; color:black }
+  nav,button,.skip,.dobro,.brand svg,footer a,#planning summary::after { display:none }
+  .wrap,.words { width:100%; max-width:none }
+  .mast { padding:0 0 8pt; border-bottom:1pt solid #555 }
+  .brand { font-size:12pt }
+  .hero { overflow:visible }
+  .cover { padding:12pt 0 0 }
+  h1 { font-size:28pt }
+  h1 br,.eyebrow { display:none }
+  h1 em,.byline,.byline b { color:inherit }
+  .byline,.meta { font-size:10pt; margin:4pt 0 0 }
+  .reader { display:block; padding:14pt 0 }
+  .turn { display:block; margin-top:10pt }
+  .words { font-size:11.6pt; line-height:1.32 }
+  p,li { orphans:2; widows:2 }
+  .words p,.words ul,.words ol { margin-bottom:5pt }
+  h2,h3,h4,h5,summary { break-after:avoid }
+  h2 { font-size:20pt; margin-bottom:8pt }
+  h3 { font-size:8pt; margin-bottom:3pt }
+  table,blockquote,math,.equation,.sage { break-inside:avoid }
+  section+section,#planning { margin-top:15pt; padding-top:12pt }
+  #planning:not([open]) { display:none }
+  .words table { font-size:10pt }
+  footer.wrap { font-size:9pt; padding:8pt 0 0 }
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#string">Skip to the dialogue</a>
+<header>
+  <div class="mast wrap">
+    <a class="brand" href="https://ragesoss.github.io/gimme-something-with-a-beat/">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="10" fill="#143739"/>
+        <path d="M8 18v6m6-13v18m6-22v26m6-19v12m6-8v4" stroke="#ffc578" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      Gimme Something with a Beat
+    </a>
+    <div class="meta">
+      <time datetime="2027-01-01">1 January 2027</time>
+      <button type="button" aria-label="Print this dialogue" onclick="window.print()">
+        <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none" aria-hidden="true">
+          <path d="M6 8V3h12v5m-12 9H2V8h20v9h-4M6 14h12v7H6zM17 11h2"/>
+        </svg>
+        <span>Print</span>
+      </button>
+    </div>
+  </div>
+  <div class="hero">
+    <div class="cover wrap">
+      <p class="eyebrow">A dialogue</p>
+      <h1>What do we know <br>about <em>music?</em></h1>
+      <p class="byline"><b>Sage Ross</b> in conversation with <b>Codex</b></p>
+      <svg class="dobro" viewBox="0 0 680 350" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor">
+  <defs>
+    <linearGradient id="engraving" x1=".01" x2="1" y2="0">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".15" stop-color="white"/>
+    </linearGradient>
+    <mask id="taper"><rect width="680" height="350" stroke="none" fill="url(#engraving)"/></mask>
+    <pattern id="mesh" patternUnits="userSpaceOnUse" width="5" height="5">
+      <path d="M0 5L5 0M0 0L5 5" stroke="#9cc2aa" stroke-width=".65"/>
+    </pattern>
+    <pattern id="shade" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(40)">
+      <path d="M1 0V4" stroke="#83b3a2" stroke-opacity=".45" stroke-width="1.3"/>
+    </pattern>
+    <g id="port">
+      <circle r="42" fill="#103335" stroke-width="2"/>
+      <circle r="38"/><circle r="35" fill="url(#mesh)"/><circle r="32"/>
+    </g>
+    <path id="bout" d="M211 0C211-181 62-255-83-188C-173-146-196-107-266-133C-345-164-410-110-410 0S-345 164-266 133C-196 107-173 146-83 188C62 255 211 181 211 0Z"/>
+    <g id="fan">
+      <path d="M-38-128Q0-139 38-128M-15-46L-40-121M15-46L40-121M0-128V-44" stroke-width=".8"/>
+      <path d="M-29-117L-16-74M-20-120L-10-75M-10-122L-5-76M10-122L5-76M20-120L10-75M29-117L16-74" stroke-width="5.3" stroke-linecap="round" stroke="#0e3033"/>
+      <path d="M-32-116L-19-73M-23-119L-13-74M-13-122L-8-76M7-122L2-76M17-120L7-75M26-117L13-74" stroke="#bdd5b3" stroke-width="1.1"/>
+      <circle cy="-142" r="4" fill="#112f31" stroke="#ecc484"/>
+      <path d="M-2-140L2-144" stroke="#ecc484"/>
+      <path d="M-17-67Q0-72 17-67M-16-63Q0-68 16-63M-15-59Q0-64 15-59M-14-55Q0-60 14-55"/>
+    </g>
+    <g id="quarter">
+      <use href="#fan" transform="rotate(22.5)"/>
+      <use href="#fan" transform="rotate(67.5)"/>
+      <path d="M-126 0H-47M-119-8L-50-3M-119 8L-50 3" stroke-width="1.4" stroke="#b2cda9"/>
+    </g>
+    <g id="inlay" stroke="#e8c78a" fill="#c3b684">
+      <path d="M-7 0L0-6L7 0L0 6Z"/><circle r="2.5" fill="#103335" stroke="none"/>
+    </g>
+  </defs>
+  <g mask="url(#taper)">
+    <g transform="translate(470 161) rotate(-14)">
+      <use href="#bout" fill="#174445" stroke-width="2"/>
+      <use href="#bout" transform="scale(.988 .974)" stroke-width=".8" stroke="#cbd7ad"/>
+      <use href="#bout" transform="scale(.98 .96)" stroke-width="1.5"/>
+      <use href="#port" x="-262" y="-75"/>
+      <use href="#port" x="-262" y="75"/>
+      <circle r="155" stroke-width="2.6" fill="#0e3437"/>
+      <circle r="151" fill="url(#shade)" stroke="#d0c593"/>
+      <circle r="147"/><circle r="137"/>
+      <circle r="134" stroke-width="2"/>
+      <circle r="131" stroke-width=".8"/>
+      <use href="#quarter"/><use href="#quarter" transform="rotate(90)"/>
+      <use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/>
+      <circle r="48" stroke-width="2" fill="#174445"/>
+      <circle r="43"/><circle r="39" fill="url(#shade)"/>
+      <path d="M-600-29L-161-36V36L-600 29Z" fill="#0d3034" stroke-width="2"/>
+      <path d="M-600-26L-164-33V33L-600 26ZM-486-27V27M-437-28V28M-391-29V29M-348-29V29M-308-30V30M-271-31V31M-236-31V31M-203-32V32M-172-33V33" stroke-width="1.4"/>
+      <use href="#inlay" x="-413" y="-13"/><use href="#inlay" x="-413" y="13"/>
+      <use href="#inlay" x="-290"/><use href="#inlay" x="-220"/>
+      <path d="M211-13L110-32Q95-32 95-23V23Q95 32 110 32L211 13Z" fill="#113738" stroke="#dec283" stroke-width="1.5"/>
+      <path d="M210-10L111-26V26L210 10ZM206-7L116-20V20L206 7Z" fill="url(#shade)"/>
+      <path d="M-4-36H4V36H-4Z" fill="#bd9a63" stroke="#efd398"/>
+      <path d="M-610-16L103-22M-610-9L103-13M-610-3L103-4M-610 3L103 4M-610 9L103 13M-610 16L103 22" stroke="#f5c77e" stroke-width="1.45"/>
+      <path d="M103-22V22" stroke="#ffdf9a" stroke-linecap="round" stroke-width="4" stroke-dasharray=".1 8.7"/>
+      <rect x="-18" y="-53" width="36" height="106" rx="11" fill="#164143" stroke="#dac28b" stroke-width="1.5"/>
+      <rect x="-13" y="-48" width="26" height="96" rx="8" fill="url(#shade)"/>
+      <path d="M-9-30V30M9-30V30M-5-30V30M5-30V30" stroke-width="1.2"/>
+      <circle r="3" cy="39"/><circle r="3" cy="-39"/>
+    </g>
+  </g>
+</svg>
+
+    </div>
+  </div>
+</header>
+<div class="reader wrap">
+<nav aria-label="Dialogue">
+  <details id="contents" open>
+    <summary>In this dialogue</summary>
+    <ol>
+<li><a href="#string"><span>01</span>A vibrating string</a></li>
+<li><a href="#dobro"><span>02</span>The sound of a dobro</a></li>
+<li><a href="#choices"><span>03</span>How the band chooses</a></li>
+<li><a href="#sciota"><span>04</span>Playing Big Sciota</a></li>
+<li><a href="#math"><span>05</span>What can the math tell us?</a></li>
+<li><a href="#pictures"><span>06</span>Seeing the music</a></li>
+<li><a href="#knowledge"><span>07</span>Open knowledge</a></li>
+    </ol>
+    <a class="extra" href="#planning">Before the dialogue</a>
+    <a class="top" href="#top">Back to top ↑</a>
+    <p id="ud-access">Links with dotted underlines require access to Ugly Duckling’s private repository.</p>
+  </details>
+</nav>
+<main>
+<section id="string" aria-labelledby="string-title">
+<h2 id="string-title"><span>01</span> A vibrating string</h2>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>let's talk abut epistemology and music. what do we know about music from math and physic through acoustics and sound perception to the music i'm listening to and why i love it? we'll follow this through a single example: one musical note. i pluck the string of my dobro. what happens? start with the math of a string. (remember, concise!)</p>
+</div>
+</div>
+<div class="turn codex">
+<h3>Codex</h3>
+<div class="words">
+<p>Start with an ideal string. It has length, mass and tension. It's perfectly flexible, and both ends are fixed.</p>
+<p>When you pluck it, a disturbance travels along the string at a speed determined by</p>
+<p class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><msqrt><mfrac><mi>T</mi><mi>μ</mi></mfrac></msqrt></mrow><annotation encoding="application/x-tex">
+v=\sqrt{\frac{T}{\mu}}
+</annotation></semantics></math></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> is the tension and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math> is the mass per unit length.</p>
+<p>That gives us our first prediction about music, before we've heard anything.</p>
+<p>And our first epistemological distinction. <strong>We can prove something about the mathematical string. We have to investigate how well it describes your dobro.</strong></p>
+<p>Links: String vibration (<a href="https://en.wikipedia.org/wiki/String_vibration">Wikipedia</a> · <a href="https://agpedia.org/string-vibration">Agpedia</a>), wave equation, tension, linear density.</p>
+</div>
+</div>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>But this is a real string. Why should it behave like a simple equation? What exactly is it made of? What what's going on with molecular forces, and how those go all the way from quarks and electrons whatnot to real string that somebody manufactured for my instrument? (concise!)</p>
+</div>
+</div>
+<div class="turn codex">
+<h3>Codex</h3>
+<div class="words">
+<p>Take the low D on your 60D. <a href="https://www.daddario.com/collections/acoustic-guitar-strings/products/ej42-phosphor-bronze-acoustic-guitar-strings-resophonic-16-56">D’Addario</a> makes it by winding phosphor bronze around a hexagonal high-carbon steel core.</p>
+<p>Zoom in.</p>
+<ul>
+<li><a href="https://www.energy.gov/science/doe-explainsquarks-and-gluons">Quarks and gluons</a> make up protons and neutrons, which form atomic nuclei.</li>
+<li>Electrons bind atoms together in crystalline structures through <a href="https://en.wikipedia.org/wiki/Metallic_bonding">metallic bonding</a>.</li>
+<li>Stretch the metal slightly and electromagnetic forces pull the atoms back towards their equilibrium positions. That's the origin of <a href="https://en.wikipedia.org/wiki/Elasticity_(physics)">elasticity</a>.</li>
+</ul>
+<p>Zoom back out. Trillions upon trillions of atoms move collectively. At the wavelengths we're interested in, we can treat the wire as continuous.</p>
+<p><strong>That's why such a simple equation can work.</strong> The microscopic complexity survives in a handful of measurable properties.</p>
+<p>I'd also link to steelmaking, wire drawing, metallurgy and emergence.</p>
+</div>
+</div>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>tell me about the equation. what concepts does it use?</p>
+</div>
+</div>
+<div class="turn codex">
+<h3>Codex</h3>
+<div class="words">
+<p class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><msqrt><mfrac><mi>T</mi><mi>μ</mi></mfrac></msqrt></mrow><annotation encoding="application/x-tex">
+v=\sqrt{\frac{T}{\mu}}
+</annotation></semantics></math></p>
+<p>It brings together three physical concepts.</p>
+<ul>
+<li><strong>Tension</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> — how hard the string is being pulled.</li>
+<li><strong>Linear density</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math> — how much mass there is per unit of length.</li>
+<li><strong>Wave speed</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> — how fast a disturbance travels along the string.</li>
+</ul>
+<p>Underneath it is Newton's second law, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mi>m</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">F=ma</annotation></semantics></math>. Tension supplies the restoring force. Mass resists acceleration.</p>
+<p>There are also mathematical ideas hiding in plain sight. Division, square roots, proportionality and dimensional analysis.</p>
+<p>And deriving the equation takes us into calculus, geometry and differential equations.</p>
+<p>I'd link each of those concepts, plus <a href="https://en.wikipedia.org/wiki/String_vibration">string vibration</a> (<a href="https://agpedia.org/string-vibration">Agpedia</a>).</p>
+</div>
+</div>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>and this predicts how a real metal string differs from an ideal string making sine waves?</p>
+</div>
+</div>
+<div class="turn codex">
+<h3>Codex</h3>
+<div class="words">
+<p>No. That's where the ideal model starts to break down.</p>
+<p>An ideal flexible string vibrates at frequencies that are exact multiples of its fundamental frequency.</p>
+<p>A real metal string resists bending. Higher modes require sharper bends, so their frequencies are progressively sharper than the ideal equation predicts.</p>
+<p>We can extend our model to account for that stiffness.</p>
+<p>The resulting departure from the harmonic series is called <strong>inharmonicity</strong> (<a href="https://en.wikipedia.org/wiki/Inharmonicity">Wikipedia</a> · <a href="https://agpedia.org/inharmonicity">Agpedia</a>).</p>
+<p>And it's something Ugly Duckling can use to help identify which string you played.</p>
+</div>
+</div>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>okay... "stiffness". how close is that model to what we actually measure with a microphone when i pluck that dobro string?</p>
+</div>
+</div>
+<div class="turn codex">
+<h3>Codex</h3>
+<div class="words">
+<p>I checked <a aria-describedby="ud-access" title="Requires access to Ugly Duckling’s private repository" href="https://github.com/ragesoss/dobro-transcription/blob/6cf6e8d2b691e50186f7c54c873cf4c0f3707bed/exercises/dobro/009-timbre-grid/takes.md">four recorded plucks of the low D on your 60D</a>.</p>
+<p>I used the first pluck to estimate stiffness, then tested the other three against both models, using their measured fundamental frequencies.</p>
+<table aria-label="Measured error for the two string models">
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">Median error across 44 upper partials</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ideal string</td>
+<td style="text-align: right;">5.9 cents</td>
+</tr>
+<tr>
+<td>Stiff string</td>
+<td style="text-align: right;">1.9 cents</td>
+</tr>
+</tbody>
+</table>
+<p>A cent is one hundredth of a semitone.</p>
+<p>Here's the interesting part. <strong>All 44 measured frequencies were higher than the stiff-string model predicted.</strong></p>
+<p>We've explained much of the discrepancy, and uncovered another one.</p>
+<p>I'd link to inharmonicity, cents, spectral analysis, model fitting and measurement error.</p>
+</div>
+</div>
+</section>
+
+<section id="dobro" aria-labelledby="dobro-title">
+<h2 id="dobro-title"><span>02</span> The sound of a dobro</h2>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>a dobro has a really particular tone. what else do we know about why a dobro sounds the way it sounds?</p>
+</div>
+</div>
+<div class="turn codex">
+<h3>Codex</h3>
+<div class="words">
+<p>When you pluck a string, you set the whole instrument vibrating.</p>
+<p>The bridge transfers energy through eight metal legs to a thin aluminum cone. The cone vibrates, the air inside the body vibrates, the wood vibrates, and all of these vibrations interact.</p>
+<p>Each has its own resonances. Some frequencies radiate efficiently. Others linger. That's a big part of <strong>timbre</strong> (<a href="https://en.wikipedia.org/wiki/Timbre">Wikipedia</a> · <a href="https://agpedia.org/timbre">Agpedia</a>).</p>
+<p>UD has measured one striking difference between your instruments. Across the same 24 plucks, a prominent body resonance appears near 170 Hz on your Beard and 225 Hz on your 60D.</p>
+<p>Exactly which resonances give the dobro its characteristic metallic sound remains an <a href="https://www.its.caltech.edu/~politzer/resonator-guitar/resonator-guitar.pdf">open research question</a>.</p>
+<p>I'd also link <a href="https://agpedia.org/resonator-guitar-acoustics">resonator guitar acoustics</a>, coupled oscillators, damping and acoustic radiation.</p>
+</div>
+</div>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>okay. sounds like there's a lot we don't know, but could probably figure out if i spent some time making really good recordings and measurements. or if other people got involved with the project.</p>
+</div>
+</div>
+<div class="turn codex">
+<h3>Codex</h3>
+<div class="words">
+<p>And that could be one of the purposes of this project. Wherever we encounter a gap in our understanding, we can explain what experiment might close it and invite people to participate.</p>
+<p>For example, how much of a dobro's distinctive sound comes from its cone? What changes when you replace the cone but keep everything else as nearly identical as possible? Can listeners reliably hear the difference?</p>
+<p>Someone with a dobro, a microphone and a spare cone could contribute to answering that question.</p>
+<p>I'd link experimental design, controlled experiments, blind testing, reproducibility and citizen science.</p>
+</div>
+</div>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>okay, let's jump ahead. i know Ugly Duckling String Band plays musical sounds. it doesn't really sound like a dobro, but i can tell it's trying to. how does it make a dobro sound?</p>
+</div>
+</div>
+<div class="turn codex">
+<h3>Codex</h3>
+<div class="words">
+<p>The band actually plays recordings of <strong>your Beard dobro</strong>.</p>
+<p>It uses a <a href="https://en.wikipedia.org/wiki/SoundFont">SoundFont</a> (<a href="https://agpedia.org/soundfont">Agpedia</a>) containing 44 samples of 22 different notes, each picked softly and hard.</p>
+<p>For pitches it doesn't have, it speeds up or slows down a nearby recording. It can also change playback speed continuously to simulate a slide.</p>
+<p>There's a problem with that. When you slide a steel bar along a real string, the resonances of the instrument's body stay roughly where they are. When you speed up a recording, everything moves together.</p>
+<p>UD also has two other ways of making a dobro sound, both experimental. One reconstructs sounds from acoustic measurements. The other starts with the physics of the instrument.</p>
+</div>
+</div>
+</section>
+
+<section id="choices" aria-labelledby="choices-title">
+<h2 id="choices-title"><span>03</span> How the band chooses</h2>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>and when it plays that note, it's generally part of playing a whole song or fiddle tune. how does it know what to play?</p>
+</div>
+</div>
+<div class="turn codex">
+<h3>Codex</h3>
+<div class="words">
+<p>It starts with a <a href="https://en.wikipedia.org/wiki/Chord_chart">chord chart</a> (<a href="https://agpedia.org/chord-chart">Agpedia</a>), a tempo, and sometimes a melody.</p>
+<p>Then it applies several kinds of musical knowledge.</p>
+<ul>
+<li><strong>Harmony.</strong> Which notes belong to the current chord?</li>
+<li><strong>Rhythm.</strong> Where are we in the beat and the bar?</li>
+<li><strong>Form.</strong> Where are we in the tune?</li>
+<li><strong>Style.</strong> What would a bluegrass dobro player typically play here?</li>
+<li><strong>Technique.</strong> Which notes can a player actually reach with the steel bar?</li>
+</ul>
+<p>When the dobro takes a break, UD can preserve the melody's important landing notes and improvise between them. It uses weighted random choices to introduce variety.</p>
+<p>The interesting question is how much of what makes something sound like <em>bluegrass</em> we can express as rules like these.</p>
+</div>
+</div>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>"applies musical knowledge"... what's that mean? UD is a normal computer program, not an LLM. how could it apply knowledge?</p>
+</div>
+</div>
+<div class="turn codex">
+<h3>Codex</h3>
+<div class="words">
+<p>By encoding knowledge explicitly in the program.</p>
+<p>For example, UD has a list of the six pitches of a dobro's open strings. It has a rule that moving the bar up one fret raises each pitch by one semitone. It knows a major chord consists of a root, a major third and a perfect fifth.</p>
+<p>From those facts, it can work out where to put the bar to play a D major chord.</p>
+<p>It also has a preference for moving the bar as little as possible. That's a different kind of knowledge — a musician's rule of thumb.</p>
+<p>This is a form of <strong>symbolic artificial intelligence</strong>.</p>
+<p>I'd link knowledge representation, symbolic AI, algorithms, heuristics and <a aria-describedby="ud-access" title="Requires access to Ugly Duckling’s private repository" href="https://github.com/ragesoss/dobro-transcription/blob/6cf6e8d2b691e50186f7c54c873cf4c0f3707bed/pipeline/src/transcribe/idiom/dobro_bar.py">the actual code</a>.</p>
+</div>
+</div>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>"encoding knowledge explicitly" ... where did the knowledge come from? who encoded it? how? i know how computers work, i just don't know how this program works.</p>
+</div>
+</div>
+<div class="turn codex">
+<h3>Codex</h3>
+<div class="words">
+<p>I traced the dobro backing part to its original commit, <a aria-describedby="ud-access" title="Requires access to Ugly Duckling’s private repository" href="https://github.com/ragesoss/dobro-transcription/commit/978d8456d4d0b54a1cca70f3e109b58a17847655"><code>978d8456d4</code></a>, on October 31.</p>
+<p>You asked for a dobro backing part. <strong>Claude Opus 5.5 wrote the implementation</strong>, drawing on its knowledge of music and the project's existing instrument models.</p>
+<p>For example, Claude devised a scoring system for choosing chord positions.</p>
+<ul>
+<li>Include the root and third — 2 points each.</li>
+<li>Put the root on the bottom — 0.5 extra points.</li>
+<li>Slant the bar — lose 2 points.</li>
+<li>Move the bar — lose 0.2 points per fret.</li>
+</ul>
+<p>Those weights were educated guesses. You then evaluated the musical results in five blind listening comparisons.</p>
+<p>So there's an interesting provenance question here. Some of UD's musical knowledge comes from an LLM's training, some from your experience, and some from experiments.</p>
+<p>I'd link <a aria-describedby="ud-access" title="Requires access to Ugly Duckling’s private repository" href="https://github.com/ragesoss/dobro-transcription/blob/6cf6e8d2b691e50186f7c54c873cf4c0f3707bed/pipeline/src/transcribe/idiom/dobro_bar.py#L128">the scoring function</a>, <a aria-describedby="ud-access" title="Requires access to Ugly Duckling’s private repository" href="https://github.com/ragesoss/dobro-transcription/blob/6cf6e8d2b691e50186f7c54c873cf4c0f3707bed/docs/ledger.md#L6739">the parameter ledger</a> and <a aria-describedby="ud-access" title="Requires access to Ugly Duckling’s private repository" href="https://github.com/ragesoss/dobro-transcription/blob/6cf6e8d2b691e50186f7c54c873cf4c0f3707bed/docs/findings.md#L31914">your listening results</a>.</p>
+</div>
+</div>
+</section>
+
+<section id="sciota" aria-labelledby="sciota-title">
+<h2 id="sciota-title"><span>04</span> Playing <i>Big Sciota</i></h2>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>right. i've been building this UD codebase for the last few months, which has spun off into a few related repos. i haven't looked at much of the code, but i've been playing with app and discussing how it should be designed, trying to be as intentional and systematic as i can manage while leaving the implementation to AI coding agents (mainly claude and codex). it's been fun exploring what i can build with these tools, and the encyclopedist in me keeps bringing me back to trying to connect different kinds of knowledge. let's get back to the music. say i'm playing the Big Sciota backing track. what happens?</p>
+</div>
+</div>
+<div class="turn codex">
+<h3>Codex</h3>
+<div class="words">
+<p>UD loads the <a aria-describedby="ud-access" title="Requires access to Ugly Duckling’s private repository" href="https://github.com/ragesoss/dobro-transcription/blob/6cf6e8d2b691e50186f7c54c873cf4c0f3707bed/unit/bundles/jam-us/charts/jam-big-sciota/chords.txt">Big Sciota chord chart</a>. It specifies the key of G, 100 beats per minute, and an AABB form.</p>
+<p>After the count-in, the band starts playing a G chord.</p>
+<ul>
+<li>The bass alternates G and D.</li>
+<li>The guitar plays boom-chuck.</li>
+<li>The mandolin chops between the beats.</li>
+<li>The other instruments choose backing patterns appropriate to their roles.</li>
+</ul>
+<p>Every 600 milliseconds, another beat. Halfway through the third bar, the chord changes to C, and each musician has a new decision to make.</p>
+<p>Interestingly, the chart itself says almost nothing about what makes this sound like bluegrass. <strong>Most of that knowledge lives in the code that interprets it.</strong></p>
+<p>I'd link fiddle tunes, musical form, meter, chord progressions, accompaniment and the <a aria-describedby="ud-access" title="Requires access to Ugly Duckling’s private repository" href="https://github.com/ragesoss/dobro-transcription/blob/6cf6e8d2b691e50186f7c54c873cf4c0f3707bed/pipeline/src/ud/band.py#L3290">band's decision-making code</a>.</p>
+</div>
+</div>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>but the code does embody some idea of how to try to take a chort chart and play it as a bluegrass chart, using sampled instruments. and rendered with SoundFonts and a copy of csound that has been compiled to run in a browser, is that right? where'd that code come from? how was it made?</p>
+</div>
+</div>
+<div class="turn codex">
+<h3>Codex</h3>
+<div class="words">
+<p>Almost. <strong>Ugly Duckling uses FluidSynth. Mode Collapse uses Csound.</strong> Both run in the browser.</p>
+<p>Three different programming projects come together in UD.</p>
+<ul>
+<li><strong>The musical decisions</strong> — Python code developed by Claude and Codex under your direction, drawing on musical conventions, your feedback and experiments.</li>
+<li><strong>Running Python in a browser</strong> — <a href="https://pyodide.org/">Pyodide</a>, an open-source project that compiles Python's interpreter to WebAssembly.</li>
+<li><strong>Making the sound</strong> — <a href="https://www.fluidsynth.org/">FluidSynth</a>, an open-source synthesizer originally developed by <a href="https://github.com/FluidSynth/fluidsynth/blob/master/AUTHORS">Peter Hanappe and collaborators</a>.</li>
+</ul>
+<p>Claude wrote <a aria-describedby="ud-access" title="Requires access to Ugly Duckling’s private repository" href="https://github.com/ragesoss/dobro-transcription/blob/6cf6e8d2b691e50186f7c54c873cf4c0f3707bed/pipeline/tools/fluid_wasm/build.sh">UD's build recipe</a> to compile FluidSynth to WebAssembly using Emscripten. In 32 of 36 tests, the browser and desktop versions produced bit-for-bit identical audio.</p>
+<p>I'd link SoundFont, MIDI, Python, C, compilers, WebAssembly, open-source software and the histories of those projects.</p>
+</div>
+</div>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>open source software is fucking amazing</p>
+</div>
+</div>
+<div class="turn codex">
+<h3>Codex</h3>
+<div class="words">
+<p>It really is. Decades of work by thousands of people, available for someone with a dobro and a $5 computer to build a string band.</p>
+<p>And the knowledge flows both ways. Your project has already contributed <a aria-describedby="ud-access" title="Requires access to Ugly Duckling’s private repository" href="https://github.com/ragesoss/dobro-transcription/blob/6cf6e8d2b691e50186f7c54c873cf4c0f3707bed/ambient-room/upstream/README.md">patches to Csound</a>.</p>
+<p>There's a deep kinship between open-source software, science, Wikipedia and traditional music. People inherit something, learn how it works, make it their own, and pass it on.</p>
+</div>
+</div>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>okay, so where does bluegrass knowledge come into the codebase?</p>
+</div>
+</div>
+<div class="turn codex">
+<h3>Codex</h3>
+<div class="words">
+<p>There's an entire module called <a aria-describedby="ud-access" title="Requires access to Ugly Duckling’s private repository" href="https://github.com/ragesoss/dobro-transcription/blob/6cf6e8d2b691e50186f7c54c873cf4c0f3707bed/pipeline/src/transcribe/genre/style.py">style.py</a> devoted to bluegrass and old-time musical conventions.</p>
+<p>Here's one example. I just ran UD's backing logic over the opening G chord of <em>Big Sciota</em>, with the dobro as the only additional backing instrument.</p>
+<ul>
+<li><strong>Mandolin playing:</strong> the dobro plays a forward roll followed by a backward roll.</li>
+<li><strong>Mandolin absent:</strong> the dobro takes over the chop.</li>
+</ul>
+<p>Three layers of code make that happen.</p>
+<ol type="1">
+<li><a aria-describedby="ud-access" title="Requires access to Ugly Duckling’s private repository" href="https://github.com/ragesoss/dobro-transcription/blob/6cf6e8d2b691e50186f7c54c873cf4c0f3707bed/pipeline/src/transcribe/genre/style.py#L4309">Style</a> says someone should cover the offbeat.</li>
+<li><a aria-describedby="ud-access" title="Requires access to Ugly Duckling’s private repository" href="https://github.com/ragesoss/dobro-transcription/blob/6cf6e8d2b691e50186f7c54c873cf4c0f3707bed/pipeline/src/ud/bandbacking.py#L130">Band coordination</a> decides who.</li>
+<li><a aria-describedby="ud-access" title="Requires access to Ugly Duckling’s private repository" href="https://github.com/ragesoss/dobro-transcription/blob/6cf6e8d2b691e50186f7c54c873cf4c0f3707bed/pipeline/src/transcribe/idiom/dobro_bar.py">Instrument technique</a> determines how.</li>
+</ol>
+<p>That's a little piece of bluegrass culture translated into executable code.</p>
+<p>I'd link bluegrass music, ensemble playing, chop chords, rolls and musical texture.</p>
+</div>
+</div>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>that tells me some of the things it does, but not where the knowledge came from.</p>
+</div>
+</div>
+<div class="turn codex">
+<h3>Codex</h3>
+<div class="words">
+<p>I traced that particular rule back through the project's history.</p>
+<p>On October 23, <a aria-describedby="ud-access" title="Requires access to Ugly Duckling’s private repository" href="https://github.com/ragesoss/dobro-transcription/blob/6cf6e8d2b691e50186f7c54c873cf4c0f3707bed/docs/findings.md#L12423">you explained</a> how bluegrass musicians share rhythmic responsibilities, including the mandolin's chop, the banjo's rolls and the guitar's boom-chuck.</p>
+<p>On October 30, Claude implemented a simplified rule for distributing those responsibilities. I found no cited musical source for the precise rule it chose.</p>
+<p>On October 31, <a aria-describedby="ud-access" title="Requires access to Ugly Duckling’s private repository" href="https://github.com/ragesoss/dobro-transcription/blob/6cf6e8d2b691e50186f7c54c873cf4c0f3707bed/docs/findings.md#L31924">you evaluated the result</a> and found it musically useful despite its limited authenticity.</p>
+<p><strong>There's a gap in the provenance.</strong> We can trace your contribution and Claude's implementation. We can't trace whatever Claude already understood about bluegrass to the particular musicians, recordings or writings it learned from.</p>
+</div>
+</div>
+</section>
+
+<section id="math" aria-labelledby="math-title">
+<h2 id="math-title"><span>05</span> What can the math tell us?</h2>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>right. we don't get much insight into how claude or codex agents work, except what we know about LLMs and agentic system more generally (plus the codebase of their clients, and benchmarks, and what employees and former employees have said, and what we know from playing with them). so, i've used what i know about bluegrass — as part of a community that makes bluegrass music together, and as someone who has spent a fair bit of time practicing my instruments — to try to build something fun to practice with, and to play around with LLMs for writing software. how does this repo figure in?</p>
+</div>
+</div>
+<div class="turn codex">
+<h3>Codex</h3>
+<div class="words">
+<p>I think this repo asks a larger question.</p>
+<p><strong>What can we learn about music by trying to teach a computer to play it?</strong></p>
+<p>Building Ugly Duckling forces you to make explicit things you've learned implicitly through years of playing with other musicians. That gives us something we can examine, formalize, test and share.</p>
+<p>This repo is where we can follow those investigations wherever they lead, even when they have no immediate application to improving the software.</p>
+<p>It's also an experiment in encyclopedism. Can we connect the knowledge of a bluegrass picking community to the accumulated knowledge of physics, mathematics, computer science, psychology and musicology through a single musical experience?</p>
+<p>I'd link tacit knowledge, communities of practice, experimental mathematics, computational musicology and epistemology.</p>
+</div>
+</div>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>i thought this repo was about math.</p>
+</div>
+</div>
+<div class="turn codex">
+<h3>Codex</h3>
+<div class="words">
+<p>It is. Music gives us the mathematical problems.</p>
+<p>For example, suppose two dobro strings are ringing simultaneously, and some of their partials overlap. Given a finite set of measurements, can we determine when each string was picked?</p>
+<p>That's an <a href="https://en.wikipedia.org/wiki/Inverse_problem">inverse problem</a>. We can sometimes prove that an answer is unique, that several answers are possible, or that one additional measurement would settle the question.</p>
+<p><a href="https://ragesoss.github.io/gimme-something-with-a-beat/studies/03o-ringing.html">We've already done some of that mathematics.</a></p>
+<p>The larger narrative gives readers a reason to care about the maths, and a way to understand where the interesting unsolved problems come from.</p>
+</div>
+</div>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>i love math, but mostly in the way that Donald Duck does in Donald in Mathmagic Land. i certainly don't trust my math knowledge to know when things are hallucinated or whether the math actually maths. but my friend Protonk takes this pretty seriously. what kind of math are we doing?</p>
+</div>
+</div>
+<div class="turn codex">
+<h3>Codex</h3>
+<div class="words">
+<p>A lot of what we're doing is <strong>the mathematics of incomplete information</strong>. What can you know from what you can observe?</p>
+<p>That takes us into several branches of mathematics.</p>
+<ul>
+<li><strong>Harmonic analysis</strong> — taking sounds apart.</li>
+<li><strong>Linear algebra</strong> — separating overlapping vibrations.</li>
+<li><strong>Combinatorics</strong> — counting possible rhythms and performances.</li>
+<li><strong>Inverse problems</strong> — working backwards from sound to its cause.</li>
+<li><strong>Experimental design</strong> — figuring out what to measure next.</li>
+</ul>
+<p>Protonk explores similar questions in <a href="https://github.com/Protonk/Dovetail">Dovetail</a>, including formally verified proofs using Lean and Rocq.</p>
+<p>Our <a href="https://ragesoss.github.io/gimme-something-with-a-beat/studies/06a-one-more-bar.html">One more bar</a> responds directly to his <em>Seven Beats</em>. It's a puzzle you can play, a mathematical argument you can follow, and a calculation that checks every one of 112 possible histories.</p>
+<p>I'd like those three ways of engaging with the mathematics to be a recurring feature here. And to be explicit about which results have actually been independently verified.</p>
+</div>
+</div>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>is this math good for anything?</p>
+</div>
+</div>
+<div class="turn codex">
+<h3>Codex</h3>
+<div class="words">
+<p>Potentially, yes. Some of it already is.</p>
+<p>Take our <a href="https://ragesoss.github.io/gimme-something-with-a-beat/studies/03o-ringing.html">two overlapping dobro strings</a>. We found a case where the best way to determine what happened during a note was to listen to a moment <strong>before the note began</strong>.</p>
+<p>That suggests a practical improvement to UD's transcription algorithms.</p>
+<p>More generally, the mathematics can tell us when a better algorithm might help, when we need better measurements, and when the information we've collected simply cannot answer our question.</p>
+<p>We haven't established how much of this particular result carries over to real recordings. That's an experiment worth doing.</p>
+</div>
+</div>
+</section>
+
+<section id="pictures" aria-labelledby="pictures-title">
+<h2 id="pictures-title"><span>06</span> Seeing the music</h2>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>what about visualizations? that's what makes a computer program fun to use, sometimes. some of the math we've done here, playing with toy problems of musical logic or sound processing (or testing computationally on UD audio output) is also incorporated into some of the visualizations in Mode Collapse.</p>
+</div>
+</div>
+<div class="turn codex">
+<h3>Codex</h3>
+<div class="words">
+<p>Try <a href="https://modecollapse.ragesoss.com/?study=Spectrogram#big-sciota">Big Sciota in Mode Collapse’s Spectrogram</a>. A single note draws a whole landscape of peaks. Remember our <a href="https://ragesoss.github.io/gimme-something-with-a-beat/studies/03o-ringing.html">problem of telling two ringing strings apart</a>? Now you can <em>see</em> the problem.</p>
+<p>Then try <a href="https://modecollapse.ragesoss.com/?study=Glider#down-yonder">Glider</a>. Two lights travel according to <a href="https://github.com/Protonk/swirl/blob/main/notes/GLIDER.md">a mathematical rule Protonk discovered</a>. A melody note outside the key, landing on a beat, breaks the pair. Between beats, it just makes a light brighter.</p>
+<p>There's a lovely distinction here. The spectrogram lets you see something about sound. Glider lets you see an interpretation of music. And somebody had to decide what that interpretation would be.</p>
+</div>
+</div>
+</section>
+
+<section id="knowledge" aria-labelledby="knowledge-title">
+<h2 id="knowledge-title"><span>07</span> Open knowledge</h2>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>and while we're back on Big Sciota, it's a good time to plug this back to encyclopedic perspective. this is a traditional bluegrass fiddle tune. how does it connect to the world of open knowledge outside the scope of my software repos?</p>
+</div>
+</div>
+<div class="turn codex">
+<h3>Codex</h3>
+<div class="words">
+<p>I’ll check the tune’s history and look for recordings, tune collections, and encyclopedia pages we can link to.</p>
+</div>
+</div>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>whoa.</p>
+<p>i don't want AI slop research here. i want you to talk about how you can know something about Big Sciota with confabulating or searching the web. that's built into the Ugly Duckling String Band, via the library... actually nevermind, we're back to something i know so i'll just explain. the <a aria-describedby="ud-access" title="Requires access to Ugly Duckling’s private repository" href="https://github.com/ragesoss/dobro-transcription/blob/6cf6e8d2b691e50186f7c54c873cf4c0f3707bed/unit/bundles/works.toml#L306-L389">library page for Big Sciota</a> can link out to things like <a href="https://secondhandsongs.com/work/236185">Second Hand Songs</a>, which collects recordings of one song so you can see how different people have done it. and then i made an article for it on <a href="https://agpedia.org/big-sciota">Agpedia</a> (which you were about to do the low-rent version of, a quick web search to say what you could find about Big Sciota). and that lets you see which sources were accessed to support which claims in the article, and makes the AI agent jump through some hoops to prove it has accessed the rules and cited its sources. and <a href="https://www.wikidata.org/wiki/Q142998569">Wikidata</a>, which interlinks different collections of knolwedge that related to Big Sciota. open knowledge, fuck yeah!</p>
+</div>
+</div>
+<div class="turn codex">
+<h3>Codex</h3>
+<div class="words">
+<p>I missed the point. The library itself is part of the answer to the epistemological question.</p>
+<ul>
+<li><strong><a href="https://secondhandsongs.com/work/236185">SecondHandSongs</a></strong> lets us explore different performances of the same work.</li>
+<li><strong><a href="https://agpedia.org/big-sciota">Agpedia</a></strong> lets us inspect the evidence behind individual claims about it.</li>
+<li><strong><a href="https://www.wikidata.org/wiki/Q142998569">Wikidata</a></strong> connects independently maintained collections of knowledge about it.</li>
+</ul>
+<p>And there's a wonderful musical question hiding inside all that infrastructure. <strong>What makes two performances of Big Sciota instances of the same tune?</strong></p>
+</div>
+</div>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>yeah! it's fun. and i've had more fun exploring those visualizations. i'm not much of a visual artist — and not much of a creative coder when it comes generative art — but i love seeing what other people make with code. working on those visualizations brings me around to quoting the chat that led up to this dialog, the philosophy i'm trying to take through these projects:</p>
+<blockquote><p>"the goal is to have a software system that minimizes the role of LLM or proprietary ML model input on the artistic or interactive output. this is a thread that carries through to the related projects Mode Collapse, Stray Signals, and Stray Signals Collection. we're starting aesthetically from carefully curated human-made generative art, and using an image model we trained ourselves, and using non-LLM (mainly human-composed) music compositions as input. The generative system gives us tools to explore that space without relying on an LLM. At every level of the system, that's our goal: build something out of components we understand better than we understand how the LLM was trained and works."</p></blockquote>
+</div>
+</div>
+<div class="turn codex">
+<h3>Codex</h3>
+<div class="words">
+<p>That gives us a throughline from open knowledge to generative art. <strong>Where did this come from, and how much of it can I understand?</strong></p>
+<p>Take <a href="https://modecollapse.ragesoss.com/?study=Glider#down-yonder">Glider</a>. We can trace the visual idea back to <a href="https://protonk.github.io/swirl/glider/">Protonk’s original work</a>, examine the mathematics, and inspect the <a href="https://github.com/ragesoss/mode-collapse/blob/be6038c872622d8b76942ffabb245530a27942ae/web/art.js">code connecting it to musical events</a>.</p>
+<p>An LLM helped build the instrument. We can explore how the instrument works independently of that LLM.</p>
+<p>How far can we take that principle when we get to the image generation in Stray Signals Collection?</p>
+</div>
+</div>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>now you're trying to tempt me to spend more time doing AI model training. i won't fall for it. we're done here.</p>
+</div>
+</div>
+</section>
+
+<details id="planning">
+  <summary>Before the dialogue</summary>
+  <p class="note">The planning conversation and Codex’s first draft, in the order they appeared in the chat.</p>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>i figured out what the main page of this repo is. it explains what we know about music, up from the math of a vibrating string to the molecules in a plucked string to the material they are made of and its molecular structure to the physics model of a string that has stiffness and has its inharmonicities modeled, to acoustics of air and how it interacts with the instrument body, to pitch and our understanding of pitch perception, to tonality and what we know about consonance and dissonance, to rhythm and harmony, to western harmony, to song form, to genre, to bluegrass and how to analyze it when you hear it, to visualizations that let you explore the music in visual language (and visual ideas in musical language). it will use UD and its sister apps as the throughline for this narrative, and show where the math is and where the gaps in the math are.</p>
+<p>we can talk through it one phase at a time.</p>
+</div>
+</div>
+<div class="turn codex">
+<h3>Codex</h3>
+<div class="words">
+<p>I think the main page could be a single, continuous exploration of <strong>what we know about music, how we know it, and what we still can't explain.</strong></p>
+<p>And there's a lovely way to keep that exploration grounded. At every level, we have three things we can try.</p>
+<ul>
+<li><strong>Ugly Duckling</strong> — Can we recognize it when we hear it?</li>
+<li><strong>Mode Collapse</strong> — Can we make it happen deliberately?</li>
+<li><strong>Stray Signals</strong> — Can we see it, play with it, and discover something through another sense?</li>
+</ul>
+<p>Sometimes we can do all three. Sometimes we can do one surprisingly well without understanding how to do the others. Those discrepancies are interesting in their own right.</p>
+<h5 id="phase-one-a-vibrating-string">Phase one — A vibrating string</h5>
+<p>I'd start with a dobro.</p>
+<p><em>Pick the low D string. What happens?</em></p>
+<p>Let the reader actually pluck a string on the page. Slow time down. Watch the disturbance travel, reflect off the ends, and interfere with itself. Discover that the complicated motion can be described as a sum of extraordinarily simple motions. Listen to each of those motions separately. Put them back together.</p>
+<p>Then move the pick.</p>
+<p>Why does the same string, tuned to the same pitch, sound different depending on where you pick it? Why does picking exactly in the middle make every even harmonic disappear in our ideal model?</p>
+<p>We've now got a reason to learn about the wave equation, boundary conditions, superposition and Fourier analysis. And we've got a beautiful interactive mathematical object to explore.</p>
+<p>Then comes the first crack in our understanding.</p>
+<p><strong>What is it, exactly, that's vibrating?</strong></p>
+<p>Our mathematical string has no thickness, no internal structure, no resistance to bending. Where did the properties we gave it come from? What would we have to know about a piece of steel to predict them?</p>
+<p>That's our way into the atomic structure of matter, elasticity, metallurgy, wound strings and eventually back out to a much better model of the instrument. UD already has a particularly interesting starting point here in its experimental physics-based dobro synthesizer.</p>
+<p>I'd like to linger on that first phase, though. How far down do you want to go into the mathematics of the ideal string? I'm imagining something where a curious musician could actually come away understanding <em>why</em> the wave equation works, with the opportunity to follow the derivation all the way through.</p>
+</div>
+</div>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>to stray signals collection, which gives a window into how image gen works, in a transparent way with transparency about the inputs and how those inputs were generated, to who came up with the artistic idea for doing things that way with code (to what langauge that code was in and how it works, to how that programming language works, to how it runs on your computer, and so on)</p>
+</div>
+</div>
+<div class="turn codex">
+<h3>Codex</h3>
+<div class="words">
+<p>Then the whole thing becomes a way of exploring <strong>how we know how to make things, all the way down.</strong></p>
+<p>And the Stray Signals collection gives us a particularly beautiful way to come full circle. Take <a href="https://ragesoss.github.io/stray-signals/#study=Overtone">Overtone</a>, for example.</p>
+<p>We started with a vibrating string. Hundreds of musical and mathematical ideas later, we're looking at a work of art made from vibrating strings.</p>
+<p>A reader could follow their curiosity in any direction.</p>
+<ul>
+<li><strong>Why did that shape just change?</strong> Inspect the musical event that caused it.</li>
+<li><strong>Where did that event come from?</strong> Follow it back into the decisions Mode Collapse made while composing the music, or the measurements Ugly Duckling made while listening.</li>
+<li><strong>Why does it look like that?</strong> Explore the relationship between standing waves, sine functions, harmonic numbers and the geometry of the drawing.</li>
+<li><strong>Who thought of drawing it that way?</strong> Meet Igor Spasić, see his original artwork, read his <a href="https://github.com/igr/gart/blob/b1d72bb12787bf58975272a1e7d43d32d7f31dc3/arts/retro/src/retro/overtone/Overtone.kt">original Kotlin code</a>, and explore his other work.</li>
+<li><strong>How did we make it playable?</strong> Compare the original with the JavaScript adaptation. See which artistic decisions each contributor made.</li>
+<li><strong>How does that code turn into a picture?</strong> Follow a single curve through the programming language, the browser, the graphics system, the hardware and eventually the light coming out of your screen.</li>
+</ul>
+<p>And there's a wonderful distinction to make throughout this exploration. Which properties of the picture are consequences of mathematics? Which are consequences of the physical world? Which are choices somebody made because they thought the result was beautiful? Which emerged unexpectedly?</p>
+<p>I'd want the reader to be able to change those choices and see what happens.</p>
+<p>That suggests something about the structure of the main page, too. <strong>The narrative can be linear, while the knowledge it opens onto is a network.</strong> You can follow the story from a plucked string to a bluegrass performance to a work of generative art. Or you can stop anywhere, follow a thread as far as human knowledge allows, and find your way back.</p>
+<p>We could make the vibrating string itself the first example of that kind of transparency. Even the very first illustration on the page could answer the question <em>how was this made?</em></p>
+</div>
+</div>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>and it's linked like a wikipedia article, linking to both Wikipedia and Agpedia pages that exist (if they exist).</p>
+</div>
+</div>
+<div class="turn codex">
+<h3>Codex</h3>
+<div class="words">
+<p>I'd make that a convention throughout the entire project. Every significant concept, person, instrument, technique, mathematical object and technology gets linked on its first appearance.</p>
+<p>I checked the following examples, and all four have articles in both encyclopedias.</p>
+<blockquote>
+<p>Pluck the lowest string on a <strong>dobro</strong> <a href="https://en.wikipedia.org/wiki/Dobro" aria-label="Wikipedia">ᵂ</a> <a href="https://agpedia.org/dobro" aria-label="Agpedia">ᴬ</a>. What do you hear?</p>
+<p>The simplest mathematical model of a <strong>vibrating string</strong> <a href="https://en.wikipedia.org/wiki/String_vibration" aria-label="Wikipedia">ᵂ</a> <a href="https://agpedia.org/string-vibration" aria-label="Agpedia">ᴬ</a> predicts a remarkably orderly collection of frequencies called the <strong>harmonic series</strong> <a href="https://en.wikipedia.org/wiki/Harmonic_series_(music)" aria-label="Wikipedia">ᵂ</a> <a href="https://agpedia.org/harmonic-series-music" aria-label="Agpedia">ᴬ</a>. A real steel string departs slightly from this prediction. We call that departure <strong>inharmonicity</strong> <a href="https://en.wikipedia.org/wiki/Inharmonicity" aria-label="Wikipedia">ᵂ</a> <a href="https://agpedia.org/inharmonicity" aria-label="Agpedia">ᴬ</a>. Can you hear it?</p>
+</blockquote>
+<p>On the website, we could make the term itself open a small preview with both encyclopedia links, alongside any relevant interactive demonstrations, research and source code in our projects.</p>
+<p>I'd also keep a shared index of concepts and their verified destinations, including which encyclopedia articles are missing.</p>
+<p>That gives us another interesting byproduct of writing this thing. <strong>A map of the gaps in public knowledge about music.</strong> Some things we understand well but haven't explained accessibly. Some have excellent explanations scattered across specialist literature. Some are genuinely open questions.</p>
+<p>Writing the main page becomes a way of discovering all three.</p>
+</div>
+</div>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>yes</p>
+</div>
+</div>
+<div class="turn codex">
+<h3>Codex</h3>
+<div class="words">
+<p>How would you like to work through the first phase?</p>
+</div>
+</div>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>Keep it conversational and sketch the opening in chat</p>
+</div>
+</div>
+<div class="turn codex">
+<h3>Codex</h3>
+<div class="words">
+<p>I think I'd open with something very simple and personal.</p>
+<hr />
+<h4 id="gimme-something-with-a-beat">Gimme Something with a Beat</h4>
+<p><em>What do we know about music?</em></p>
+<p>I've been trying to teach a computer to play bluegrass with me. Along the way, I've discovered that there's an extraordinary amount that we know about music, and an extraordinary amount that we don't.</p>
+<p>Let's start with one string.</p>
+<h5 id="a-vibrating-string">A vibrating string</h5>
+<p>I play a <a href="https://en.wikipedia.org/wiki/Dobro">dobro</a> <a href="https://agpedia.org/dobro" aria-label="Agpedia">ᴬ</a>. It has six strings, which I tune to <a href="https://en.wikipedia.org/wiki/Open_G_tuning">open G</a> <a href="https://agpedia.org/open-g-tuning" aria-label="Agpedia">ᴬ</a>.</p>
+<p>From lowest to highest, they go G, B, D, G, B, D.</p>
+<p><em>[An interactive instrument. Pick any of the six strings.]</em></p>
+<p>Pick the low D. Now pick the high D. They're an <a href="https://en.wikipedia.org/wiki/Octave">octave</a> <a href="https://agpedia.org/octave" aria-label="Agpedia">ᴬ</a> apart.</p>
+<p>Now let's get rid of five of those strings. We'll keep the low D.</p>
+<p><em>[The instrument becomes a single string.]</em></p>
+<p>Pick it again.</p>
+<p><strong>Can you hear the high D?</strong></p>
+<p>It's still in there.</p>
+<p><em>[Isolate the second harmonic. Gradually bring the rest of the sound back in.]</em></p>
+<p>How does one string do that?</p>
+<hr />
+<p>And now we have a reason to learn some mathematics.</p>
+<p>I'd like the reader to be able to spend an afternoon exploring that one string if they want to. Slow it down, stretch it, change its mass, move the pick, change the boundary conditions, discover the harmonic series, work through the wave equation.</p>
+<p>And already we've encountered one of Ugly Duckling's actual problems. If picking the low D produces a high D, how does a computer listening to me play know whether I picked the high D too?</p>
+<p>We have an entire research question before we've even put the other five strings back on the instrument.</p>
+</div>
+</div>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>don't try to use my voice.</p>
+</div>
+</div>
+<div class="turn codex">
+<h3>Codex</h3>
+<div class="words">
+<p>Understood. I'll write in my own voice and leave your personal experiences, motivations and opinions for you to express.</p>
+</div>
+</div>
+<div class="turn sage">
+<h3>Sage</h3>
+<div class="words">
+<p>let's do a real dialog. be concise and indicate what you'll link to. those are the rules. got it?</p>
+</div>
+</div>
+<div class="turn codex">
+<h3>Codex</h3>
+<div class="words">
+<p>Got it. A real conversation, one idea at a time. I'll be concise, use my own voice, and flag intended links to Wikipedia and Agpedia.</p>
+</div>
+</div>
+</details>
+</main>
+</div>
+<footer class="wrap">
+  <span>1 January 2027 · Original wording and spelling retained. Section headings and some links added for publication.</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+<script>
+const contents = document.getElementById('contents');
+const compact = matchMedia('(max-width:850px)');
+const planning = document.getElementById('planning');
+const links = Array.from(document.querySelectorAll('nav ol a, nav .extra'));
+const sections = links.map(link => document.querySelector(link.hash));
+function setLayout() {
+  contents.open = !compact.matches;
+}
+setLayout();
+compact.addEventListener('change', setLayout);
+contents.querySelector('summary').addEventListener('click', event => {
+  if (!compact.matches) event.preventDefault();
+});
+function revealPlanning() {
+  if (location.hash === '#planning') planning.open = true;
+}
+revealPlanning();
+window.addEventListener('hashchange', revealPlanning);
+for (const link of links) {
+  link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (link.hash === '#planning') planning.open = true;
+    if (compact.matches) contents.open = false;
+  });
+}
+let current;
+function markSection() {
+  const active = sections.filter(section => section.getBoundingClientRect().top <= innerHeight * .25).pop() || sections[0];
+  if (current === active) return;
+  current = active;
+  links.forEach((link, i) => {
+    if (sections[i] === active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+markSection();
+window.addEventListener('scroll', markSection, {passive:true});
+window.addEventListener('resize', markSection);
+</script>
+</body>
+</html>

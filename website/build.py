@@ -281,7 +281,7 @@ def main():
     (OUT/"studies").mkdir(exist_ok=True)
     for folder in ("audio", "figures"):
         shutil.copytree(ROOT/folder, OUT/folder, dirs_exist_ok=True)
-    for path in [*ROOT.glob("*.js"), HERE/"site.css", HERE/"site.js", HERE/"mark.svg"]:
+    for path in [*ROOT.glob("*.js"), ROOT/"dialogue.html", HERE/"site.css", HERE/"site.js", HERE/"mark.svg"]:
         shutil.copy(path, OUT/path.name)
     for p in [*STUDIES, *(ROOT/(name+".md") for name in GUIDES)]:
         article(p)
